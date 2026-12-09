@@ -1,27 +1,10 @@
 "use client";
 
 import Footer from "components/layout/footer";
+import { communityPhotos as COMMUNITY_PHOTOS } from "lib/community-data";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-
-/**
- * Community gallery photos.
- * Add new entries here — each needs a src path (place images in /public/images/comunidad/),
- * an alt text, and optionally a name and product description.
- */
-const COMMUNITY_PHOTOS: {
-  src: string;
-  alt: string;
-  name?: string;
-  product?: string;
-}[] = [
-  // Add your community photos here:
-   { src: '/images/comunidad/deyson-dev.jpeg', alt: 'Cliente con polo Monkya', name: 'Deyson', product: 'Polo  - CodeHub' },
-  { src: '/images/comunidad/nil-code-log.jpeg', alt: 'Cliente con polera Monkya', name: 'Nilton', product: 'Polo pima Code' },
-  { src: '/images/comunidad/ton-wakandev.jpeg', alt: 'Cliente con polera Monkya', name: 'Grupo de programadores que confío en Monkya', product: 'Polera Wakandev' },
-  { src: '/images/comunidad/jeefry.jpeg', alt: 'Cliente con polera Monkya', name: 'Jeefry', product: 'Polo - Kotlin' }
-];
 
 export default function ComunidadPage() {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);

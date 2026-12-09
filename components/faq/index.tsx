@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { FAQItem } from "./faq-item";
 import type { FAQData } from "types";
-import LogoIcon from "components/icons/logo";
 
 interface FAQProps {
   data: FAQData;
@@ -15,20 +15,26 @@ export function FAQ({ data }: FAQProps) {
       <div className="mx-auto max-w-3xl mb-12 text-center">
         {/* Logo y título */}
         <div className="flex items-center justify-center gap-3 mb-3">
-          <LogoIcon className="w-10 h-10 text-[#f2cd4e]" />
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-200">
+          <Image
+            src="/animaMonkya.webp"
+            alt=""
+            width={40}
+            height={40}
+            className="w-10 h-10 object-contain"
+          />
+          <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-slate-200">
             {data.title}
           </h2>
         </div>
 
         {/* Subtítulo */}
-        <p className="text-slate-400 text-base">
+        <p className="text-neutral-600 dark:text-slate-400 text-base">
           {data.subtitle}
         </p>
       </div>
 
       {/* FAQ Items */}
-      <div className="mx-auto max-w-3xl bg-white/5 dark:bg-black/20 backdrop-blur-sm rounded-2xl border border-neutral-200/20 dark:border-neutral-700/30 p-6 md:p-8">
+      <div className="mx-auto max-w-3xl bg-white dark:bg-black/20 backdrop-blur-sm rounded-2xl border border-neutral-200 dark:border-neutral-700/30 p-6 md:p-8">
         {data.items.map((item, index) => (
           <FAQItem
             key={index}
@@ -41,11 +47,11 @@ export function FAQ({ data }: FAQProps) {
 
       {/* CTA Section */}
       <div className="mx-auto max-w-3xl mt-12 text-center">
-        <p className="text-slate-400 mb-4">
+        <p className="text-neutral-600 dark:text-slate-400 mb-4">
           ¿Tienes otra pregunta que no aparece aquí?
         </p>
         <a
-          href="https://wa.me/930913160"
+          href="https://wa.me/51930913160"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#f2cd4e] text-[#272512] font-semibold shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl active:scale-95"

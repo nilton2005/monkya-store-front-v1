@@ -81,14 +81,6 @@ export function AddToCart({
   const { finalProductImage, finalProductTitle } = useAppStore();
   const [message, formAction] = useActionState(addItem, null);
 
-  // 🔍 DEBUG: Ver qué hay en el store
-  console.log("🎨 AddToCart Debug:", {
-    isAIProduct,
-    hasFinalImage: !!finalProductImage,
-    finalImageLength: finalProductImage?.length || 0,
-    finalTitle: finalProductTitle,
-  });
-
   const variant = variants.find((variant: ProductVariant) =>
     variant.selectedOptions.every(
       (option) => option.value === state[option.name.toLowerCase()],
@@ -105,15 +97,6 @@ export function AddToCart({
   // we shouldn't allow adding to cart as it would add the base product.
   const isMissingAIData = isAIProduct && !imageToSave;
 
-  console.log("🛒 Cart Data:", {
-    selectedVariantId,
-    imageToSave: imageToSave
-      ? "YES (length: " + imageToSave.length + ")"
-      : "NO",
-    titleToSave,
-    isMissingAIData,
-  });
-
   const finalVariant = variants.find(
     (variant) => variant.id === selectedVariantId,
   )!;
@@ -122,21 +105,14 @@ export function AddToCart({
     <form
       action={async (formData) => {
         if (isMissingAIData) {
-          console.error("❌ Missing AI data - cannot add to cart");
           return;
         }
 
         // Clean up unused AI images BEFORE adding new one
-        console.log("🧹 Cleaning unused AI images...");
-        const cleaned = cleanupUnusedAIImages();
-        console.log(`✅ Cleaned ${cleaned} unused image(s)`);
+        cleanupUnusedAIImages();
 
         // Check if we're near quota
         if (isLocalStorageNearQuota()) {
-          console.warn(
-            "⚠️ localStorage is near quota. Size:",
-            getAIImagesSizeFormatted(),
-          );
           // Force cleanup one more time
           cleanupUnusedAIImages();
         }
@@ -148,7 +124,6 @@ export function AddToCart({
 
           try {
             // Compress the image before storing to save space
-            console.log("🗜️ Compressing image...");
             const compressedImage = await compressBase64Image(
               imageToSave,
               800,
@@ -157,19 +132,8 @@ export function AddToCart({
 
             // Store the compressed image in localStorage with this ref
             localStorage.setItem(customImageRef, compressedImage);
-            console.log(
-              "💾 Stored compressed image in localStorage with ref:",
-              customImageRef,
-            );
-            console.log(
-              "📊 Current localStorage size:",
-              getAIImagesSizeFormatted(),
-            );
           } catch (error) {
-            console.error("❌ Failed to store image in localStorage:", error);
-
             // If storage failed, try aggressive cleanup and retry
-            console.log("🔄 Attempting aggressive cleanup...");
             cleanupUnusedAIImages();
 
             try {
@@ -180,9 +144,7 @@ export function AddToCart({
                 0.85,
               );
               localStorage.setItem(customImageRef, compressedImage);
-              console.log("✅ Retry successful after cleanup");
             } catch (retryError) {
-              console.error("❌ Retry failed even after cleanup:", retryError);
               alert(
                 "Error: No se pudo guardar la imagen. El almacenamiento está lleno. Por favor, completa tus compras anteriores primero.",
               );
@@ -195,13 +157,6 @@ export function AddToCart({
         formData.set("variantId", selectedVariantId || "");
         if (customImageRef) formData.set("customImageRef", customImageRef);
         if (titleToSave) formData.set("customTitle", titleToSave);
-
-        console.log("✅ Adding to cart with:", {
-          variantId: selectedVariantId,
-          customImageRef,
-          hasTitle: !!titleToSave,
-          formDataKeys: Array.from(formData.keys()),
-        });
 
         // First update optimistically
         addCartItem(

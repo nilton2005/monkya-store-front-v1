@@ -47,7 +47,6 @@ export function getActiveAIImageKeys(): string[] {
 
     return activeKeys;
   } catch (error) {
-    console.error("Error getting active AI image keys:", error);
     return [];
   }
 }
@@ -68,15 +67,10 @@ export function cleanupUnusedAIImages(): number {
       try {
         localStorage.removeItem(key);
         cleaned++;
-        console.log("🗑️ Cleaned unused AI image:", key);
       } catch (error) {
-        console.error("Error removing AI image:", key, error);
+        // Silent fail - storage errors shouldn't break the app
       }
     }
-  }
-
-  if (cleaned > 0) {
-    console.log(`✅ Cleaned ${cleaned} unused AI image(s) from localStorage`);
   }
 
   return cleaned;
@@ -96,11 +90,10 @@ export function clearAllAIImages(): number {
       localStorage.removeItem(key);
       cleared++;
     } catch (error) {
-      console.error("Error clearing AI image:", key, error);
+      // Silent fail - storage errors shouldn't break the app
     }
   }
 
-  console.log(`🗑️ Cleared ${cleared} AI image(s) from localStorage`);
   return cleared;
 }
 

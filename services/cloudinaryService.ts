@@ -43,7 +43,7 @@ interface CompressionOptions {
  * @example
  * const result = await uploadImageToCloudinary(imageBase64, { maxWidth: 800 });
  * if (result.success) {
- *   console.log('URL:', result.url);
+ *   // console.log('URL:', result.url);
  * }
  */
 export async function uploadImageToCloudinary(
@@ -59,13 +59,8 @@ export async function uploadImageToCloudinary(
     // Guardar tamaño original para métricas
     const originalSize = base64Image.length;
 
-    console.log("🖼️ Iniciando proceso de subida a Cloudinary...");
-    console.log(`   Tamaño original: ${(originalSize / 1024).toFixed(2)} KB`);
-
     // 1. COMPRIMIR LA IMAGEN
     // Esto reduce significativamente el tamaño antes de enviar al servidor
-    // Por ejemplo: una imagen de 2MB se reduce a ~150KB
-    console.log("🗜️ Comprimiendo imagen...");
     const compressedImage = await compressBase64Image(
       base64Image,
       maxWidth,
@@ -73,18 +68,8 @@ export async function uploadImageToCloudinary(
     );
     const compressedSize = compressedImage.length;
 
-    const reductionPercent = (
-      ((originalSize - compressedSize) / originalSize) *
-      100
-    ).toFixed(1);
-    console.log(
-      `   Tamaño comprimido: ${(compressedSize / 1024).toFixed(2)} KB`,
-    );
-    console.log(`   Reducción: ${reductionPercent}%`);
-
     // 2. ENVIAR A NUESTRA API ROUTE
     // La API route maneja la subida a Cloudinary de forma seguna
-    console.log("📤 Enviando a servidor...");
     const response = await fetch("/api/cloudinary/upload", {
       method: "POST",
       headers: {
@@ -100,18 +85,11 @@ export async function uploadImageToCloudinary(
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      console.error("❌ Error del servidor:", result.error);
       return {
         success: false,
         error: result.error || "Error al subir imagen",
       };
     }
-
-    console.log("✅ Imagen subida exitosamente a Cloudinary!");
-    console.log(`   URL: ${result.url}`);
-    console.log(
-      `   Tamaño final en Cloudinary: ${(result.bytes / 1024).toFixed(2)} KB`,
-    );
 
     return {
       success: true,
@@ -122,8 +100,6 @@ export async function uploadImageToCloudinary(
       cloudinarySize: result.bytes,
     };
   } catch (error) {
-    console.error("❌ Error en uploadImageToCloudinary:", error);
-
     return {
       success: false,
       error: error instanceof Error ? error.message : "Error desconocido",
@@ -141,19 +117,9 @@ export async function uploadImageToCloudinary(
 export async function uploadMultipleImages(
   images: string[],
 ): Promise<UploadResult[]> {
-  console.log(`📤 Subiendo ${images.length} imagen(es) a Cloudinary...`);
-
   // Subir todas en paralelo para mayor velocidad
   const results = await Promise.all(
     images.map((image) => uploadImageToCloudinary(image)),
-  );
-
-  // Contar éxitos y errores
-  const successful = results.filter((r) => r.success).length;
-  const failed = results.filter((r) => !r.success).length;
-
-  console.log(
-    `✅ Subidas completadas: ${successful} exitosas, ${failed} fallidas`,
   );
 
   return results;

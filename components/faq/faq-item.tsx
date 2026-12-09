@@ -25,7 +25,7 @@ export function FAQItem({ question, answer, index }: FAQItemProps) {
         className="flex w-full items-center justify-between py-5 text-left transition-colors hover:text-[#f2cd4e] group"
         aria-expanded={isOpen}
       >
-        <span className="text-lg font-medium text-slate-200 group-hover:text-[#f2cd4e] transition-colors pr-4">
+        <span className="text-lg font-medium text-neutral-900 dark:text-slate-200 group-hover:text-amber-600 dark:group-hover:text-[#f2cd4e] transition-colors pr-4">
           {question}
         </span>
         <motion.div
@@ -51,7 +51,7 @@ export function FAQItem({ question, answer, index }: FAQItemProps) {
               animate={{ y: 0 }}
               exit={{ y: -10 }}
               transition={{ duration: 0.3 }}
-              className="pb-5 text-slate-400 leading-relaxed"
+              className="pb-5 text-neutral-600 dark:text-slate-400 leading-relaxed"
             >
               {answer}
             </motion.p>

@@ -8,6 +8,12 @@
   --color-monkya-dark: #272512;
 }
 
+/* Colores de marca como utilidades: bg-monkya-yellow, text-monkya-dark, etc. */
+@theme {
+  --color-monkya-yellow: #f2cd4e;
+  --color-monkya-dark: #272512;
+}
+
 @layer base {
   *,
   ::after,

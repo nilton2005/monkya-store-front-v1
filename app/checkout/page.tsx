@@ -7,13 +7,33 @@ import { DEFAULT_OPTION } from "lib/constants";
 import { clearAllAIImages } from "lib/localStorage-utils";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 // Importamos el servicio para subir imágenes a Cloudinary
 import {
   isBase64Image,
   isCloudinaryUrl,
   uploadImageToCloudinary,
 } from "services/cloudinaryService";
+
+// Validation types
+interface ValidationErrors {
+  name?: string;
+  phone?: string;
+}
+
+// Phone validation for Peru (9 digits, starts with 9)
+const validatePeruvianPhone = (phone: string): boolean => {
+  const cleanPhone = phone.replace(/\s+/g, "").replace(/[^0-9]/g, "");
+  return cleanPhone.length === 9 && cleanPhone.startsWith("9");
+};
+
+// Format phone as user types
+const formatPhone = (value: string): string => {
+  const numbers = value.replace(/[^0-9]/g, "").slice(0, 9);
+  if (numbers.length <= 3) return numbers;
+  if (numbers.length <= 6) return `${numbers.slice(0, 3)} ${numbers.slice(3)}`;
+  return `${numbers.slice(0, 3)} ${numbers.slice(3, 6)} ${numbers.slice(6)}`;
+};
 
 export default function CheckoutPage() {
   const { cart } = useCart();
@@ -25,9 +45,61 @@ export default function CheckoutPage() {
     address: "",
   });
 
+  // Validation state
+  const [errors, setErrors] = useState<ValidationErrors>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
   // Estado para manejar la carga mientras se suben las imágenes
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState("");
+
+  // Validate a single field
+  const validateField = useCallback((field: string, value: string): string | undefined => {
+    switch (field) {
+      case "name":
+        if (!value.trim()) return "El nombre es requerido";
+        if (value.trim().length < 3) return "Ingresa tu nombre completo";
+        return undefined;
+      case "phone":
+        if (!value.trim()) return "El teléfono es requerido";
+        if (!validatePeruvianPhone(value)) return "Ingresa un número peruano válido (9 dígitos)";
+        return undefined;
+      default:
+        return undefined;
+    }
+  }, []);
+
+  // Handle input change with validation
+  const handleInputChange = (field: string, value: string) => {
+    const newValue = field === "phone" ? formatPhone(value) : value;
+    setCustomerInfo((prev) => ({ ...prev, [field]: newValue }));
+    
+    // Validate on change if field was touched
+    if (touched[field]) {
+      const error = validateField(field, newValue);
+      setErrors((prev) => ({ ...prev, [field]: error }));
+    }
+  };
+
+  // Handle input blur
+  const handleBlur = (field: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const error = validateField(field, customerInfo[field as keyof typeof customerInfo]);
+    setErrors((prev) => ({ ...prev, [field]: error }));
+  };
+
+  // Validate all fields
+  const validateForm = (): boolean => {
+    const newErrors: ValidationErrors = {
+      name: validateField("name", customerInfo.name),
+      phone: validateField("phone", customerInfo.phone),
+    };
+    
+    setErrors(newErrors);
+    setTouched({ name: true, phone: true });
+    
+    return !newErrors.name && !newErrors.phone;
+  };
 
   if (!cart || cart.lines.length === 0) {
     return (
@@ -139,9 +211,8 @@ export default function CheckoutPage() {
    * - Cloudinary nos da una URL permanente que puedes ver siempre
    */
   const handleWhatsAppOrder = async () => {
-    // Validación de campos requeridos
-    if (!customerInfo.name || !customerInfo.phone) {
-      alert("Por favor completa al menos tu nombre y teléfono");
+    // Validación con feedback visual
+    if (!validateForm()) {
       return;
     }
 
@@ -158,10 +229,6 @@ export default function CheckoutPage() {
         return item.customImage && isBase64Image(item.customImage);
       });
 
-      console.log(
-        `📷 Encontrados ${itemsWithCustomImages.length} producto(s) con diseños personalizados`,
-      );
-
       // Subir cada imagen personalizada a Cloudinary
       for (let i = 0; i < itemsWithCustomImages.length; i++) {
         const item = itemsWithCustomImages[i];
@@ -174,10 +241,6 @@ export default function CheckoutPage() {
           `Subiendo diseño ${i + 1} de ${itemsWithCustomImages.length}...`,
         );
 
-        console.log(
-          `📤 Subiendo imagen del producto: ${item.customTitle || item.merchandise.product.title}`,
-        );
-
         // Subir a Cloudinary con compresión
         const result = await uploadImageToCloudinary(item.customImage, {
           maxWidth: 800, // Suficiente para ver el diseño en WhatsApp
@@ -187,12 +250,8 @@ export default function CheckoutPage() {
         if (result.success) {
           // Guardar la URL para incluirla en el mensaje de WhatsApp
           imageUrls.set(itemId, result.url);
-          console.log(`✅ Imagen subida: ${result.url}`);
-        } else {
-          // Si falla, seguimos con el pedido pero sin la imagen
-          console.error(`❌ Error subiendo imagen: ${result.error}`);
-          // Opcional: podrías mostrar un warning al usuario
         }
+        // Si falla, seguimos con el pedido pero sin la imagen
       }
 
       // También incluir URLs de imágenes que ya están en Cloudinary
@@ -219,16 +278,13 @@ export default function CheckoutPage() {
       await clearLocalCart();
 
       // Limpiar imágenes del localStorage ya que están en Cloudinary
-      console.log("🧹 Clearing all AI images after order completion...");
-      const cleared = clearAllAIImages();
-      console.log(`✅ Cleared ${cleared} AI image(s) from localStorage`);
+      clearAllAIImages();
 
       alert(
         "¡Pedido enviado! Las imágenes de los diseños fueron guardadas en la nube.",
       );
       router.push("/");
     } catch (error) {
-      console.error("Error procesando pedido:", error);
       alert("Hubo un error al procesar el pedido. Por favor intenta de nuevo.");
     } finally {
       setIsUploading(false);
@@ -319,13 +375,25 @@ export default function CheckoutPage() {
                     type="text"
                     id="name"
                     value={customerInfo.name}
-                    onChange={(e) =>
-                      setCustomerInfo({ ...customerInfo, name: e.target.value })
-                    }
+                    onChange={(e) => handleInputChange("name", e.target.value)}
+                    onBlur={() => handleBlur("name")}
                     placeholder="Ej: Juan Pérez"
-                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-4 py-3.5 text-white ring-1 ring-inset ring-gray-700 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-[#f2cd4e] transition-all"
-                    required
+                    className={`block w-full rounded-xl border-0 bg-gray-900/50 px-4 py-3.5 text-white ring-1 ring-inset placeholder:text-gray-500 focus:ring-2 focus:ring-inset transition-all ${
+                      errors.name && touched.name
+                        ? "ring-red-500 focus:ring-red-500"
+                        : "ring-gray-700 focus:ring-[#f2cd4e]"
+                    }`}
+                    aria-invalid={errors.name && touched.name ? "true" : "false"}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                   />
+                  {errors.name && touched.name && (
+                    <p id="name-error" className="mt-2 text-sm text-red-400 flex items-center gap-1">
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                      </svg>
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -336,20 +404,34 @@ export default function CheckoutPage() {
                     Teléfono / WhatsApp{" "}
                     <span className="text-[#f2cd4e]">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    value={customerInfo.phone}
-                    onChange={(e) =>
-                      setCustomerInfo({
-                        ...customerInfo,
-                        phone: e.target.value,
-                      })
-                    }
-                    placeholder="Ej: 999 888 777"
-                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-4 py-3.5 text-white ring-1 ring-inset ring-gray-700 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-[#f2cd4e] transition-all"
-                    required
-                  />
+                  <div className="relative">
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">
+                      +51
+                    </span>
+                    <input
+                      type="tel"
+                      id="phone"
+                      value={customerInfo.phone}
+                      onChange={(e) => handleInputChange("phone", e.target.value)}
+                      onBlur={() => handleBlur("phone")}
+                      placeholder="999 888 777"
+                      className={`block w-full rounded-xl border-0 bg-gray-900/50 pl-12 pr-4 py-3.5 text-white ring-1 ring-inset placeholder:text-gray-500 focus:ring-2 focus:ring-inset transition-all ${
+                        errors.phone && touched.phone
+                          ? "ring-red-500 focus:ring-red-500"
+                          : "ring-gray-700 focus:ring-[#f2cd4e]"
+                      }`}
+                      aria-invalid={errors.phone && touched.phone ? "true" : "false"}
+                      aria-describedby={errors.phone ? "phone-error" : undefined}
+                    />
+                  </div>
+                  {errors.phone && touched.phone && (
+                    <p id="phone-error" className="mt-2 text-sm text-red-400 flex items-center gap-1">
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                      </svg>
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
               </div>
 

@@ -16,12 +16,6 @@ export async function addItem(prevState: any, formData: FormData) {
   const customImageRef = formData.get("customImageRef") as string | null;
   const customTitle = formData.get("customTitle") as string | null;
 
-  console.log("🔥 Server Action addItem received:", {
-    selectedVariantId,
-    customImageRef,
-    customTitle,
-  });
-
   if (!selectedVariantId) {
     return "Error adding item to cart";
   }
@@ -36,9 +30,7 @@ export async function addItem(prevState: any, formData: FormData) {
       },
     ]);
     revalidateTag(TAGS.cart, "default");
-    console.log("✅ Item added to cart successfully");
   } catch (e) {
-    console.error("❌ Error in addItem:", e);
     return "Error adding item to cart";
   }
 }
@@ -104,7 +96,6 @@ export async function updateItemQuantity(
 
     revalidateTag(TAGS.cart, "default");
   } catch (e) {
-    console.error(e);
     return "Error updating item quantity";
   }
 }

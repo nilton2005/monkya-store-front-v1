@@ -45,12 +45,6 @@ export async function compressBase64Image(
         // Convert to JPEG for better compression (PNG is usually larger)
         const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
         
-        console.log('🗜️ Image compression:', {
-          originalSize: `${(base64Image.length / 1024).toFixed(2)} KB`,
-          compressedSize: `${(compressedBase64.length / 1024).toFixed(2)} KB`,
-          reduction: `${(((base64Image.length - compressedBase64.length) / base64Image.length) * 100).toFixed(1)}%`
-        });
-        
         resolve(compressedBase64);
       } catch (error) {
         reject(error);

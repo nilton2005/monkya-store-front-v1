@@ -68,8 +68,6 @@ export async function POST(
       ? `${customName}-${timestamp}`
       : `design-${timestamp}-${randomId}`;
 
-    console.log("📤 Subiendo imagen a Cloudinary...", { folder, publicId });
-
     // 5. Subir a Cloudinary
     // upload() acepta base64 data URLs directamente
     const result = await cloudinary.uploader.upload(image, {
@@ -95,12 +93,6 @@ export async function POST(
       },
     });
 
-    console.log("✅ Imagen subida exitosamente:", {
-      url: result.secure_url,
-      bytes: result.bytes,
-      format: result.format,
-    });
-
     // 6. Retornar la respuesta exitosa
     return NextResponse.json({
       success: true,
@@ -113,9 +105,6 @@ export async function POST(
     });
   } catch (error) {
     // 7. Manejo de errores
-    console.error("❌ Error subiendo a Cloudinary:", error);
-
-    // Determinar el mensaje de error apropiado
     const errorMessage =
       error instanceof Error
         ? error.message

@@ -278,11 +278,7 @@ export async function getLocalCollectionProducts({
   reverse?: boolean;
   sortKey?: string;
 }): Promise<Product[]> {
-  console.log("🔍 Buscando colección:", collection);
-  console.log("📦 Total productos disponibles:", localProducts.length);
-
   if (collection === "" || collection === "all") {
-    console.log("✅ Retornando todos los productos");
     return getLocalProducts({ reverse, sortKey });
   }
 
@@ -290,16 +286,8 @@ export async function getLocalCollectionProducts({
   let products = localProducts.filter((product) => {
     const hasTag = product.tags.some((tag) => tag === collection);
     const inHandle = product.handle.includes(collection);
-
-    console.log(`📌 Producto: ${product.title}`);
-    console.log(`   Tags: ${product.tags.join(", ")}`);
-    console.log(`   Handle: ${product.handle}`);
-    console.log(`   Match por tag: ${hasTag}, Match por handle: ${inHandle}`);
-
     return hasTag || inHandle;
   });
-
-  console.log(`✨ Productos filtrados para "${collection}":`, products.length);
 
   // Apply sorting
   if (sortKey) {

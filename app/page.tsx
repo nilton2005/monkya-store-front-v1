@@ -1,11 +1,13 @@
-import { Carousel } from "components/carousel";
 import { FAQ } from "components/faq";
-import { ThreeItemGrid } from "components/grid/three-items";
-import Footer from "components/layout/footer";
+import { CommunityShowcase } from "components/home/community-showcase";
+import { FeaturedProducts } from "components/home/featured-products";
+import { Hero } from "components/home/hero";
+import { HowItWorks } from "components/home/how-it-works";
 import { faqData } from "lib/faq-data";
+import { localProducts } from "lib/local-data/exports";
+import type { Product } from "lib/shopify/types";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Inicio",
@@ -30,26 +32,24 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  // "IA Generated" es la plantilla del diseñador IA, no un modelo del catálogo:
+  // se usa solo para mostrar el precio "desde" del diseño con IA.
+  const aiTemplate = localProducts.find((p) => p.tags.includes("generated"));
+  const catalog = localProducts.filter((p) => p !== aiTemplate);
+
+  // Un hoodie y un polo para el collage del hero
+  const showcase = [
+    catalog.find((p) => p.tags.includes("hoodie")),
+    catalog.find((p) => p.tags.includes("camiseta")),
+  ].filter((p): p is Product => Boolean(p));
+
   return (
     <>
-      <ThreeItemGrid />
-      <Carousel />
-      <div className="flex flex-col sm:flex-row justify-center items-center gap-4 py-12">
-        <Link
-          href="/store"
-          className="inline-flex items-center gap-2 px-8 py-3 rounded-lg bg-[--color-monkya-yellow] text-[--color-monkya-dark] font-semibold text-lg shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 hover:shadow-xl"
-        >
-          Ver toda la tienda &gt;&gt;
-        </Link>
-        <Link
-          href="/comunidad"
-          className="inline-flex items-center gap-2 px-8 py-3 rounded-lg border-2 border-[--color-monkya-yellow] text-[--color-monkya-yellow] font-semibold text-lg transition-all duration-200 hover:bg-[--color-monkya-yellow]/10 hover:scale-105 active:scale-95"
-        >
-          Nuestra Comunidad
-        </Link>
-      </div>
+      <Hero showcase={showcase} />
+      <FeaturedProducts products={catalog.slice(0, 4)} />
+      <HowItWorks startingPrice={aiTemplate?.priceRange.minVariantPrice} />
+      <CommunityShowcase />
       <FAQ data={faqData} />
-      <Footer />
     </>
   );
 }
