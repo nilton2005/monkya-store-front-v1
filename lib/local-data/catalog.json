@@ -2,9 +2,9 @@
   "products": [
     {
       "title": "T-Shirt Anthropic",
-      "description": "Camiseta exclusiva con diseño Anthropic. Disponible en estilos para hombre y mujer. Algodón premium de alta calidad.",
+      "description": "Polo con diseño tech. Disponible en cortes para hombre y mujer en algodón suave de alta durabilidad.",
       "basePrice": 35,
-      "originalPrice": 1000,
+      "originalPrice": 45,
       "category": "camiseta",
       "designCategory": "dev",
       "designSubcategory": "security / hacking",
@@ -32,8 +32,8 @@
       ]
     },
     {
-      "title": "T-Shirt Free WiFi",
-      "description": "Camiseta divertida con mensaje \"Free WiFi\". Perfecta para desarrolladores y tech lovers. Diseño moderno y cómodo.",
+      "title": "Polo Free WiFi",
+      "description": "Polo con mensaje \"Free WiFi\" pensado para desarrolladores y entusiastas tech. Corte cómodo y estampado firme.",
       "basePrice": 35,
       "originalPrice": 45,
       "category": "camiseta",
@@ -64,8 +64,8 @@
       ]
     },
     {
-      "title": "Hoodie Void",
-      "description": "Sudadera con capucha estilo Void. Diseño minimalista y elegante. Perfecta para el frío y estilo urbano.",
+      "title": "Polera Void",
+      "description": "Polera con capucha estilo Void. Diseño minimalista para jornadas de código, eventos y clima frío.",
       "basePrice": 60,
       "originalPrice": 75,
       "category": "hoodie",
@@ -133,7 +133,7 @@
     },
     {
       "title": "IA Generated",
-      "description": "Tu diseño único generado con Inteligencia Artificial. Impreso en nuestra camiseta premium de algodón.",
+      "description": "Tu diseño único generado con Inteligencia Artificial, estampado en nuestro polo de algodón.",
       "basePrice": 35,
       "category": "camiseta",
       "designCategory": "dev",

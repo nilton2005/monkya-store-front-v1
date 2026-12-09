@@ -4,9 +4,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 const CATEGORIES = [
-  { label: "Todos", value: "all" },
-  { label: "Camisetas", value: "camiseta" },
-  { label: "Hoodies", value: "hoodie" },
+  { label: "Todas las prendas", value: "all" },
+  { label: "Polos", value: "camiseta" },
+  { label: "Poleras", value: "hoodie" },
 ];
 
 const WORLDS = [

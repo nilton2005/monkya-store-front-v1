@@ -8,44 +8,48 @@ export interface FAQData {
 }
 
 export const faqData: FAQData = {
-  title: "Preguntas Frecuentes",
-  subtitle: "Todo lo que necesitas saber sobre Monkya",
+  title: "Preguntas frecuentes",
+  subtitle: "Materiales, producción, pedidos individuales y lotes para equipos.",
   items: [
     {
-      question: "¿Cómo funciona el diseño con IA?",
-      answer: "Nuestro editor de inteligencia artificial te permite crear diseños únicos mediante descripciones textuales. Simplemente describe tu idea, estilo, emociones o referencia, y la IA generará un diseño original que podrás aplicar a cualquier prenda de nuestra colección. También puedes ajustar detalles como colores, composición y elementos específicos.",
+      question: "¿Qué material usan en sus prendas?",
+      answer:
+        "Trabajamos con algodón peruano pima de fibra extra larga en nuestra línea de polos, seleccionado por su suavidad al tacto, caída estructurada y resistencia al uso continuo. Cada prenda lleva nuestra etiqueta de origen tejida en el cuello.",
     },
     {
-      question: "¿Qué técnica de impresión utilizan?",
-      answer: "Usamos sublimado textil de alta calidad, una técnica que permite imprimir diseños con colores vibrantes y detalles nítidos que no se desvanecen con el lavado. El proceso incorpora la tinta directamente en las fibras de la tela, garantizando una durabilidad excepcional y una textura suave que no siente la impresión al tacto.",
+      question: "¿Qué técnicas de personalización aplican sobre el algodón?",
+      answer:
+        "Aplicamos técnicas de estampado textil de alta definición y acabados compatibles con fibras naturales de algodón, logrando colores firmes y bordes nítidos que resisten los lavados sin acartonar la prenda.",
     },
     {
-      question: "¿Cuánto tiempo tarda mi pedido en llegar?",
-      answer: "Una vez confirmado tu pedido, el proceso de producción toma entre 3 a 5 días hábiles. El envío varía según tu ubicación: 2-3 días hábiles para ciudades principales y 5-7 días para otras regiones. Cada pedido es creado especialmente para ti, por lo que agradecemos tu paciencia.",
+      question: "¿Cómo funciona el diseñador con IA?",
+      answer:
+        "En el diseñador describes tu idea, estilo o referencia visual y generamos una propuesta original lista para estampar sobre tu polo o polera. Puedes ajustar posición y tamaño antes de agregarla al carrito.",
     },
     {
-      question: "¿Puedo devolver o cambiar mi producto?",
-      answer: "Sí, ofrecemos una garantía de satisfacción. Si tu producto llega con defectos de impresión o problemas de calidad, contáctanos dentro de los 15 días posteriores a la recepción para coordinar un reemplazo o reembolso. Ten en cuenta que cada pieza es personalizada, por lo que solo aceptamos devoluciones por defectos de fabricación.",
+      question: "¿Qué prendas ofrecen actualmente?",
+      answer:
+        "En la tienda online encontrarás polos y poleras con diseños propios para la comunidad tech, además de personalización con IA. Para startups y equipos armamos packs a medida (Onboarding, Eventos e Inversionistas) que pueden incluir polos, poleras, gorras y welcome kits.",
     },
     {
-      question: "¿Qué tipos de prendas ofrecen?",
-      answer: "Contamos con una amplia variedad de prendas: camisetas de diferentes cortes (classic, fit, oversized), hoodies, sweatshirts, tazas y accesorios. Todas nuestras prendas son de calidad premium, seleccionadas para garantizar la mejor durabilidad y confort para el sublimado textil.",
+      question: "¿Cuánto tarda la producción?",
+      answer:
+        "Para pedidos individuales de tienda o diseñador IA, la producción toma de 3 a 5 días hábiles desde la confirmación. En lotes para startups o eventos definimos el cronograma exacto al cotizar según volumen y acabados.",
     },
     {
-      question: "¿Cómo conservo mi prenda impresa?",
-      answer: "Para mantener tu diseño en perfectas condiciones, recomendamos lavar la prenda del revés con agua fría o tibia, usar detergentes suaves sin blanqueadores, y evitar la secadora directa. Planchar del revés a temperatura media. Estos cuidados simples asegurarán que tu diseño se mantenga vibrante por mucho tiempo.",
+      question: "¿Dónde entregan pedidos individuales y lotes para empresas?",
+      answer:
+        "Las compras individuales del catálogo se entregan actualmente en Arequipa. Para pedidos corporativos, startups y eventos tech atendemos proyectos en Perú y Chile; escríbenos por WhatsApp al +51 930 913 160 para coordinar muestra y envío.",
     },
     {
-      question: "¿Ofrecen diseños para grupos o eventos?",
-      answer: "¡Absolutamente! Puedes crear diseños personalizados para equipos, empresas, eventos especiales o grupos de amigos. Contáctanos directamente para pedidos por volumen y te ofreceremos opciones especiales y descuentos por cantidad.",
+      question: "¿Cómo pido una muestra gratis para mi startup o evento?",
+      answer:
+        "Escríbenos directamente por WhatsApp o agenda una llamada breve de 15 minutos. Revisamos la identidad de tu marca, el uso del merch (onboarding, conferencia o reunión clave) y coordinamos tu muestra.",
     },
     {
-      question: "¿Qué hacen con mi diseño original?",
-      answer: "Tus diseños son tuyos. Respetamos tu propiedad intelectual y creatividad. No usamos tus diseños para otros productos ni los compartimos. Sin embargo, si deseas compartir tu creación con la comunidad Monkya, tenemos una opción para publicar en nuestra galería y otros usuarios podrán inspirarse en tu arte.",
-    },
-    {
-      question: "¿Están disponibles en todo el Perú?",
-      answer: "Por ahora, operamos exclusivamente en Arequipa, Estamos creciendo con cuidado para mantener la calidad que nos define. Si quieres que Monkya llegue a tu ciudad, escríbenos a monkya-store@monkya.com y te avisamos antes que nadie."
+      question: "¿Cómo debo cuidar mi polo o polera?",
+      answer:
+        "Recomendamos lavar la prenda al revés con agua fría, usar detergente suave sin cloro y secar a la sombra. Si planchas, hazlo por el reverso a temperatura media evitando calor directo sobre el estampado.",
     },
   ],
 };

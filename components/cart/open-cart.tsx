@@ -1,39 +1,24 @@
-'use client';
+"use client";
 
-import { ShoppingCartIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
-import { AnimatePresence, motion } from 'framer-motion';
+import { ShoppingCartIcon } from "@heroicons/react/24/outline";
+import clsx from "clsx";
 
 export default function OpenCart({
   className,
-  quantity
+  quantity,
 }: {
   className?: string;
   quantity?: number;
 }) {
   return (
-    <motion.div 
-      className="relative flex h-11 w-11 items-center justify-center rounded-md border border-neutral-200 text-black transition-colors dark:border-neutral-700 dark:text-white"
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-    >
-      <ShoppingCartIcon
-        className={clsx('h-4 transition-all ease-in-out hover:scale-110', className)}
-      />
+    <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-monkya-cream/15 text-monkya-cream transition-colors hover:border-monkya-yellow/50 hover:text-monkya-yellow active:scale-[0.98]">
+      <ShoppingCartIcon className={clsx("h-4 w-4", className)} />
 
-      <AnimatePresence>
-        {quantity ? (
-          <motion.div 
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-            className="absolute right-0 top-0 -mr-2 -mt-2 h-4 w-4 rounded-sm bg-[#f2cd4e] text-[11px] font-medium text-[#272512] flex items-center justify-center"
-          >
-            {quantity}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-    </motion.div>
+      {quantity ? (
+        <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-md bg-monkya-yellow px-1 text-[11px] font-bold text-monkya-dark">
+          {quantity}
+        </span>
+      ) : null}
+    </div>
   );
 }

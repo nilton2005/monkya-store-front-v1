@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertTriangle, ArrowLeft, RotateCcw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,105 +12,67 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a1810] via-[#0d0c08] to-[#1a1810] flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center">
-        {/* Logo */}
-        <div className="mb-8">
+    <div className="flex min-h-[75dvh] items-center justify-center bg-monkya-canvas px-4 py-16">
+      <div className="w-full max-w-md rounded-2xl border border-monkya-cream/10 bg-monkya-surface p-8 text-center">
+        <div className="mb-6 flex items-center justify-center gap-2.5">
           <Image
-            src="/bannerMonkya.webp"
-            alt="Monkya"
-            width={150}
-            height={60}
-            className="mx-auto h-12 w-auto object-contain"
+            src="/brand/logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 object-contain"
           />
+          <span className="font-display text-base font-bold uppercase tracking-[0.24em] text-monkya-cream">
+            MONKYA
+          </span>
         </div>
 
-        {/* Error icon */}
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#f2cd4e]/10 border border-[#f2cd4e]/20">
-          <svg
-            className="h-10 w-10 text-[#f2cd4e]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-            />
-          </svg>
+        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-monkya-yellow/30 bg-monkya-yellow/10 text-monkya-yellow">
+          <AlertTriangle className="h-6 w-6" />
         </div>
 
-        {/* Error message */}
-        <h1 className="mb-3 text-2xl font-bold text-white">
-          Algo salió mal
+        <h1 className="text-2xl font-bold text-monkya-cream">
+          No pudimos cargar esta vista
         </h1>
-        <p className="mb-8 text-gray-400">
-          Ocurrió un error inesperado. No te preocupes, nuestro equipo ya fue
-          notificado. Por favor intenta de nuevo.
+        <p className="mt-2 text-sm leading-relaxed text-monkya-cream/65">
+          Ocurrió un problema inesperado. Puedes intentar recargar la página o
+          volver al inicio.
         </p>
 
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <button
+            type="button"
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f2cd4e] px-6 py-3 font-medium text-[#272512] hover:bg-[#e5b844] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-monkya-yellow px-5 py-3 text-sm font-semibold text-monkya-dark transition hover:bg-[#f6d768] active:scale-[0.98]"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-              />
-            </svg>
+            <RotateCcw className="h-4 w-4" />
             Intentar de nuevo
           </button>
-          
+
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-700 px-6 py-3 font-medium text-white hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-monkya-cream/15 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-cream/40 active:scale-[0.98]"
           >
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-              />
-            </svg>
+            <ArrowLeft className="h-4 w-4" />
             Ir al inicio
           </Link>
         </div>
 
-        {/* Help text */}
-        <p className="mt-8 text-sm text-gray-500">
-          ¿El problema persiste?{" "}
+        <p className="mt-7 text-xs text-monkya-cream/55">
+          ¿Necesitas ayuda con tu pedido?{" "}
           <a
-            href="https://wa.me/51999888777"
+            href="https://wa.me/51930913160"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#f2cd4e] hover:underline"
+            className="font-medium text-monkya-yellow hover:underline"
           >
-            Contáctanos por WhatsApp
+            Escríbenos al +51 930 913 160
           </a>
         </p>
 
-        {/* Error digest for debugging (only in development) */}
         {process.env.NODE_ENV === "development" && error.digest && (
-          <p className="mt-4 text-xs text-gray-600 font-mono">
-            Error ID: {error.digest}
+          <p className="mt-4 font-mono text-xs text-monkya-cream/40">
+            Digest: {error.digest}
           </p>
         )}
       </div>

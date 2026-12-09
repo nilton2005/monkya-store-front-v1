@@ -6,12 +6,30 @@
 :root {
   --color-monkya-yellow: #f2cd4e;
   --color-monkya-dark: #272512;
+  --color-monkya-canvas: #14130b;
+  --color-monkya-surface: #1d1b10;
+  --color-monkya-cream: #f5f4ee;
+  color-scheme: dark;
 }
 
-/* Colores de marca como utilidades: bg-monkya-yellow, text-monkya-dark, etc. */
+/* Tokens de marca Monkya para utilidades Tailwind v4 */
 @theme {
   --color-monkya-yellow: #f2cd4e;
   --color-monkya-dark: #272512;
+  --color-monkya-canvas: #14130b;
+  --color-monkya-surface: #1d1b10;
+  --color-monkya-cream: #f5f4ee;
+  --font-display: var(--font-josefin), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --animate-carousel: carousel 24s linear infinite;
+
+  @keyframes carousel {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
@@ -20,13 +38,13 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: rgb(245 244 238 / 0.12);
   }
-}
 
-@media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
+    background-color: var(--color-monkya-canvas);
+    color: var(--color-monkya-cream);
   }
 }
 
@@ -36,17 +54,76 @@
   }
 }
 
-@theme {
-  --animate-carousel: carousel 20s linear infinite;
+/* Native modal dialog scroll containment (modern-web-guidance: dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
 
-  @keyframes carousel {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(10 9 5 / 0.86);
+  backdrop-filter: blur(8px);
+}
+
+/* Semantic <details> accordion with progressive size animation (modern-web-guidance: accordion) */
+.monkya-accordion summary {
+  list-style: none;
+}
+
+.monkya-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.monkya-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.monkya-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .monkya-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Progressive scroll-driven story progress rail (modern-web-guidance: scrollytelling & motion) */
+@keyframes monkya-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .monkya-scroll-rail {
+      transform-origin: 0 50%;
+      animation: monkya-scroll-progress auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monkya-scroll-rail {
+    display: none;
   }
 }
 
 a,
 input,
-button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+button,
+summary {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-monkya-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-monkya-canvas;
 }

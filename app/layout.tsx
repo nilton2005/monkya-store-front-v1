@@ -1,20 +1,28 @@
+import { Analytics } from "@vercel/analytics/next";
 import { CartProvider } from "components/cart/cart-context";
-import Footer from "components/layout/footer";
+import { ConditionalFooter } from "components/layout/conditional-footer";
 import { Navbar } from "components/layout/navbar";
 import { GeistSans } from "geist/font/sans";
 import { getCart } from "lib/local-shopify";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
+import { Josefin_Sans } from "next/font/google";
 import { ReactNode } from "react";
 import { Toaster } from "sonner";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+
+const josefinSans = Josefin_Sans({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-josefin",
+  display: "swap",
+});
 
 const { SITE_NAME } = process.env;
 const siteName = SITE_NAME || "Monkya";
-const defaultTitle = `${siteName} | Camisetas personalizadas con IA`;
+const defaultTitle = `${siteName} | Merch premium en algodón Pima y diseño con IA`;
 const defaultDescription =
-  "Diseña polos y camisetas personalizadas con IA, explora modelos de la comunidad y compra online en minutos.";
+  "Diseño asistido por IA y producción con algodón pima peruano: polos, poleras y merch para startups, equipos tech y creadores.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -27,11 +35,11 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   keywords: [
-    "camisetas personalizadas",
+    "merch para startups",
+    "polos algodón pima",
     "polos personalizados",
-    "diseno con IA",
-    "ropa personalizada",
-    "tienda online de camisetas",
+    "diseño con IA",
+    "merch equipos tech Perú",
   ],
   category: "ecommerce",
   robots: {
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteName} tienda online`,
+        alt: `${siteName} · Merch en algodón Pima peruano`,
       },
     ],
   },
@@ -74,14 +82,13 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  // Don't await the fetch, pass the Promise to the context provider
   const cart = getCart();
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteName,
     url: baseUrl,
-    logo: `${baseUrl}/bannerMonkya.webp`,
+    logo: `${baseUrl}/brand/logo.png`,
   };
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -96,8 +103,11 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="es" className={GeistSans.variable}>
-      <body className="bg-neutral-50 text-black selection:bg-teal-300 dark:bg-neutral-900 dark:text-white dark:selection:bg-pink-500 dark:selection:text-white">
+    <html
+      lang="es"
+      className={`dark ${GeistSans.variable} ${josefinSans.variable}`}
+    >
+      <body className="min-h-[100dvh] bg-monkya-canvas font-sans text-monkya-cream antialiased selection:bg-monkya-yellow selection:text-monkya-dark">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -112,11 +122,16 @@ export default async function RootLayout({
         />
         <CartProvider cartPromise={cart}>
           <Navbar />
-          <main>
-            {children}
-            <Toaster closeButton />
-          </main>
-          <Footer />
+          <main>{children}</main>
+          <ConditionalFooter />
+          <Toaster
+            theme="dark"
+            closeButton
+            toastOptions={{
+              className:
+                "border border-monkya-cream/15 bg-monkya-surface text-monkya-cream",
+            }}
+          />
         </CartProvider>
         <Analytics />
       </body>

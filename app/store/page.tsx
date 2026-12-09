@@ -8,7 +8,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Tienda",
   description:
-    "Explora toda la tienda de Monkya: camisetas y polos personalizados con disenos unicos.",
+    "Explora el catálogo de polos y poleras Monkya o crea tu propio diseño con IA.",
   alternates: {
     canonical: "/store",
   },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Tienda | Monkya",
     description:
-      "Catalogo completo de camisetas personalizadas y disenos creados con IA en Monkya.",
+      "Polos y poleras para desarrolladores, creadores y equipos tech.",
   },
 };
 
@@ -26,49 +26,56 @@ export default async function StorePage({
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const { sort, q, category, world, sub } = params as { [key: string]: string };
+  const { sort, q, category, world, sub } = (params || {}) as {
+    [key: string]: string;
+  };
   const { sortKey, reverse } =
     sorting.find((item) => item.slug === sort) || defaultSort;
 
-  let products = await getProducts({ sortKey, reverse, query: q });
+  let products = (await getProducts({ sortKey, reverse, query: q })).filter(
+    (p) => !p.tags.includes("generated"),
+  );
 
-  // Filter dynamically by category, world and sub
   if (category && category !== "all") {
     products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(category.toLowerCase()))
+      p.tags.some((t) => t.toLowerCase().includes(category.toLowerCase())),
     );
   }
 
   if (world && world !== "all") {
     products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(world.toLowerCase()))
+      p.tags.some((t) => t.toLowerCase().includes(world.toLowerCase())),
     );
   }
 
   if (sub && sub !== "all") {
     products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(sub.toLowerCase()))
+      p.tags.some((t) => t.toLowerCase().includes(sub.toLowerCase())),
     );
   }
 
-  const resultsText = products.length > 1 ? "productos" : "producto";
+  const resultsText = products.length === 1 ? "prenda" : "prendas";
 
   return (
     <>
-      {/* Hero con buscador */}
-      <div className="mb-8">
-        <h1 className="text-4xl md:text-5xl font-bold text-slate-200 mb-2 text-center">
-          Tienda
-        </h1>
-        <p className="text-slate-400 text-center mb-6">
-          Explora nuestra colección de prendas únicas
-        </p>
-        
-        <Search />
+      <div className="mb-8 border-b border-monkya-cream/10 pb-6">
+        <div className="mb-5">
+          <h1 className="text-3xl font-bold tracking-tight text-monkya-cream md:text-4xl">
+            Catálogo de polos y poleras
+          </h1>
+          <p className="mt-1.5 text-sm text-monkya-cream/65">
+            Modelos listos para pedir hoy o inspírate antes de usar el diseñador
+            con IA.
+          </p>
+        </div>
 
-        <p className="mt-6">
+        <div className="max-w-md">
+          <Search />
+        </div>
+
+        <p className="mt-5 text-xs uppercase tracking-[0.16em] text-monkya-cream/55">
           Mostrando{" "}
-          <span className="font-bold text-[#f2cd4e]">{products.length}</span>{" "}
+          <span className="font-bold text-monkya-yellow">{products.length}</span>{" "}
           {resultsText}
         </p>
       </div>
@@ -78,7 +85,12 @@ export default async function StorePage({
           <ProductGridItems products={products} />
         </Grid>
       ) : (
-        <p className="text-slate-400">No hay productos disponibles.</p>
+        <div className="rounded-2xl border border-monkya-cream/10 bg-monkya-surface p-10 text-center">
+          <p className="text-sm text-monkya-cream/70">
+            No encontramos prendas con esos filtros. Prueba otra categoría o
+            crea tu propio modelo en el diseñador IA.
+          </p>
+        </div>
       )}
     </>
   );
