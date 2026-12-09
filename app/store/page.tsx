@@ -26,11 +26,31 @@ export default async function StorePage({
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const { sort } = params as { [key: string]: string };
+  const { sort, q, category, world, sub } = params as { [key: string]: string };
   const { sortKey, reverse } =
     sorting.find((item) => item.slug === sort) || defaultSort;
 
-  const products = await getProducts({ sortKey, reverse });
+  let products = await getProducts({ sortKey, reverse, query: q });
+
+  // Filter dynamically by category, world and sub
+  if (category && category !== "all") {
+    products = products.filter((p) =>
+      p.tags.some((t) => t.toLowerCase().includes(category.toLowerCase()))
+    );
+  }
+
+  if (world && world !== "all") {
+    products = products.filter((p) =>
+      p.tags.some((t) => t.toLowerCase().includes(world.toLowerCase()))
+    );
+  }
+
+  if (sub && sub !== "all") {
+    products = products.filter((p) =>
+      p.tags.some((t) => t.toLowerCase().includes(sub.toLowerCase()))
+    );
+  }
+
   const resultsText = products.length > 1 ? "productos" : "producto";
 
   return (
@@ -43,7 +63,9 @@ export default async function StorePage({
         <p className="text-slate-400 text-center mb-6">
           Explora nuestra colección de prendas únicas
         </p>
+        
         <Search />
+
         <p className="mt-6">
           Mostrando{" "}
           <span className="font-bold text-[#f2cd4e]">{products.length}</span>{" "}
