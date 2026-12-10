@@ -121,6 +121,100 @@ dialog::backdrop {
   }
 }
 
+/* Registered custom properties for smooth spotlight & dawn aperture interpolation (modern-web-guidance: interactive-content-reveal) */
+@property --spot-inner {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --spot-outer {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --dawn-inner {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --dawn-outer {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.monkya-spotlight-stage {
+  --spot-x: 50%;
+  --spot-y: 35%;
+  --spot-inner: 0px;
+  --spot-outer: 0px;
+}
+
+.monkya-spotlight-stage:hover,
+.monkya-spotlight-stage:focus-within {
+  --spot-inner: 140px;
+  --spot-outer: 460px;
+}
+
+.monkya-spotlight-layer {
+  pointer-events: none;
+  transition:
+    --spot-inner 0.35s ease-out,
+    --spot-outer 0.35s ease-out;
+  background: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    rgb(242 205 78 / 0.13) 0%,
+    rgb(242 205 78 / 0.04) 45%,
+    transparent 75%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    black var(--spot-inner, 0px),
+    transparent var(--spot-outer, 0px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    black var(--spot-inner, 0px),
+    transparent var(--spot-outer, 0px)
+  );
+  mask-repeat: no-repeat;
+}
+
+.monkya-dawn-veil {
+  --dawn-inner: 0%;
+  --dawn-outer: 0%;
+  transition:
+    --dawn-inner 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    --dawn-outer 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease-out;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 42%,
+    transparent var(--dawn-inner, 0%),
+    black var(--dawn-outer, 0%)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 42%,
+    transparent var(--dawn-inner, 0%),
+    black var(--dawn-outer, 0%)
+  );
+  mask-repeat: no-repeat;
+}
+
+.monkya-dawn-veil[data-phase="open"] {
+  --dawn-inner: 115%;
+  --dawn-outer: 150%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monkya-spotlight-layer,
+  .monkya-dawn-veil {
+    transition: none !important;
+  }
+}
+
 a,
 input,
 button,

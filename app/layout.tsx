@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { CartProvider } from "components/cart/cart-context";
+import { StudioDawnIntro } from "components/experience/studio-dawn-intro";
 import { ConditionalFooter } from "components/layout/conditional-footer";
 import { Navbar } from "components/layout/navbar";
 import { GeistSans } from "geist/font/sans";
@@ -121,6 +122,7 @@ export default async function RootLayout({
           }}
         />
         <CartProvider cartPromise={cart}>
+          <StudioDawnIntro />
           <Navbar />
           <main>{children}</main>
           <ConditionalFooter />

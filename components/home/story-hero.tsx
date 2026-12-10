@@ -1,5 +1,6 @@
 "use client";
 
+import { triggerDawnIntroReplay } from "components/experience/studio-dawn-intro";
 import {
   motion,
   useMotionValue,
@@ -8,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
@@ -53,11 +54,35 @@ export function StoryHero() {
     pointerY.set(0);
   };
 
+  const handleStageSpotMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty("--spot-x", `${x.toFixed(1)}%`);
+    el.style.setProperty("--spot-y", `${y.toFixed(1)}%`);
+  };
+
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden bg-monkya-canvas pb-14 pt-10 lg:pb-20 lg:pt-14"
+      onPointerMove={handleStageSpotMove}
+      className="monkya-spotlight-stage relative flex min-h-[calc(100dvh-4.5rem)] items-center overflow-hidden bg-monkya-canvas pb-14 pt-10 lg:pb-20 lg:pt-14"
     >
+      {/* Foco de estudio reactivo al cursor */}
+      <div aria-hidden className="monkya-spotlight-layer absolute inset-0" />
+
+      {/* Control discreto para volver a ver la entrada de amanecer */}
+      <button
+        type="button"
+        onClick={triggerDawnIntroReplay}
+        title="Repetir efecto de bienvenida"
+        className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-lg border border-monkya-cream/12 bg-monkya-surface/70 px-2.5 py-1 font-mono text-[10px] text-monkya-cream/55 backdrop-blur-xs transition hover:border-monkya-yellow/50 hover:text-monkya-yellow sm:right-6 lg:right-8"
+      >
+        <Sun className="h-3 w-3 text-monkya-yellow" />
+        <span>INTRO</span>
+      </button>
       {/* Marca de agua editorial del mono (opacidad sutil como en presentacion.pdf) */}
       <div
         aria-hidden

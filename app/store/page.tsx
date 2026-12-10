@@ -1,24 +1,30 @@
-import Grid from "components/grid";
-import Search from "components/layout/navbar/search";
-import ProductGridItems from "components/layout/product-grid-items";
+import { GarmentRail3D } from "components/store/garment-rail-3d";
 import { defaultSort, sorting } from "lib/constants";
 import { getProducts } from "lib/local-shopify";
 import { Metadata } from "next";
+import Link from "next/link";
+import { cn } from "utils/cn";
 
 export const metadata: Metadata = {
-  title: "Tienda",
+  title: "Showroom 3D",
   description:
-    "Explora el catálogo de polos y poleras Monkya o crea tu propio diseño con IA.",
+    "Explora las prendas de Monkya en nuestro riel espacial 3D interactivo o diseña la tuya con IA.",
   alternates: {
     canonical: "/store",
   },
   openGraph: {
     type: "website",
-    title: "Tienda | Monkya",
+    title: "Showroom 3D | Monkya",
     description:
-      "Polos y poleras para desarrolladores, creadores y equipos tech.",
+      "Polos y poleras flotando en un riel 3D interactivo para desarrolladores y equipos tech.",
   },
 };
+
+const FILTERS = [
+  { label: "ALL", slug: "all" },
+  { label: "POLOS", slug: "camiseta" },
+  { label: "POLERAS", slug: "hoodie" },
+];
 
 export default async function StorePage({
   searchParams,
@@ -26,72 +32,76 @@ export default async function StorePage({
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const { sort, q, category, world, sub } = (params || {}) as {
+  const { sort, q, category } = (params || {}) as {
     [key: string]: string;
   };
+  const activeCategory = category || "all";
+
   const { sortKey, reverse } =
     sorting.find((item) => item.slug === sort) || defaultSort;
 
-  let products = (await getProducts({ sortKey, reverse, query: q })).filter(
-    (p) => !p.tags.includes("generated"),
-  );
+  const allProducts = await getProducts({ sortKey, reverse, query: q });
+  const aiTemplate = allProducts.find((p) => p.tags.includes("generated"));
 
-  if (category && category !== "all") {
+  let products = allProducts.filter((p) => !p.tags.includes("generated"));
+
+  if (activeCategory !== "all") {
     products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(category.toLowerCase())),
+      p.tags.some((t) =>
+        t.toLowerCase().includes(activeCategory.toLowerCase()),
+      ),
     );
   }
-
-  if (world && world !== "all") {
-    products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(world.toLowerCase())),
-    );
-  }
-
-  if (sub && sub !== "all") {
-    products = products.filter((p) =>
-      p.tags.some((t) => t.toLowerCase().includes(sub.toLowerCase())),
-    );
-  }
-
-  const resultsText = products.length === 1 ? "prenda" : "prendas";
 
   return (
-    <>
-      <div className="mb-8 border-b border-monkya-cream/10 pb-6">
-        <div className="mb-5">
-          <h1 className="text-3xl font-bold tracking-tight text-monkya-cream md:text-4xl">
-            Catálogo de polos y poleras
+    <section className="pb-16 pt-6 md:pb-24 md:pt-8">
+      {/* Cabecera espacial minimalista */}
+      <div className="mx-auto mb-4 flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-end sm:px-6 lg:px-8">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-monkya-cream sm:text-3xl">
+            Showroom
           </h1>
-          <p className="mt-1.5 text-sm text-monkya-cream/65">
-            Modelos listos para pedir hoy o inspírate antes de usar el diseñador
-            con IA.
+          <p className="mt-1 text-xs text-monkya-cream/55 sm:text-sm">
+            Desplaza el cursor a izquierda o derecha para mover la fila de
+            prendas.
           </p>
         </div>
 
-        <div className="max-w-md">
-          <Search />
-        </div>
-
-        <p className="mt-5 text-xs uppercase tracking-[0.16em] text-monkya-cream/55">
-          Mostrando{" "}
-          <span className="font-bold text-monkya-yellow">{products.length}</span>{" "}
-          {resultsText}
-        </p>
+        {/* Filtros minimalistas sin sidebars pesados */}
+        <nav
+          aria-label="Filtrar prendas por tipo"
+          className="flex flex-wrap items-center gap-1.5 font-mono text-xs"
+        >
+          {FILTERS.map((filter) => {
+            const isActive = activeCategory === filter.slug;
+            const href =
+              filter.slug === "all"
+                ? "/store"
+                : `/store?category=${filter.slug}`;
+            return (
+              <Link
+                key={filter.slug}
+                href={href}
+                className={cn(
+                  "rounded-xl px-3.5 py-1.5 transition-colors",
+                  isActive
+                    ? "bg-monkya-cream font-bold text-monkya-dark"
+                    : "border border-monkya-cream/15 text-monkya-cream/65 hover:border-monkya-yellow/50 hover:text-monkya-cream",
+                )}
+              >
+                {filter.label}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
 
-      {products.length > 0 ? (
-        <Grid className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-          <ProductGridItems products={products} />
-        </Grid>
-      ) : (
-        <div className="rounded-2xl border border-monkya-cream/10 bg-monkya-surface p-10 text-center">
-          <p className="text-sm text-monkya-cream/70">
-            No encontramos prendas con esos filtros. Prueba otra categoría o
-            crea tu propio modelo en el diseñador IA.
-          </p>
-        </div>
-      )}
-    </>
+      {/* Riel 3D sin cuadrículas */}
+      <GarmentRail3D
+        products={products}
+        includeAISlot={true}
+        aiStartingPrice={aiTemplate?.priceRange.minVariantPrice}
+      />
+    </section>
   );
 }

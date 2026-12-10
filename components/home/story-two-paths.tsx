@@ -1,7 +1,6 @@
 import Price from "components/price";
-import type { Money, Product } from "lib/shopify/types";
+import type { Money } from "lib/shopify/types";
 import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 const B2B_PACKS = [
@@ -26,14 +25,12 @@ interface StoryTwoPathsProps {
   aiStartingPrice?: Money;
   poloStartingPrice?: Money;
   poleraStartingPrice?: Money;
-  featuredCatalog: Product[];
 }
 
 export function StoryTwoPaths({
   aiStartingPrice,
   poloStartingPrice,
   poleraStartingPrice,
-  featuredCatalog,
 }: StoryTwoPathsProps) {
   return (
     <section
@@ -52,27 +49,29 @@ export function StoryTwoPaths({
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          {/* Camino A · Para ti */}
+          {/* Camino A · Para ti (cero cuadraditos de productos repetidos) */}
           <div className="flex flex-col justify-between rounded-2xl border border-monkya-cream/12 bg-monkya-surface p-6 md:p-8">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-2xl font-bold text-monkya-cream">
                   Para ti
                 </h3>
-                <span className="rounded-lg border border-monkya-cream/15 px-3 py-1 text-xs font-medium text-monkya-cream/70">
+                <span className="rounded-lg border border-monkya-cream/15 px-3 py-1 font-mono text-xs text-monkya-cream/70">
                   3 a 5 días hábiles
                 </span>
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-monkya-cream/75">
-                Diseña tu polo con IA o elige un modelo de la comunidad.
+                Genera un arte propio con inteligencia artificial o recorre el
+                showroom 3D para llevarte una pieza lista para usar.
               </p>
 
-              {/* Precios leídos dinámicamente del catálogo */}
-              <dl className="mt-6 grid grid-cols-3 gap-3 rounded-xl border border-monkya-cream/10 bg-monkya-canvas p-4 text-xs">
-                <div>
-                  <dt className="text-monkya-cream/55">Diseño IA</dt>
-                  <dd className="mt-1 text-sm font-bold text-monkya-yellow">
+              <dl className="mt-8 divide-y divide-monkya-cream/10 border-y border-monkya-cream/10 text-sm">
+                <div className="flex items-center justify-between py-4">
+                  <dt className="text-monkya-cream/70">
+                    Prenda diseñada por ti con IA
+                  </dt>
+                  <dd className="font-mono font-bold text-monkya-yellow">
                     {aiStartingPrice ? (
                       <Price
                         amount={aiStartingPrice.amount}
@@ -80,13 +79,15 @@ export function StoryTwoPaths({
                         currencyCodeClassName="hidden"
                       />
                     ) : (
-                      "En tienda"
+                      "En showroom"
                     )}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-monkya-cream/55">Polos desde</dt>
-                  <dd className="mt-1 text-sm font-bold text-monkya-cream">
+                <div className="flex items-center justify-between py-4">
+                  <dt className="text-monkya-cream/70">
+                    Polos de colección desde
+                  </dt>
+                  <dd className="font-mono font-bold text-monkya-cream">
                     {poloStartingPrice ? (
                       <Price
                         amount={poloStartingPrice.amount}
@@ -94,13 +95,15 @@ export function StoryTwoPaths({
                         currencyCodeClassName="hidden"
                       />
                     ) : (
-                      "En tienda"
+                      "En showroom"
                     )}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-monkya-cream/55">Poleras desde</dt>
-                  <dd className="mt-1 text-sm font-bold text-monkya-cream">
+                <div className="flex items-center justify-between py-4">
+                  <dt className="text-monkya-cream/70">
+                    Poleras con capucha desde
+                  </dt>
+                  <dd className="font-mono font-bold text-monkya-cream">
                     {poleraStartingPrice ? (
                       <Price
                         amount={poleraStartingPrice.amount}
@@ -108,47 +111,11 @@ export function StoryTwoPaths({
                         currencyCodeClassName="hidden"
                       />
                     ) : (
-                      "En tienda"
+                      "En showroom"
                     )}
                   </dd>
                 </div>
               </dl>
-
-              {/* Muestra de productos propios del catálogo (sin marcas de terceros) */}
-              {featuredCatalog.length > 0 && (
-                <div className="mt-6 grid grid-cols-2 gap-4">
-                  {featuredCatalog.map((product) => (
-                    <Link
-                      key={product.handle}
-                      href={`/product/${product.handle}`}
-                      className="group overflow-hidden rounded-xl border border-monkya-cream/10 bg-monkya-canvas transition hover:border-monkya-yellow/50"
-                    >
-                      <div className="relative aspect-square w-full bg-monkya-cream p-3">
-                        <Image
-                          src={product.featuredImage.url}
-                          alt={product.title}
-                          fill
-                          sizes="(min-width: 1024px) 18vw, 44vw"
-                          className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="flex items-center justify-between gap-2 p-3 text-xs">
-                        <span className="truncate font-semibold text-monkya-cream">
-                          {product.title}
-                        </span>
-                        <Price
-                          className="shrink-0 font-bold text-monkya-yellow"
-                          amount={product.priceRange.minVariantPrice.amount}
-                          currencyCode={
-                            product.priceRange.minVariantPrice.currencyCode
-                          }
-                          currencyCodeClassName="hidden"
-                        />
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -163,7 +130,7 @@ export function StoryTwoPaths({
                 href="/store"
                 className="group inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-monkya-cream/20 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-yellow hover:text-monkya-yellow active:scale-[0.98] whitespace-nowrap"
               >
-                Ver la tienda
+                Abrir showroom 3D
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -176,7 +143,7 @@ export function StoryTwoPaths({
                 <h3 className="text-2xl font-bold text-monkya-cream">
                   Para tu equipo
                 </h3>
-                <span className="rounded-lg border border-monkya-yellow/40 bg-monkya-yellow/10 px-3 py-1 text-xs font-semibold text-monkya-yellow">
+                <span className="rounded-lg border border-monkya-yellow/40 bg-monkya-yellow/10 px-3 py-1 font-mono text-xs font-semibold text-monkya-yellow">
                   Startups y eventos
                 </span>
               </div>
@@ -193,7 +160,7 @@ export function StoryTwoPaths({
                       <h4 className="text-base font-semibold text-monkya-cream">
                         {pack.name}
                       </h4>
-                      <span className="text-xs font-medium text-monkya-yellow">
+                      <span className="font-mono text-xs text-monkya-yellow">
                         Bajo cotización
                       </span>
                     </div>
