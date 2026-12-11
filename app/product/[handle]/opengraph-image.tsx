@@ -6,6 +6,7 @@ import {
 } from "lib/og/share-card";
 
 // Vista previa al compartir un producto: la prenda al centro y el logo en la esquina.
+// La foto se convierte a PNG en share-card (las WebP del catálogo no se dibujaban).
 export const size = SHARE_CARD_SIZE;
 export const contentType = "image/png";
 export const alt = "Prenda Monkya";
