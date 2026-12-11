@@ -45,11 +45,7 @@ export function StoryProblemTurn() {
     [0, 0.45],
     ["grayscale(15%) contrast(95%)", "grayscale(90%) contrast(70%)"],
   );
-  const genericScale = useTransform(
-    scrollYProgress,
-    [0, 0.45],
-    [1, 0.96],
-  );
+  const genericScale = useTransform(scrollYProgress, [0, 0.45], [1, 0.96]);
   const monkyaRevealOpacity = useTransform(
     scrollYProgress,
     [0.35, 0.72],
@@ -60,13 +56,13 @@ export function StoryProblemTurn() {
   return (
     <section
       ref={containerRef}
-      className="border-t border-monkya-cream/10 bg-monkya-surface/40 py-20 md:py-28"
+      className="relative bg-monkya-canvas py-24 md:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Capítulo 1: El problema */}
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <h2 className="text-3xl font-bold tracking-tight leading-[1.12] text-monkya-cream sm:text-4xl">
+            <h2 className="text-4xl font-bold tracking-tight leading-[1.08] text-monkya-cream sm:text-5xl">
               Las startups cuidan cada detalle de su producto y su marca… menos
               el merch.
             </h2>
@@ -85,7 +81,7 @@ export function StoryProblemTurn() {
                   }}
                   className="flex gap-4 py-5"
                 >
-                  <span className="mt-0.5 font-mono text-xs font-semibold text-monkya-cream/45">
+                  <span className="font-display text-lg font-bold leading-6 text-monkya-cream/40">
                     {problem.index}
                   </span>
                   <div>
@@ -100,7 +96,7 @@ export function StoryProblemTurn() {
               ))}
             </ol>
 
-            <p className="mt-8 rounded-2xl border border-monkya-cream/10 bg-monkya-canvas p-5 text-sm font-medium leading-relaxed text-monkya-cream/85">
+            <p className="mt-10 max-w-md border-l-2 border-monkya-yellow pl-5 text-xl font-semibold leading-snug text-monkya-cream">
               El resultado: la marca que tanto cuidaste se ve genérica justo
               cuando más importa.
             </p>
@@ -114,23 +110,19 @@ export function StoryProblemTurn() {
                   ? undefined
                   : { filter: genericFilter, scale: genericScale }
               }
-              className="rounded-2xl border border-monkya-cream/10 bg-monkya-canvas/70 p-6"
+              className="rounded-lg bg-monkya-surface p-6"
             >
               <div className="flex items-center justify-between text-xs text-monkya-cream/45">
-                <span className="font-mono">Imprenta tradicional</span>
+                <span className="font-semibold uppercase tracking-[0.14em]">
+                  Imprenta tradicional
+                </span>
                 <span>Lavado 02</span>
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-3 text-xs text-monkya-cream/55">
-                <div className="rounded-xl border border-dashed border-monkya-cream/15 p-3.5">
-                  Cuello cedido y sin etiqueta propia
-                </div>
-                <div className="rounded-xl border border-dashed border-monkya-cream/15 p-3.5">
-                  Tacto rígido o tela que pierde tono
-                </div>
-                <div className="rounded-xl border border-dashed border-monkya-cream/15 p-3.5">
-                  Lotes distintos en cada reposición
-                </div>
-              </div>
+              <ul className="mt-4 divide-y divide-monkya-cream/10 text-sm text-monkya-cream/55">
+                <li className="py-2.5">Cuello cedido y sin etiqueta propia</li>
+                <li className="py-2.5">Tacto rígido o tela que pierde tono</li>
+                <li className="py-2.5">Lotes distintos en cada reposición</li>
+              </ul>
             </motion.div>
 
             {/* Capítulo 2: El giro */}
@@ -140,14 +132,14 @@ export function StoryProblemTurn() {
                   ? undefined
                   : { opacity: monkyaRevealOpacity, y: monkyaRevealY }
               }
-              className="overflow-hidden rounded-2xl border border-monkya-yellow/35 bg-monkya-dark"
+              className="overflow-hidden rounded-lg bg-monkya-yellow text-monkya-dark"
             >
               <div className="grid items-center sm:grid-cols-12">
                 <div className="p-6 sm:col-span-7 md:p-8">
-                  <h2 className="text-2xl font-bold tracking-tight text-monkya-cream md:text-3xl">
+                  <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
                     No somos una imprenta más.
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-monkya-cream/80">
+                  <p className="mt-3 text-sm leading-relaxed text-monkya-dark/80">
                     Plataforma de diseño asistido por IA + producción con
                     materia prima peruana premium. Diseño, curaduría y calidad,
                     pensados para el mundo startup y tech.

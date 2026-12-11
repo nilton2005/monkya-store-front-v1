@@ -28,17 +28,17 @@ export default function Loading() {
         <div className="w-full md:w-1/2">
           {/* Title */}
           <div className="h-10 w-3/4 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800 mb-4" />
-          
+
           {/* Price */}
           <div className="h-8 w-32 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800 mb-6" />
-          
+
           {/* Description */}
           <div className="space-y-2 mb-8">
             <div className="h-4 w-full animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
             <div className="h-4 w-full animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
             <div className="h-4 w-2/3 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800" />
           </div>
-          
+
           {/* Variants */}
           <div className="mb-6">
             <div className="h-4 w-16 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800 mb-3" />
@@ -51,7 +51,7 @@ export default function Loading() {
               ))}
             </div>
           </div>
-          
+
           {/* Color variants */}
           <div className="mb-8">
             <div className="h-4 w-12 animate-pulse rounded bg-neutral-200 dark:bg-neutral-800 mb-3" />
@@ -64,7 +64,7 @@ export default function Loading() {
               ))}
             </div>
           </div>
-          
+
           {/* Add to cart button */}
           <div className="h-14 w-full animate-pulse rounded-full bg-neutral-200 dark:bg-neutral-800" />
         </div>

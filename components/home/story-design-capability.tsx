@@ -38,10 +38,10 @@ export function StoryDesignCapability() {
   const active = DESIGN_EXAMPLES[activeIndex] ?? DESIGN_EXAMPLES[0]!;
 
   return (
-    <section className="border-t border-monkya-cream/10 bg-monkya-surface/40 py-20 md:py-28">
+    <section className="bg-monkya-surface py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-monkya-cream sm:text-4xl">
+          <h2 className="text-4xl font-bold tracking-tight text-monkya-cream sm:text-5xl">
             Nuestra capacidad de diseño
           </h2>
           <p className="mt-3 text-base text-monkya-cream/70">
@@ -51,7 +51,7 @@ export function StoryDesignCapability() {
 
         <div className="mt-12 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Selector interactivo */}
-          <div className="space-y-3 lg:col-span-5">
+          <div className="divide-y divide-monkya-cream/12 border-y border-monkya-cream/12 lg:col-span-5">
             {DESIGN_EXAMPLES.map((example, idx) => {
               const isSelected = idx === activeIndex;
               return (
@@ -60,10 +60,10 @@ export function StoryDesignCapability() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "w-full rounded-2xl border p-5 text-left transition-colors",
+                    "relative block w-full py-5 pl-5 text-left transition-colors before:absolute before:inset-y-5 before:left-0 before:w-0.5 before:transition-colors",
                     isSelected
-                      ? "border-monkya-yellow bg-monkya-dark text-monkya-cream"
-                      : "border-monkya-cream/10 bg-monkya-canvas/60 text-monkya-cream/75 hover:border-monkya-cream/30",
+                      ? "before:bg-monkya-yellow"
+                      : "opacity-60 before:bg-transparent hover:opacity-100",
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -72,10 +72,10 @@ export function StoryDesignCapability() {
                     </span>
                     <span
                       className={cn(
-                        "rounded-lg px-2.5 py-1 text-xs font-medium",
+                        "text-xs font-medium",
                         isSelected
-                          ? "bg-monkya-yellow text-monkya-dark"
-                          : "bg-monkya-cream/10 text-monkya-cream/65",
+                          ? "text-monkya-yellow"
+                          : "text-monkya-cream/60",
                       )}
                     >
                       {example.context}
@@ -88,15 +88,15 @@ export function StoryDesignCapability() {
               );
             })}
 
-            <p className="pt-2 text-xs text-monkya-cream/45">
+            <p className="py-4 text-xs text-monkya-cream/45">
               Propuestas conceptuales de dirección creativa elaboradas por
               Monkya.
             </p>
           </div>
 
-          {/* Marco crema #F5F4EE para el mockup de prenda */}
+          {/* Fondo crema #F5F4EE para el mockup de prenda */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-monkya-cream/15 bg-monkya-cream p-6 text-monkya-dark sm:p-10">
+            <div className="overflow-hidden rounded-lg bg-monkya-cream p-6 text-monkya-dark sm:p-10">
               <div className="relative mx-auto aspect-[4/3] w-full max-w-lg">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div

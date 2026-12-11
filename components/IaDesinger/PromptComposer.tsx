@@ -1,20 +1,20 @@
 import {
-    ChevronDown,
-    ChevronLeft,
-    ChevronRight,
-    Edit3,
-    HelpCircle,
-    MousePointer,
-    RotateCcw,
-    Store,
-    Upload,
-    Wand2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Edit3,
+  HelpCircle,
+  MousePointer,
+  RotateCcw,
+  Store,
+  Upload,
+  Wand2,
 } from "lucide-react";
 import React, { useRef, useState } from "react";
 import { useAppStore } from "storeIA/useAppStore";
 import {
-    useImageEditing,
-    useImageGeneration,
+  useImageEditing,
+  useImageGeneration,
 } from "../../hooks/useImageGeneration";
 import { cn } from "../../utils/cn";
 import { blobToBase64 } from "../../utils/imageUtils";
@@ -209,16 +209,16 @@ export const PromptComposer: React.FC = () => {
 
   if (!showPromptPanel) {
     return (
-      <div className="w-8 bg-gray-950 border-r border-gray-800 flex flex-col items-center justify-center">
+      <div className="w-8 bg-monkya-canvas border-r border-monkya-cream/10 flex flex-col items-center justify-center">
         <button
           onClick={() => setShowPromptPanel(true)}
-          className="w-6 h-16 bg-gray-800 hover:bg-gray-700 rounded-r-lg border border-l-0 border-gray-700 flex items-center justify-center transition-colors group"
+          className="w-6 h-16 bg-monkya-surface hover:bg-monkya-dark rounded-r-lg border border-l-0 border-monkya-cream/12 flex items-center justify-center transition-colors group"
           title="Mostrar Panel"
         >
           <div className="flex flex-col space-y-1">
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
           </div>
         </button>
       </div>
@@ -229,11 +229,11 @@ export const PromptComposer: React.FC = () => {
   if (selectedTool !== "generate") {
     return (
       <>
-        <div className="w-[85vw] max-w-80 md:w-72 lg:w-80 h-full bg-gray-950 border-r border-gray-800 p-3 md:p-4 lg:p-6 flex flex-col space-y-3 md:space-y-4 overflow-y-auto">
+        <div className="w-[85vw] max-w-80 md:w-72 lg:w-80 h-full bg-monkya-canvas border-r border-monkya-cream/10 p-3 md:p-4 lg:p-6 flex flex-col space-y-3 md:space-y-4 overflow-y-auto">
           {/* Mode Selector */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-medium text-gray-300">Modo</h3>
+              <h3 className="text-sm font-medium text-monkya-cream/80">Modo</h3>
               <Button
                 variant="ghost"
                 size="icon"
@@ -255,8 +255,8 @@ export const PromptComposer: React.FC = () => {
                   className={cn(
                     "flex flex-col items-center p-3 rounded-lg border transition-all duration-200",
                     selectedTool === tool.id
-                      ? "bg-yellow-400/10 border-yellow-400/50 text-yellow-400"
-                      : "bg-gray-900 border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-gray-300",
+                      ? "bg-monkya-yellow/10 border-monkya-yellow/50 text-monkya-yellow"
+                      : "bg-monkya-canvas border-monkya-cream/12 text-monkya-cream/60 hover:bg-monkya-surface hover:text-monkya-cream/80",
                   )}
                 >
                   <tool.icon className="h-5 w-5 mb-1" />
@@ -268,12 +268,12 @@ export const PromptComposer: React.FC = () => {
 
           {/* File Upload para Edit/Mask */}
           <div>
-            <label className="text-sm font-medium text-gray-300 mb-1 block">
+            <label className="text-sm font-medium text-monkya-cream/80 mb-1 block">
               {selectedTool === "edit"
                 ? "Referencias de estilo"
                 : "Subir imagen"}
             </label>
-            <p className="text-xs text-gray-500 mb-3">
+            <p className="text-xs text-monkya-cream/45 mb-3">
               {selectedTool === "mask"
                 ? "Edita una imagen con máscaras"
                 : "Sube una imagen para editar"}
@@ -305,7 +305,7 @@ export const PromptComposer: React.FC = () => {
 
           {/* Prompt para edición */}
           <div>
-            <label className="text-sm font-medium text-gray-300 mb-2 block">
+            <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
               Describe tus cambios
             </label>
             <Textarea
@@ -323,7 +323,7 @@ export const PromptComposer: React.FC = () => {
           >
             {isGenerating ? (
               <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900 mr-2" />{" "}
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-monkya-canvas mr-2" />{" "}
                 Procesando...
               </>
             ) : (
@@ -346,11 +346,13 @@ export const PromptComposer: React.FC = () => {
   // Render principal para modo GENERATE con pasos
   return (
     <>
-      <div className="w-[85vw] max-w-96 md:w-80 lg:w-96 h-full bg-gray-950 border-r border-gray-800 flex flex-col overflow-hidden">
+      <div className="w-[85vw] max-w-96 md:w-80 lg:w-96 h-full bg-monkya-canvas border-r border-monkya-cream/10 flex flex-col overflow-hidden">
         {/* Header con pasos */}
-        <div className="p-3 border-b border-gray-800">
+        <div className="p-3 border-b border-monkya-cream/10">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium text-gray-300">Crear Diseño</h3>
+            <h3 className="text-sm font-medium text-monkya-cream/80">
+              Crear Diseño
+            </h3>
             <Button
               variant="ghost"
               size="icon"
@@ -370,10 +372,10 @@ export const PromptComposer: React.FC = () => {
                   className={cn(
                     "flex items-center justify-center w-8 h-8 rounded-full text-xs font-medium transition-all",
                     currentStep === step
-                      ? "bg-yellow-400 text-gray-900"
+                      ? "bg-monkya-yellow text-monkya-dark"
                       : currentStep > step
-                        ? "bg-green-500 text-white"
-                        : "bg-gray-800 text-gray-500",
+                        ? "bg-monkya-yellow/15 text-monkya-yellow"
+                        : "bg-monkya-surface text-monkya-cream/45",
                   )}
                 >
                   {currentStep > step ? "✓" : step}
@@ -382,14 +384,16 @@ export const PromptComposer: React.FC = () => {
                   <div
                     className={cn(
                       "flex-1 h-0.5 mx-2",
-                      currentStep > step ? "bg-green-500" : "bg-gray-800",
+                      currentStep > step
+                        ? "bg-monkya-yellow/50"
+                        : "bg-monkya-surface",
                     )}
                   />
                 )}
               </React.Fragment>
             ))}
           </div>
-          <div className="flex justify-between mt-1 text-[10px] text-gray-500">
+          <div className="flex justify-between mt-1 text-[10px] text-monkya-cream/45">
             <span>Producto</span>
             <span>Estilo</span>
             <span>Diseño</span>
@@ -409,7 +413,7 @@ export const PromptComposer: React.FC = () => {
           {currentStep === 2 && (
             <div className="space-y-4">
               <StyleSelector />
-              <div className="border-t border-gray-800 pt-4">
+              <div className="border-t border-monkya-cream/10 pt-4">
                 <DesignPositionSelector />
               </div>
             </div>
@@ -419,58 +423,58 @@ export const PromptComposer: React.FC = () => {
           {currentStep === 3 && (
             <div className="space-y-4">
               {/* Resumen de configuración */}
-              <div className="p-3 bg-gray-900 rounded-lg border border-gray-800">
-                <h4 className="text-xs font-medium text-gray-400 mb-2">
+              <div className="p-3 bg-monkya-canvas rounded-lg border border-monkya-cream/10">
+                <h4 className="text-xs font-medium text-monkya-cream/60 mb-2">
                   Tu configuración:
                 </h4>
                 <div className="space-y-1 text-xs">
-                  <p className="text-gray-300">
-                    <span className="text-gray-500">Prenda:</span>{" "}
+                  <p className="text-monkya-cream/80">
+                    <span className="text-monkya-cream/45">Prenda:</span>{" "}
                     {productConfig.type === "polo" ? "Polo" : "Polera"}{" "}
                     {productConfig.color}
                   </p>
                   {productConfig.type === "polo" && (
-                    <p className="text-gray-300">
-                      <span className="text-gray-500">Manga:</span>{" "}
+                    <p className="text-monkya-cream/80">
+                      <span className="text-monkya-cream/45">Manga:</span>{" "}
                       {productConfig.sleeveType === "manga-corta"
                         ? "Corta"
                         : "Larga"}
                     </p>
                   )}
                   {productConfig.type === "polera" && (
-                    <p className="text-gray-300">
-                      <span className="text-gray-500">Capucha:</span>{" "}
+                    <p className="text-monkya-cream/80">
+                      <span className="text-monkya-cream/45">Capucha:</span>{" "}
                       {productConfig.hoodType === "con-gorro"
                         ? "Con gorro"
                         : "Sin gorro"}
                     </p>
                   )}
-                  <p className="text-gray-300">
-                    <span className="text-gray-500">Cuello:</span>{" "}
+                  <p className="text-monkya-cream/80">
+                    <span className="text-monkya-cream/45">Cuello:</span>{" "}
                     {productConfig.neckType === "v" ? "V" : "Circular"}
                   </p>
-                  <p className="text-gray-300">
-                    <span className="text-gray-500">Material:</span>{" "}
+                  <p className="text-monkya-cream/80">
+                    <span className="text-monkya-cream/45">Material:</span>{" "}
                     {productConfig.material === "pima"
                       ? "Algodón Pima"
                       : "Algodón 100%"}
                   </p>
-                  <p className="text-gray-300">
-                    <span className="text-gray-500">Ubicaciones:</span>{" "}
+                  <p className="text-monkya-cream/80">
+                    <span className="text-monkya-cream/45">Ubicaciones:</span>{" "}
                     {designConfig.positions.length}
                   </p>
-                  <p className="text-yellow-400/80 text-[10px] mt-1">
-                    🐵 Logo Monkya incluido
+                  <p className="text-monkya-yellow/80 text-[10px] mt-1">
+                    Logo Monkya incluido
                   </p>
                 </div>
               </div>
 
               {/* Imagen de referencia */}
               <div>
-                <label className="text-sm font-medium text-gray-300 mb-2 block">
+                <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
                   Imagen de referencia (opcional)
                 </label>
-                <p className="text-xs text-gray-500 mb-2">
+                <p className="text-xs text-monkya-cream/45 mb-2">
                   Solo se extraerá el diseño, no los colores
                 </p>
                 <input
@@ -505,11 +509,11 @@ export const PromptComposer: React.FC = () => {
                         <img
                           src={img}
                           alt={`Ref ${i + 1}`}
-                          className="w-full h-16 object-cover rounded border border-gray-700"
+                          className="w-full h-16 object-cover rounded border border-monkya-cream/12"
                         />
                         <button
                           onClick={() => removeUploadedImage(i)}
-                          className="absolute top-1 right-1 bg-gray-900/80 text-gray-400 hover:text-white rounded-full p-1"
+                          className="absolute top-1 right-1 bg-monkya-canvas/80 text-monkya-cream/60 hover:text-monkya-cream rounded-full p-1"
                         >
                           ×
                         </button>
@@ -522,7 +526,7 @@ export const PromptComposer: React.FC = () => {
               {/* Prompt del usuario */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-sm font-medium text-gray-300">
+                  <label className="text-sm font-medium text-monkya-cream/80">
                     Describe tu diseño
                   </label>
                   <Button
@@ -546,15 +550,15 @@ export const PromptComposer: React.FC = () => {
                 {validationError && (
                   <p className="text-xs text-red-400 mt-1">{validationError}</p>
                 )}
-                <div className="mt-1 flex items-center text-xs text-gray-500">
+                <div className="mt-1 flex items-center text-xs text-monkya-cream/45">
                   <div
                     className={cn(
                       "h-2 w-2 rounded-full mr-2",
                       currentPrompt.length < 10
                         ? "bg-red-500"
                         : currentPrompt.length < 30
-                          ? "bg-yellow-500"
-                          : "bg-green-500",
+                          ? "bg-monkya-yellow"
+                          : "bg-monkya-cream",
                     )}
                   />
                   {currentPrompt.length < 10
@@ -568,7 +572,7 @@ export const PromptComposer: React.FC = () => {
               {/* Controles avanzados */}
               <button
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className="flex items-center text-xs text-gray-500 hover:text-gray-400"
+                className="flex items-center text-xs text-monkya-cream/45 hover:text-monkya-cream/60"
               >
                 {showAdvanced ? (
                   <ChevronDown className="h-3 w-3 mr-1" />
@@ -578,9 +582,9 @@ export const PromptComposer: React.FC = () => {
                 Opciones avanzadas
               </button>
               {showAdvanced && (
-                <div className="space-y-3 p-3 bg-gray-900 rounded-lg">
+                <div className="space-y-3 p-3 bg-monkya-canvas rounded-lg">
                   <div>
-                    <label className="text-xs text-gray-400 block mb-1">
+                    <label className="text-xs text-monkya-cream/60 block mb-1">
                       Creatividad: {temperature}
                     </label>
                     <input
@@ -592,11 +596,11 @@ export const PromptComposer: React.FC = () => {
                       onChange={(e) =>
                         setTemperature(parseFloat(e.target.value))
                       }
-                      className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer"
+                      className="w-full h-2 bg-monkya-surface rounded-lg appearance-none cursor-pointer"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-gray-400 block mb-1">
+                    <label className="text-xs text-monkya-cream/60 block mb-1">
                       Semilla (opcional)
                     </label>
                     <input
@@ -608,7 +612,7 @@ export const PromptComposer: React.FC = () => {
                         )
                       }
                       placeholder="Aleatorio"
-                      className="w-full h-7 px-2 bg-gray-800 border border-gray-700 rounded text-xs text-gray-100"
+                      className="w-full h-7 px-2 bg-monkya-surface border border-monkya-cream/12 rounded text-xs text-monkya-cream"
                     />
                   </div>
                 </div>
@@ -618,7 +622,7 @@ export const PromptComposer: React.FC = () => {
         </div>
 
         {/* Footer con navegación */}
-        <div className="p-3 border-t border-gray-800 space-y-2">
+        <div className="p-3 border-t border-monkya-cream/10 space-y-2">
           {/* Botones de navegación */}
           <div className="flex gap-2">
             {currentStep > 1 && (
@@ -645,11 +649,11 @@ export const PromptComposer: React.FC = () => {
                   !currentPrompt.trim() ||
                   designConfig.positions.length === 0
                 }
-                className="flex-1 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-400 hover:to-orange-400"
+                className="flex-1"
               >
                 {isGenerating ? (
                   <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-gray-900 mr-2" />{" "}
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-monkya-canvas mr-2" />{" "}
                     Generando...
                   </>
                 ) : (
@@ -664,13 +668,15 @@ export const PromptComposer: React.FC = () => {
           {/* Limpiar sesión */}
           <button
             onClick={() => setShowClearConfirm(!showClearConfirm)}
-            className="w-full text-xs text-gray-500 hover:text-red-400 flex items-center justify-center py-1"
+            className="w-full text-xs text-monkya-cream/45 hover:text-red-400 flex items-center justify-center py-1"
           >
             <RotateCcw className="h-3 w-3 mr-1" /> Reiniciar configuración
           </button>
           {showClearConfirm && (
             <div className="p-2 bg-red-900/20 border border-red-800 rounded-lg">
-              <p className="text-xs text-gray-300 mb-2">¿Reiniciar todo?</p>
+              <p className="text-xs text-monkya-cream/80 mb-2">
+                ¿Reiniciar todo?
+              </p>
               <div className="flex gap-2">
                 <Button
                   variant="destructive"

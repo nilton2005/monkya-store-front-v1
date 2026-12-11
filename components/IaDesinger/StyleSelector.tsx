@@ -1,6 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronRight, X } from "lucide-react";
 import React, { useState } from "react";
+import { getSeason } from "lib/season";
 import { useAppStore } from "storeIA/useAppStore";
 import { cn } from "../../utils/cn";
 import { Button } from "./ui/Button";
@@ -17,18 +18,25 @@ export interface DesignStyle {
     | "profesional"
     | "deportivo"
     | "cultural";
-  emoji: string;
   promptKeywords: string;
 }
 
 export const DESIGN_STYLES: DesignStyle[] = [
+  // Temporada: aparece entre los visibles en diciembre (ver visibleStyles)
+  {
+    id: "navidad-dev",
+    name: "Navidad dev",
+    description: "Gorro de Papá Noel, luces, panetón y humor de programador",
+    category: "tematico",
+    promptKeywords:
+      "Christmas developer theme, Santa hat, string lights, Peruvian panettone, snowflakes, bold flat cartoon with thick black outlines, golden yellow, Santa red and GitHub greens",
+  },
   // Opción para diseño personalizado/subido
   {
     id: "custom",
     name: "Sin estilo / Personalizado",
     description: "Usa tu diseño subido tal cual",
     category: "basico",
-    emoji: "📤",
     promptKeywords: "",
   },
   // Básicos
@@ -37,7 +45,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Minimalista",
     description: "Diseño limpio y simple",
     category: "basico",
-    emoji: "⚪",
     promptKeywords: "minimalist, clean lines, simple, elegant",
   },
   {
@@ -45,7 +52,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Geométrico",
     description: "Formas y patrones geométricos",
     category: "basico",
-    emoji: "🔷",
     promptKeywords: "geometric shapes, patterns, angular, symmetric",
   },
   {
@@ -53,7 +59,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Tipográfico",
     description: "Enfocado en letras y texto",
     category: "basico",
-    emoji: "🔤",
     promptKeywords: "typography, lettering, text-based, fonts",
   },
   {
@@ -61,7 +66,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Lineal",
     description: "Arte de líneas finas",
     category: "basico",
-    emoji: "✏️",
     promptKeywords: "line art, thin lines, sketch style, outline",
   },
   {
@@ -69,7 +73,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Silueta",
     description: "Formas sólidas sin detalles",
     category: "basico",
-    emoji: "👤",
     promptKeywords: "silhouette, solid shape, shadow, bold",
   },
 
@@ -79,7 +82,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Acuarela",
     description: "Efecto de pintura acuarela",
     category: "artistico",
-    emoji: "🎨",
     promptKeywords: "watercolor, paint splash, artistic, flowing colors",
   },
   {
@@ -87,7 +89,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Graffiti",
     description: "Estilo urbano y callejero",
     category: "artistico",
-    emoji: "🎭",
     promptKeywords: "graffiti, street art, spray paint, urban",
   },
   {
@@ -95,7 +96,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Ilustración",
     description: "Dibujo artístico detallado",
     category: "artistico",
-    emoji: "🖼️",
     promptKeywords: "illustration, detailed drawing, artistic, hand-drawn",
   },
   {
@@ -103,7 +103,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Pop Art",
     description: "Colores vibrantes estilo Warhol",
     category: "artistico",
-    emoji: "🎪",
     promptKeywords: "pop art, bold colors, halftone, comic style",
   },
   {
@@ -111,7 +110,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Abstracto",
     description: "Arte abstracto y expresivo",
     category: "artistico",
-    emoji: "🌀",
     promptKeywords: "abstract, expressive, non-representational, artistic",
   },
   {
@@ -119,7 +117,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Mandala",
     description: "Patrones circulares intrincados",
     category: "artistico",
-    emoji: "☸️",
     promptKeywords: "mandala, intricate patterns, circular, zen",
   },
 
@@ -129,7 +126,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Anime/Manga",
     description: "Estilo japonés animado",
     category: "tematico",
-    emoji: "🌸",
     promptKeywords: "anime style, manga, japanese animation, kawaii",
   },
   {
@@ -137,7 +133,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Vintage/Retro",
     description: "Estética de décadas pasadas",
     category: "tematico",
-    emoji: "📻",
     promptKeywords: "vintage, retro, old school, classic, worn texture",
   },
   {
@@ -145,7 +140,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Tribal",
     description: "Patrones tribales y étnicos",
     category: "tematico",
-    emoji: "🏺",
     promptKeywords: "tribal, ethnic patterns, indigenous, tattoo style",
   },
   {
@@ -153,7 +147,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Japonés",
     description: "Arte tradicional japonés",
     category: "tematico",
-    emoji: "🎎",
     promptKeywords: "japanese traditional, ukiyo-e, zen, kanji",
   },
   {
@@ -161,7 +154,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Naturaleza",
     description: "Flora, fauna y paisajes",
     category: "tematico",
-    emoji: "🌿",
     promptKeywords: "nature, botanical, wildlife, natural elements",
   },
   {
@@ -169,7 +161,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Espacial",
     description: "Galaxias, planetas y cosmos",
     category: "tematico",
-    emoji: "🚀",
     promptKeywords: "space, galaxy, cosmic, astronaut, planets",
   },
 
@@ -179,7 +170,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Streetwear",
     description: "Moda urbana contemporánea",
     category: "moderno",
-    emoji: "🔥",
     promptKeywords: "streetwear, urban fashion, hypebeast, trendy",
   },
   {
@@ -187,7 +177,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Y2K",
     description: "Estética año 2000",
     category: "moderno",
-    emoji: "💿",
     promptKeywords: "y2k aesthetic, 2000s, chrome, futuristic retro",
   },
   {
@@ -195,7 +184,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Cyberpunk",
     description: "Futurista y tecnológico",
     category: "moderno",
-    emoji: "🤖",
     promptKeywords: "cyberpunk, neon, futuristic, tech, dystopian",
   },
   {
@@ -203,7 +191,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Vaporwave",
     description: "Estética digital nostálgica",
     category: "moderno",
-    emoji: "🌴",
     promptKeywords: "vaporwave, synthwave, 80s aesthetic, pastel neon",
   },
   {
@@ -211,7 +198,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Neón/Glow",
     description: "Brillos y luces neón",
     category: "moderno",
-    emoji: "✨",
     promptKeywords: "neon glow, bright lights, glowing, luminous",
   },
   {
@@ -219,7 +205,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Glitch Art",
     description: "Efecto de error digital",
     category: "moderno",
-    emoji: "📺",
     promptKeywords: "glitch art, digital error, corrupted, pixel",
   },
 
@@ -229,7 +214,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Corporativo",
     description: "Elegante y profesional",
     category: "profesional",
-    emoji: "💼",
     promptKeywords: "corporate, professional, elegant, business",
   },
   {
@@ -237,7 +221,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Médico/Salud",
     description: "Símbolos de salud",
     category: "profesional",
-    emoji: "⚕️",
     promptKeywords: "medical, healthcare, hospital, doctor symbols",
   },
   {
@@ -245,7 +228,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Tecnología",
     description: "Código y circuitos",
     category: "profesional",
-    emoji: "💻",
     promptKeywords: "technology, code, circuit, programming, developer",
   },
   {
@@ -253,7 +235,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Música",
     description: "Notas e instrumentos",
     category: "profesional",
-    emoji: "🎵",
     promptKeywords: "music, musical notes, instruments, sound waves",
   },
   {
@@ -261,7 +242,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Gastronomía",
     description: "Chef y cocina",
     category: "profesional",
-    emoji: "👨‍🍳",
     promptKeywords: "culinary, chef, cooking, gastronomy, food art",
   },
   {
@@ -269,7 +249,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Educación",
     description: "Académico y educativo",
     category: "profesional",
-    emoji: "📚",
     promptKeywords: "education, academic, school, learning, books",
   },
   {
@@ -277,7 +256,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Ingeniería",
     description: "Planos y herramientas",
     category: "profesional",
-    emoji: "⚙️",
     promptKeywords: "engineering, blueprints, technical, mechanical",
   },
   {
@@ -285,7 +263,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Arquitectura",
     description: "Edificios y estructuras",
     category: "profesional",
-    emoji: "🏛️",
     promptKeywords: "architecture, buildings, structures, design",
   },
 
@@ -295,7 +272,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Fitness",
     description: "Gym y ejercicio",
     category: "deportivo",
-    emoji: "💪",
     promptKeywords: "fitness, gym, workout, exercise, muscle",
   },
   {
@@ -303,7 +279,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Fútbol",
     description: "Pasión por el fútbol",
     category: "deportivo",
-    emoji: "⚽",
     promptKeywords: "soccer, football, sports, ball, stadium",
   },
   {
@@ -311,7 +286,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Deportes Extremos",
     description: "Adrenalina y acción",
     category: "deportivo",
-    emoji: "🏂",
     promptKeywords: "extreme sports, action, adrenaline, adventure",
   },
   {
@@ -319,7 +293,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Running",
     description: "Correr y maratón",
     category: "deportivo",
-    emoji: "🏃",
     promptKeywords: "running, marathon, jogging, athletic",
   },
 
@@ -329,7 +302,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Peruano",
     description: "Arte y cultura peruana",
     category: "cultural",
-    emoji: "🦙",
     promptKeywords: "peruvian, inca, andean, machu picchu, alpaca",
   },
   {
@@ -337,7 +309,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Latinoamericano",
     description: "Colores y cultura latina",
     category: "cultural",
-    emoji: "🌺",
     promptKeywords: "latin american, colorful, vibrant, cultural",
   },
   {
@@ -345,7 +316,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Mexicano",
     description: "Día de muertos y tradición",
     category: "cultural",
-    emoji: "💀",
     promptKeywords: "mexican, dia de muertos, sugar skull, aztec",
   },
   {
@@ -353,7 +323,6 @@ export const DESIGN_STYLES: DesignStyle[] = [
     name: "Africano",
     description: "Patrones africanos",
     category: "cultural",
-    emoji: "🌍",
     promptKeywords: "african patterns, tribal, ethnic, kente",
   },
 ];
@@ -375,7 +344,16 @@ export const StyleSelector: React.FC = () => {
   const [showAllStyles, setShowAllStyles] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  const visibleStyles = DESIGN_STYLES.slice(0, VISIBLE_STYLES_COUNT);
+  const navidadStyle = DESIGN_STYLES.find((s) => s.id === "navidad-dev")!;
+  const baseStyles = DESIGN_STYLES.filter((s) => s.id !== "navidad-dev");
+  const visibleStyles =
+    getSeason() === "navidad"
+      ? [
+          baseStyles[0]!,
+          navidadStyle,
+          ...baseStyles.slice(1, VISIBLE_STYLES_COUNT - 1),
+        ]
+      : baseStyles.slice(0, VISIBLE_STYLES_COUNT);
   const selectedStyle = DESIGN_STYLES.find((s) => s.id === designConfig.style);
 
   const filteredStyles = selectedCategory
@@ -387,12 +365,12 @@ export const StyleSelector: React.FC = () => {
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="text-sm font-medium text-gray-300">
+        <label className="text-sm font-medium text-monkya-cream/80">
           Estilo de Diseño
         </label>
         {selectedStyle && (
-          <span className="text-xs text-yellow-400">
-            {selectedStyle.emoji} {selectedStyle.name}
+          <span className="text-xs text-monkya-yellow">
+            {selectedStyle.name}
           </span>
         )}
       </div>
@@ -404,20 +382,19 @@ export const StyleSelector: React.FC = () => {
             key={style.id}
             onClick={() => setDesignConfig({ style: style.id })}
             className={cn(
-              "flex items-center gap-2 p-2 rounded-lg border transition-all duration-200 text-left",
+              "flex items-center px-3 py-2.5 rounded-lg border transition-all duration-200 text-left",
               designConfig.style === style.id
-                ? "bg-yellow-400/10 border-yellow-400/50"
-                : "bg-gray-900 border-gray-700 hover:bg-gray-800",
+                ? "bg-monkya-yellow/10 border-monkya-yellow/50"
+                : "bg-monkya-canvas border-monkya-cream/12 hover:bg-monkya-surface",
             )}
           >
-            <span className="text-lg">{style.emoji}</span>
             <div className="min-w-0">
               <span
                 className={cn(
                   "text-xs font-medium block truncate",
                   designConfig.style === style.id
-                    ? "text-yellow-400"
-                    : "text-gray-300",
+                    ? "text-monkya-yellow"
+                    : "text-monkya-cream/80",
                 )}
               >
                 {style.name}
@@ -441,34 +418,34 @@ export const StyleSelector: React.FC = () => {
       {/* Dialog con todos los estilos */}
       <Dialog.Root open={showAllStyles} onOpenChange={setShowAllStyles}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-3xl max-h-[85vh] bg-gray-900 rounded-lg shadow-2xl border border-gray-800 overflow-hidden flex flex-col z-50">
-            <div className="flex items-center justify-between p-4 border-b border-gray-800">
+          <Dialog.Overlay className="fixed inset-0 bg-black/75 z-50" />
+          <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-3xl max-h-[85vh] bg-monkya-canvas rounded-lg border border-monkya-cream/12 overflow-hidden flex flex-col z-50">
+            <div className="flex items-center justify-between p-4 border-b border-monkya-cream/10">
               <div>
-                <Dialog.Title className="text-lg font-bold text-white">
+                <Dialog.Title className="font-display text-lg font-bold text-monkya-cream">
                   Estilos de Diseño
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-gray-400 mt-1">
+                <Dialog.Description className="text-xs text-monkya-cream/60 mt-1">
                   Selecciona el estilo artístico para tu diseño
                 </Dialog.Description>
               </div>
               <Dialog.Close asChild>
-                <button className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white">
+                <button className="rounded-lg p-2 text-monkya-cream/60 transition-colors hover:bg-monkya-surface hover:text-monkya-cream">
                   <X className="h-5 w-5" />
                 </button>
               </Dialog.Close>
             </div>
 
             {/* Filtro por categoría */}
-            <div className="p-4 border-b border-gray-800">
+            <div className="p-4 border-b border-monkya-cream/10">
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setSelectedCategory(null)}
                   className={cn(
                     "px-3 py-1 rounded-full text-xs font-medium transition-all",
                     !selectedCategory
-                      ? "bg-yellow-400 text-gray-900"
-                      : "bg-gray-800 text-gray-400 hover:bg-gray-700",
+                      ? "bg-monkya-yellow text-monkya-dark"
+                      : "bg-monkya-surface text-monkya-cream/60 hover:bg-monkya-dark",
                   )}
                 >
                   Todos
@@ -480,8 +457,8 @@ export const StyleSelector: React.FC = () => {
                     className={cn(
                       "px-3 py-1 rounded-full text-xs font-medium transition-all",
                       selectedCategory === cat
-                        ? "bg-yellow-400 text-gray-900"
-                        : "bg-gray-800 text-gray-400 hover:bg-gray-700",
+                        ? "bg-monkya-yellow text-monkya-dark"
+                        : "bg-monkya-surface text-monkya-cream/60 hover:bg-monkya-dark",
                     )}
                   >
                     {CATEGORY_LABELS[cat]}
@@ -501,24 +478,23 @@ export const StyleSelector: React.FC = () => {
                       setShowAllStyles(false);
                     }}
                     className={cn(
-                      "flex flex-col items-center p-3 rounded-lg border transition-all duration-200 text-center",
+                      "flex flex-col items-start p-3 rounded-lg border transition-all duration-200 text-left",
                       designConfig.style === style.id
-                        ? "bg-yellow-400/10 border-yellow-400/50 ring-2 ring-yellow-400/30"
-                        : "bg-gray-800 border-gray-700 hover:bg-gray-750 hover:border-gray-600",
+                        ? "bg-monkya-yellow/10 border-monkya-yellow/50 "
+                        : "bg-monkya-surface border-monkya-cream/12 hover:bg-monkya-dark hover:border-monkya-cream/20",
                     )}
                   >
-                    <span className="text-2xl mb-2">{style.emoji}</span>
                     <span
                       className={cn(
                         "text-sm font-medium",
                         designConfig.style === style.id
-                          ? "text-yellow-400"
-                          : "text-gray-200",
+                          ? "text-monkya-yellow"
+                          : "text-monkya-cream/90",
                       )}
                     >
                       {style.name}
                     </span>
-                    <span className="text-xs text-gray-500 mt-1">
+                    <span className="text-xs text-monkya-cream/45 mt-1">
                       {style.description}
                     </span>
                   </button>
@@ -526,7 +502,7 @@ export const StyleSelector: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-4 border-t border-gray-800">
+            <div className="p-4 border-t border-monkya-cream/10">
               <Button
                 onClick={() => setShowAllStyles(false)}
                 className="w-full"

@@ -86,16 +86,16 @@ export const HistoryPanel: React.FC = () => {
 
   if (!showHistory) {
     return (
-      <div className="w-8 bg-gray-950 border-l border-gray-800 flex flex-col items-center justify-center">
+      <div className="w-8 bg-monkya-canvas border-l border-monkya-cream/10 flex flex-col items-center justify-center">
         <button
           onClick={() => setShowHistory(true)}
-          className="w-6 h-16 bg-gray-800 hover:bg-gray-700 rounded-l-lg border border-r-0 border-gray-700 flex items-center justify-center transition-colors group"
+          className="w-6 h-16 bg-monkya-surface hover:bg-monkya-dark rounded-l-lg border border-r-0 border-monkya-cream/12 flex items-center justify-center transition-colors group"
           title="Mostrar Panel de Historial"
         >
           <div className="flex flex-col space-y-1">
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
-            <div className="w-1 h-1 bg-gray-500 group-hover:bg-gray-400 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
+            <div className="w-1 h-1 bg-monkya-cream/35 group-hover:bg-monkya-cream/55 rounded-full"></div>
           </div>
         </button>
       </div>
@@ -103,12 +103,12 @@ export const HistoryPanel: React.FC = () => {
   }
 
   return (
-    <div className="w-[85vw] max-w-80 md:w-72 lg:w-80 bg-gray-950 border-l border-gray-800 p-3 md:p-4 lg:p-6 flex flex-col h-full">
+    <div className="w-[85vw] max-w-80 md:w-72 lg:w-80 bg-monkya-canvas border-l border-monkya-cream/10 p-3 md:p-4 lg:p-6 flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-3 md:mb-6">
         <div className="flex items-center space-x-2">
-          <History className="h-4 w-4 md:h-5 md:w-5 text-gray-400" />
-          <h3 className="text-xs md:text-sm font-medium text-gray-300">
+          <History className="h-4 w-4 md:h-5 md:w-5 text-monkya-cream/60" />
+          <h3 className="text-xs md:text-sm font-medium text-monkya-cream/80">
             Historial
           </h3>
         </div>
@@ -125,13 +125,18 @@ export const HistoryPanel: React.FC = () => {
 
       {/* Variants Grid */}
       <div className="mb-3 md:mb-6 flex-shrink-0">
-        <h4 className="text-xs font-medium text-gray-400 mb-2 md:mb-3">
+        <h4 className="text-xs font-medium text-monkya-cream/60 mb-2 md:mb-3">
           Variantes
         </h4>
         {generations.length === 0 && edits.length === 0 ? (
           <div className="text-center py-8">
-            <div className="text-4xl mb-2">🖼️</div>
-            <p className="text-sm text-gray-500">Aún no hay generaciones</p>
+            <ImageIcon
+              className="mx-auto mb-3 h-8 w-8 text-monkya-cream/30"
+              strokeWidth={1.5}
+            />
+            <p className="text-sm text-monkya-cream/45">
+              Aún no hay generaciones
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2">
@@ -142,8 +147,8 @@ export const HistoryPanel: React.FC = () => {
                 className={cn(
                   "relative aspect-square rounded-lg border-2 cursor-pointer transition-all duration-200 overflow-hidden",
                   selectedGenerationId === generation.id
-                    ? "border-yellow-400"
-                    : "border-gray-700 hover:border-gray-600",
+                    ? "border-monkya-yellow"
+                    : "border-monkya-cream/12 hover:border-monkya-cream/20",
                 )}
                 onClick={() => {
                   selectGeneration(generation.id);
@@ -161,13 +166,13 @@ export const HistoryPanel: React.FC = () => {
                     />
                   </>
                 ) : (
-                  <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-yellow-400" />
+                  <div className="w-full h-full bg-monkya-surface flex items-center justify-center">
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-monkya-yellow" />
                   </div>
                 )}
 
                 {/* Variant Number */}
-                <div className="absolute top-2 left-2 bg-gray-900/80 text-xs px-2 py-1 rounded">
+                <div className="absolute top-2 left-2 bg-monkya-canvas/80 text-xs px-2 py-1 rounded">
                   #{index + 1}
                 </div>
               </div>
@@ -180,8 +185,8 @@ export const HistoryPanel: React.FC = () => {
                 className={cn(
                   "relative aspect-square rounded-lg border-2 cursor-pointer transition-all duration-200 overflow-hidden",
                   selectedEditId === edit.id
-                    ? "border-yellow-400"
-                    : "border-gray-700 hover:border-gray-600",
+                    ? "border-monkya-yellow"
+                    : "border-monkya-cream/12 hover:border-monkya-cream/20",
                 )}
                 onClick={() => {
                   if (edit.outputAssets[0]) {
@@ -198,13 +203,13 @@ export const HistoryPanel: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-yellow-400" />
+                  <div className="w-full h-full bg-monkya-surface flex items-center justify-center">
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-monkya-yellow" />
                   </div>
                 )}
 
                 {/* Etiqueta de Edición */}
-                <div className="absolute top-2 left-2 bg-purple-900/80 text-xs px-2 py-1 rounded">
+                <div className="absolute top-2 left-2 bg-monkya-canvas/85 text-xs px-2 py-1 rounded text-monkya-cream/80">
                   Edición #{index + 1}
                 </div>
               </div>
@@ -215,30 +220,32 @@ export const HistoryPanel: React.FC = () => {
 
       {/* Información de Imagen Actual */}
       {(canvasImage || imageDimensions) && (
-        <div className="mb-4 p-3 bg-gray-900 rounded-lg border border-gray-700">
-          <h4 className="text-xs font-medium text-gray-400 mb-2">
+        <div className="mb-4 p-3 bg-monkya-canvas rounded-lg border border-monkya-cream/12">
+          <h4 className="text-xs font-medium text-monkya-cream/60 mb-2">
             Imagen Actual
           </h4>
-          <div className="space-y-1 text-xs text-gray-500">
+          <div className="space-y-1 text-xs text-monkya-cream/45">
             {imageDimensions && (
               <div className="flex justify-between">
                 <span>Dimensiones:</span>
-                <span className="text-gray-300">
+                <span className="text-monkya-cream/80">
                   {imageDimensions.width} × {imageDimensions.height}
                 </span>
               </div>
             )}
             <div className="flex justify-between">
               <span>Modo:</span>
-              <span className="text-gray-300 capitalize">{selectedTool}</span>
+              <span className="text-monkya-cream/80 capitalize">
+                {selectedTool}
+              </span>
             </div>
           </div>
         </div>
       )}
 
       {/* Generation Details - Altura reducida para que el botón Comprar sea visible */}
-      <div className="mb-4 p-3 bg-gray-900 rounded-lg border border-gray-700 overflow-y-auto max-h-40">
-        <h4 className="text-xs font-medium text-gray-400 mb-2">
+      <div className="mb-4 p-3 bg-monkya-canvas rounded-lg border border-monkya-cream/12 overflow-y-auto max-h-40">
+        <h4 className="text-xs font-medium text-monkya-cream/60 mb-2">
           Detalles de Generación
         </h4>
         {(() => {
@@ -248,10 +255,10 @@ export const HistoryPanel: React.FC = () => {
           if (gen) {
             return (
               <div className="space-y-3">
-                <div className="space-y-2 text-xs text-gray-500">
+                <div className="space-y-2 text-xs text-monkya-cream/45">
                   <div>
-                    <span className="text-gray-400">Prompt:</span>
-                    <p className="text-gray-300 mt-1">{gen.prompt}</p>
+                    <span className="text-monkya-cream/60">Prompt:</span>
+                    <p className="text-monkya-cream/80 mt-1">{gen.prompt}</p>
                   </div>
                   <div className="flex justify-between">
                     <span>Modelo:</span>
@@ -268,7 +275,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Imágenes de Referencia */}
                 {gen.sourceAssets.length > 0 && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">
+                    <h5 className="text-xs font-medium text-monkya-cream/60 mb-2">
                       Imágenes de Referencia
                     </h5>
                     <div className="grid grid-cols-2 gap-2">
@@ -284,7 +291,7 @@ export const HistoryPanel: React.FC = () => {
                                 "Esta imagen de referencia fue usada para guiar la generación",
                             })
                           }
-                          className="relative aspect-square rounded border border-gray-700 hover:border-gray-600 transition-colors overflow-hidden group"
+                          className="relative aspect-square rounded border border-monkya-cream/12 hover:border-monkya-cream/20 transition-colors overflow-hidden group"
                         >
                           <img
                             src={asset.url}
@@ -294,7 +301,7 @@ export const HistoryPanel: React.FC = () => {
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                             <ImageIcon className="h-4 w-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                           </div>
-                          <div className="absolute bottom-1 left-1 bg-gray-900/80 text-xs px-1 py-0.5 rounded text-gray-300">
+                          <div className="absolute bottom-1 left-1 bg-monkya-canvas/80 text-xs px-1 py-0.5 rounded text-monkya-cream/80">
                             Ref {index + 1}
                           </div>
                         </button>
@@ -310,12 +317,12 @@ export const HistoryPanel: React.FC = () => {
             );
             return (
               <div className="space-y-3">
-                <div className="space-y-2 text-xs text-gray-500">
+                <div className="space-y-2 text-xs text-monkya-cream/45">
                   <div>
-                    <span className="text-gray-400">
+                    <span className="text-monkya-cream/60">
                       Instrucción de Edición:
                     </span>
-                    <p className="text-gray-300 mt-1">
+                    <p className="text-monkya-cream/80 mt-1">
                       {selectedEdit.instruction}
                     </p>
                   </div>
@@ -332,7 +339,7 @@ export const HistoryPanel: React.FC = () => {
                   {selectedEdit.maskAssetId && (
                     <div className="flex justify-between">
                       <span>Máscara:</span>
-                      <span className="text-purple-400">Aplicada</span>
+                      <span className="text-monkya-yellow">Aplicada</span>
                     </div>
                   )}
                 </div>
@@ -340,7 +347,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Referencia de Generación Original */}
                 {parentGen && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">
+                    <h5 className="text-xs font-medium text-monkya-cream/60 mb-2">
                       Imagen Original
                     </h5>
                     <button
@@ -352,7 +359,7 @@ export const HistoryPanel: React.FC = () => {
                           description: "La imagen base que fue editada",
                         })
                       }
-                      className="relative aspect-square w-16 rounded border border-gray-700 hover:border-gray-600 transition-colors overflow-hidden group"
+                      className="relative aspect-square w-16 rounded border border-monkya-cream/12 hover:border-monkya-cream/20 transition-colors overflow-hidden group"
                     >
                       <img
                         src={parentGen.outputAssets[0]?.url}
@@ -369,7 +376,7 @@ export const HistoryPanel: React.FC = () => {
                 {/* Visualización de Máscara */}
                 {selectedEdit.maskReferenceAsset && (
                   <div>
-                    <h5 className="text-xs font-medium text-gray-400 mb-2">
+                    <h5 className="text-xs font-medium text-monkya-cream/60 mb-2">
                       Referencia con Máscara
                     </h5>
                     <button
@@ -382,7 +389,7 @@ export const HistoryPanel: React.FC = () => {
                             "Esta imagen con superposición de máscara fue enviada al modelo de IA para guiar la edición",
                         })
                       }
-                      className="relative aspect-square w-16 rounded border border-gray-700 hover:border-gray-600 transition-colors overflow-hidden group"
+                      className="relative aspect-square w-16 rounded border border-monkya-cream/12 hover:border-monkya-cream/20 transition-colors overflow-hidden group"
                     >
                       <img
                         src={selectedEdit.maskReferenceAsset.url}
@@ -392,7 +399,7 @@ export const HistoryPanel: React.FC = () => {
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
                         <ImageIcon className="h-3 w-3 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
-                      <div className="absolute bottom-1 left-1 bg-purple-900/80 text-xs px-1 py-0.5 rounded text-purple-300">
+                      <div className="absolute bottom-1 left-1 bg-monkya-canvas/85 text-xs px-1 py-0.5 rounded text-monkya-yellow">
                         Máscara
                       </div>
                     </button>
@@ -402,8 +409,8 @@ export const HistoryPanel: React.FC = () => {
             );
           } else {
             return (
-              <div className="space-y-2 text-xs text-gray-500">
-                <p className="text-gray-400">
+              <div className="space-y-2 text-xs text-monkya-cream/45">
+                <p className="text-monkya-cream/60">
                   Selecciona una generación o edición para ver detalles
                 </p>
               </div>
@@ -413,11 +420,10 @@ export const HistoryPanel: React.FC = () => {
       </div>
 
       {/* Actions - Botón siempre visible */}
-      <div className="mt-auto pt-3 flex-shrink-0 border-t border-gray-800">
+      <div className="mt-auto pt-3 flex-shrink-0 border-t border-monkya-cream/10">
         <Button
-          variant="outline"
           size="sm"
-          className="w-full bg-blue-600 hover:bg-blue-700 py-4 md:py-6 text-sm md:text-base font-semibold shadow-lg"
+          className="w-full py-4 md:py-6 text-sm md:text-base font-semibold"
           onClick={handleBuy}
           disabled={
             !selectedGenerationId && !useAppStore.getState().canvasImage

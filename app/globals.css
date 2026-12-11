@@ -1,7 +1,10 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @plugin "@tailwindcss/container-queries";
 @plugin "@tailwindcss/typography";
+
+/* El sitio es solo oscuro: dark: sigue la clase .dark del <html>, no el modo del sistema */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --color-monkya-yellow: #f2cd4e;
@@ -19,7 +22,9 @@
   --color-monkya-canvas: #14130b;
   --color-monkya-surface: #1d1b10;
   --color-monkya-cream: #f5f4ee;
-  --font-display: var(--font-josefin), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-josefin), var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif;
   --animate-carousel: carousel 24s linear infinite;
 
   @keyframes carousel {
@@ -49,7 +54,7 @@
 }
 
 @supports (font: -apple-system-body) and (-webkit-appearance: none) {
-  img[loading='lazy'] {
+  img[loading="lazy"] {
     clip-path: inset(0.6px);
   }
 }
@@ -220,4 +225,54 @@ input,
 button,
 summary {
   @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-monkya-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-monkya-canvas;
+}
+
+/* Temporada Navidad: nieve y guirnalda (components/navidad) */
+.monkya-snow > span {
+  position: absolute;
+  top: -24px;
+  animation-name: monkya-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.monkya-snow[data-paused="true"] > span {
+  animation-play-state: paused;
+}
+
+@keyframes monkya-snow-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, 55vh, 0) rotate(90deg);
+  }
+  100% {
+    transform: translate3d(-6px, 110vh, 0) rotate(180deg);
+  }
+}
+
+.monkya-garland g {
+  animation: monkya-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes monkya-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monkya-snow {
+    display: none;
+  }
+
+  .monkya-garland g {
+    animation: none;
+  }
 }

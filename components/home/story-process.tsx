@@ -1,29 +1,31 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { getSeason } from "lib/season";
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const STEPS = [
   {
-    step: "01",
+    step: "1",
     title: "Diseño con IA",
     description:
       "Nos cuentas tu marca y generamos propuestas de diseño a medida.",
   },
   {
-    step: "02",
+    step: "2",
     title: "Selección de materiales",
     description:
       "Eliges entre nuestras telas y acabados de materia prima peruana.",
   },
   {
-    step: "03",
+    step: "3",
     title: "Producción",
     description: "Fabricamos con control de calidad en cada lote.",
   },
   {
-    step: "04",
+    step: "4",
     title: "Entrega",
     description: "Recibes tu merch listo para tu equipo o evento.",
   },
@@ -33,10 +35,10 @@ export function StoryProcess() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="border-t border-monkya-cream/10 bg-monkya-surface/35 py-20 md:py-28">
+    <section className="bg-monkya-surface py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-monkya-cream sm:text-4xl">
+          <h2 className="text-4xl font-bold tracking-tight text-monkya-cream sm:text-5xl">
             Cómo funciona
           </h2>
           <p className="mt-3 text-base text-monkya-cream/70">
@@ -44,8 +46,7 @@ export function StoryProcess() {
           </p>
         </div>
 
-        {/* Riel arquitectónico de 4 columnas separado por líneas de 1px */}
-        <ol className="mt-12 grid border-t border-monkya-cream/15 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-monkya-cream/12">
+        <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((item, idx) => (
             <motion.li
               key={item.step}
@@ -57,12 +58,12 @@ export function StoryProcess() {
                 delay: idx * 0.07,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="border-b border-monkya-cream/12 py-8 sm:px-5 first:sm:pl-0 last:sm:pr-0 lg:border-b-0"
+              className="border-t border-monkya-cream/20 pt-6"
             >
-              <span className="inline-flex h-7 items-center rounded-md bg-monkya-yellow/15 px-2.5 font-mono text-xs font-bold text-monkya-yellow">
+              <span className="block font-display text-6xl font-bold leading-none text-monkya-yellow">
                 {item.step}
               </span>
-              <h3 className="mt-5 text-lg font-semibold text-monkya-cream">
+              <h3 className="mt-6 text-lg font-semibold text-monkya-cream">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-monkya-cream/70">
@@ -72,10 +73,27 @@ export function StoryProcess() {
           ))}
         </ol>
 
-        <div className="mt-10">
+        {getSeason() === "navidad" && (
+          <figure className="mt-16">
+            <Image
+              src="/navidad/taller.webp"
+              alt="El mono de Monkya vestido de Papá Noel supervisa a cuatro duendes: Code, Review, Token-0 y Deploy"
+              width={1283}
+              height={562}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="mx-auto w-full max-w-3xl"
+            />
+            <figcaption className="mt-4 text-center text-sm text-monkya-cream/60">
+              Diciembre en el taller: los duendes programan, revisan y
+              despliegan. Uno se quedó sin tokens.
+            </figcaption>
+          </figure>
+        )}
+
+        <div className="mt-14">
           <Link
             href="/ai-designer"
-            className="group inline-flex items-center gap-2 rounded-xl border border-monkya-cream/20 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-yellow hover:text-monkya-yellow active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-monkya-yellow underline-offset-4 hover:underline"
           >
             Probar el diseñador IA
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

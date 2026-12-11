@@ -21,119 +21,113 @@ export function StoryMaterial() {
   });
 
   // Zoom macro ligado al scroll hacia la etiqueta tejida del cuello
-  const macroScale = useTransform(scrollYProgress, [0.15, 0.75], [1, 1.1]);
+  const macroScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 1.12]);
 
   return (
     <section
       ref={sectionRef}
-      className="border-t border-monkya-cream/10 bg-monkya-canvas py-20 md:py-28"
+      className="relative bg-monkya-canvas py-24 md:py-36"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-monkya-cream sm:text-4xl md:text-5xl">
+        <div className="max-w-3xl">
+          <h2 className="text-4xl font-bold tracking-tight text-monkya-cream sm:text-5xl md:text-6xl">
             Calidad que se siente
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-monkya-cream/70">
+          <p className="mt-4 text-base leading-relaxed text-monkya-cream/70 sm:text-lg">
             Tres pruebas concretas en cada prenda que sale a tu equipo o evento.
           </p>
         </div>
 
-        {/* Bento asimétrico exacto de 3 celdas con fotografía real */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          {/* Celda 1: Etiqueta de origen en macro (span 7) */}
-          <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-monkya-cream/12 bg-monkya-surface lg:col-span-7">
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
-              <motion.div
-                style={
-                  reduceMotion
-                    ? undefined
-                    : { scale: macroScale, transformOrigin: "53% 65%" }
-                }
-                className="relative h-full w-full"
-              >
-                <Image
-                  src="/brand/etiqueta-origen.jpg"
-                  alt="Macro de la etiqueta de origen Monkya tejida en el cuello"
-                  fill
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="object-cover object-[53%_50%]"
-                />
-              </motion.div>
-            </div>
-            <div className="p-6 md:p-8">
-              <h3 className="text-xl font-bold text-monkya-cream">
-                Acabados de detalle y etiqueta de origen
-              </h3>
-              <p className="mt-1.5 text-sm text-monkya-yellow">
-                Del hangtag a la costura: nada se siente genérico.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-monkya-cream/75">
-                Cada prenda lleva nuestra etiqueta de origen. Así como cuidamos
-                cada detalle de nuestra propia marca, cuidamos cada prenda que
-                producimos para la tuya y tu equipo fundador.
-              </p>
-            </div>
-          </article>
+        {/* Prueba 1: etiqueta de origen, foto grande a sangre en móvil */}
+        <article className="mt-16 grid items-end gap-8 md:mt-24 lg:grid-cols-12 lg:gap-12">
+          <div className="relative -mx-4 aspect-[4/3] overflow-hidden sm:mx-0 sm:rounded-lg lg:col-span-8 lg:aspect-[16/10]">
+            <motion.div
+              style={
+                reduceMotion
+                  ? undefined
+                  : { scale: macroScale, transformOrigin: "53% 65%" }
+              }
+              className="relative h-full w-full"
+            >
+              <Image
+                src="/brand/etiqueta-origen.jpg"
+                alt="Macro de la etiqueta de origen Monkya tejida en el cuello"
+                fill
+                sizes="(min-width: 1024px) 64vw, 100vw"
+                className="object-cover object-[53%_50%]"
+              />
+            </motion.div>
+          </div>
+          <div className="lg:col-span-4 lg:pb-2">
+            <h3 className="text-2xl font-bold text-monkya-cream">
+              Acabados de detalle y etiqueta de origen
+            </h3>
+            <p className="mt-2 text-sm text-monkya-yellow">
+              Del hangtag a la costura: nada se siente genérico.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-monkya-cream/75">
+              Cada prenda lleva nuestra etiqueta de origen. Así como cuidamos
+              cada detalle de nuestra propia marca, cuidamos cada prenda que
+              producimos para la tuya y tu equipo fundador.
+            </p>
+          </div>
+        </article>
 
-          {/* Celda 2: Algodón peruano pima (span 5) */}
-          <article className="flex flex-col justify-between overflow-hidden rounded-2xl border border-monkya-cream/12 bg-monkya-surface lg:col-span-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
+        {/* Prueba 2: algodón pima, orden invertido */}
+        <article className="mt-20 grid items-center gap-8 md:mt-28 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:order-2 lg:col-span-6 lg:col-start-7">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
               <Image
                 src="/brand/taller-costura.jpg"
                 alt="Confección textil de precisión sobre algodón oscuro"
                 fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 48vw, 100vw"
                 className="scale-125 object-cover object-left-bottom"
               />
             </div>
-            <div className="flex flex-1 flex-col justify-between p-6 md:p-8">
-              <div>
-                <h3 className="text-xl font-bold text-monkya-cream">
-                  Algodón peruano pima
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-monkya-cream/75">
-                  Materia prima de calidad de exportación, reconocida
-                  mundialmente. Fibra extra larga que conserva suavidad y caída
-                  estructurada lavado tras lavado.
-                </p>
-              </div>
-              <div className="mt-6 pt-2">
-                <Link
-                  href="/pima"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-monkya-yellow transition hover:underline"
-                >
-                  Ver ficha del algodón Pima
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-          </article>
-
-          {/* Celda 3: Trazabilidad y consistencia (span 12) */}
-          <article className="grid items-center overflow-hidden rounded-2xl border border-monkya-cream/12 bg-monkya-dark md:grid-cols-12 lg:col-span-12">
-            <div className="p-6 md:col-span-7 md:p-8 lg:p-10">
-              <h3 className="text-2xl font-bold text-monkya-cream">
-                Trazabilidad y consistencia
-              </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-monkya-cream/80 sm:text-base">
-                El mismo estándar de calidad, lote tras lote. Ya sea tu primer
-                welcome kit de diez personas o sesenta polos para una
-                conferencia anual, cada reposición mantiene el mismo corte y
-                firmeza de color.
-              </p>
-            </div>
-            <div className="relative aspect-[16/9] w-full md:col-span-5 md:aspect-auto md:h-full md:min-h-[210px]">
-              <Image
-                src="/brand/stock-polos.jpg"
-                alt="Pilas de polos en negro y carbón listos para control por lote"
-                fill
-                sizes="(min-width: 768px) 42vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </article>
-        </div>
+          </div>
+          <div className="lg:order-1 lg:col-span-5">
+            <h3 className="text-2xl font-bold text-monkya-cream">
+              Algodón peruano pima
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-monkya-cream/75 sm:text-base">
+              Materia prima de calidad de exportación, reconocida mundialmente.
+              Fibra extra larga que conserva suavidad y caída estructurada
+              lavado tras lavado.
+            </p>
+            <Link
+              href="/pima"
+              className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-monkya-yellow underline-offset-4 hover:underline"
+            >
+              Ver ficha del algodón Pima
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </article>
       </div>
+
+      {/* Prueba 3: trazabilidad, banda a todo el ancho */}
+      <article className="mt-20 md:mt-28">
+        <div className="relative h-[52vh] min-h-[280px] w-full overflow-hidden md:h-[64vh]">
+          <Image
+            src="/brand/stock-polos.jpg"
+            alt="Pilas de polos en negro y carbón listos para control por lote"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="mx-auto mt-8 grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-12 lg:px-8">
+          <h3 className="text-2xl font-bold text-monkya-cream md:col-span-4">
+            Trazabilidad y consistencia
+          </h3>
+          <p className="max-w-2xl text-sm leading-relaxed text-monkya-cream/75 sm:text-base md:col-span-7 md:col-start-6">
+            El mismo estándar de calidad, lote tras lote. Ya sea tu primer
+            welcome kit de diez personas o sesenta polos para una conferencia
+            anual, cada reposición mantiene el mismo corte y firmeza de color.
+          </p>
+        </div>
+      </article>
     </section>
   );
 }

@@ -3,12 +3,15 @@
 import { AIDesignButton } from "components/ai-design/ai-button";
 import CartModal from "components/cart/modal";
 import Image from "next/image";
+import { getSeason } from "lib/season";
 import Link from "next/link";
 import { MobileMenu } from "./mobile-menu";
 import NavbarClient from "./navbar-client";
 import { NavigationLinks } from "./navigation-links";
 
 export function Navbar() {
+  const navidad = getSeason() === "navidad";
+
   return (
     <NavbarClient>
       <nav
@@ -22,7 +25,7 @@ export function Navbar() {
           aria-label="Monkya · Ir a inicio"
         >
           <Image
-            src="/brand/logo.png"
+            src={navidad ? "/navidad/mono-gorro.webp" : "/brand/logo.png"}
             alt=""
             width={36}
             height={36}

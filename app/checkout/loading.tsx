@@ -1,7 +1,6 @@
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a1810] via-[#0d0c08] to-[#1a1810]">
-      <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#f2cd4e] to-transparent" />
+    <div className="min-h-screen bg-monkya-canvas">
       <div className="mx-auto max-w-screen-xl px-4 py-8 md:py-12">
         {/* Header skeleton */}
         <div className="mb-8 md:mb-12">
@@ -18,7 +17,7 @@ export default function Loading() {
         <div className="grid gap-8 lg:grid-cols-5">
           {/* Form skeleton */}
           <div className="lg:col-span-3 order-2 lg:order-1">
-            <div className="bg-[#1a1810] rounded-2xl border border-gray-800 p-6 md:p-8">
+            <div className="bg-monkya-surface rounded-2xl border border-gray-800 p-6 md:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-full bg-gray-800 animate-pulse" />
                 <div className="h-6 w-48 animate-pulse rounded bg-gray-800" />
@@ -38,7 +37,7 @@ export default function Loading() {
 
           {/* Cart summary skeleton */}
           <div className="lg:col-span-2 order-1 lg:order-2">
-            <div className="bg-[#1a1810] rounded-2xl border border-gray-800 p-6 md:p-8">
+            <div className="bg-monkya-surface rounded-2xl border border-gray-800 p-6 md:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-10 h-10 rounded-full bg-gray-800 animate-pulse" />
                 <div className="h-6 w-24 animate-pulse rounded bg-gray-800" />

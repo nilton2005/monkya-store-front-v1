@@ -1,3 +1,4 @@
+import { getSeason } from "lib/season";
 import {
   Download,
   Eraser,
@@ -201,7 +202,7 @@ export const ImageCanvas: React.FC = () => {
   return (
     <div className="flex flex-col h-full">
       {/* Toolbar */}
-      <div className="p-2 md:p-3 border-b border-gray-800 bg-gray-950">
+      <div className="p-2 md:p-3 border-b border-monkya-cream/10 bg-monkya-canvas">
         <div className="flex items-center justify-between gap-2">
           {/* Left side - Zoom controls */}
           <div className="flex items-center space-x-1 md:space-x-2">
@@ -213,7 +214,7 @@ export const ImageCanvas: React.FC = () => {
             >
               <ZoomOut className="h-3 w-3 md:h-4 md:w-4" />
             </Button>
-            <span className="text-xs md:text-sm text-gray-400 min-w-[40px] md:min-w-[60px] text-center">
+            <span className="text-xs md:text-sm text-monkya-cream/60 min-w-[40px] md:min-w-[60px] text-center">
               {Math.round(canvasZoom * 100)}%
             </span>
             <Button
@@ -239,16 +240,18 @@ export const ImageCanvas: React.FC = () => {
             {selectedTool === "mask" && (
               <>
                 <div className="hidden sm:flex items-center space-x-2 mr-2">
-                  <span className="text-xs text-gray-400">Pincel:</span>
+                  <span className="text-xs text-monkya-cream/60">Pincel:</span>
                   <input
                     type="range"
                     min="5"
                     max="50"
                     value={brushSize}
                     onChange={(e) => setBrushSize(parseInt(e.target.value))}
-                    className="w-12 md:w-16 h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer slider"
+                    className="w-12 md:w-16 h-2 bg-monkya-surface rounded-lg appearance-none cursor-pointer slider"
                   />
-                  <span className="text-xs text-gray-400 w-6">{brushSize}</span>
+                  <span className="text-xs text-monkya-cream/60 w-6">
+                    {brushSize}
+                  </span>
                 </div>
                 <Button
                   variant="outline"
@@ -268,7 +271,7 @@ export const ImageCanvas: React.FC = () => {
               onClick={() => setShowMasks(!showMasks)}
               className={cn(
                 "h-8 p-2",
-                showMasks && "bg-yellow-400/10 border-yellow-400/50",
+                showMasks && "bg-monkya-yellow/10 border-monkya-yellow/50",
               )}
             >
               {showMasks ? (
@@ -297,29 +300,37 @@ export const ImageCanvas: React.FC = () => {
       {/* Canvas Area */}
       <div
         id="canvas-container"
-        className="flex-1 relative overflow-hidden bg-gray-800"
+        className="flex-1 relative overflow-hidden bg-monkya-surface"
       >
         {!image && !isGenerating && (
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">
-              <div className="text-6xl mb-4">🍌</div>
-              <h2 className="text-xl font-medium text-gray-300 mb-2">
-                Bienvenido al Editor de IA Monkya
+              <img
+                src={
+                  getSeason() === "navidad"
+                    ? "/navidad/mono-gorro.webp"
+                    : "/brand/logo.png"
+                }
+                alt=""
+                className="mx-auto mb-5 h-16 w-16 object-contain opacity-80"
+              />
+              <h2 className="text-xl font-medium text-monkya-cream/80 mb-2">
+                Tu diseño aparecerá aquí
               </h2>
-              <p className="text-gray-500 max-w-md">
+              <p className="text-monkya-cream/45 max-w-md">
                 {selectedTool === "generate"
-                  ? "Comienza describiendo lo que quieres crear en el cuadro de prompt"
-                  : "Sube una imagen para comenzar a editar"}
+                  ? "Describe tu idea en el panel de la izquierda y presiona Generar."
+                  : "Sube una imagen para empezar a editarla."}
               </p>
             </div>
           </div>
         )}
 
         {isGenerating && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-900/50">
+          <div className="absolute inset-0 flex items-center justify-center bg-monkya-canvas/50">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-400 mb-4" />
-              <p className="text-gray-300">Creando tu imagen...</p>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-monkya-yellow mb-4" />
+              <p className="text-monkya-cream/80">Creando tu imagen...</p>
             </div>
           </div>
         )}
@@ -393,33 +404,33 @@ export const ImageCanvas: React.FC = () => {
       </div>
 
       {/* Status Bar */}
-      <div className="p-3 border-t border-gray-800 bg-gray-950">
-        <div className="flex items-center justify-between text-xs text-gray-500">
+      <div className="p-3 border-t border-monkya-cream/10 bg-monkya-canvas">
+        <div className="flex items-center justify-between text-xs text-monkya-cream/45">
           <div className="flex items-center space-x-4">
             {brushStrokes.length > 0 && (
-              <span className="text-yellow-400">
+              <span className="text-monkya-yellow">
                 {brushStrokes.length} trazo
                 {brushStrokes.length !== 1 ? "s" : ""} de pincel
               </span>
             )}
           </div>
 
-          <div className="flex items-center space-x-2">
-            <span className="text-xs text-gray-500">
-              © 2025 Mark Fulton -
+          {/* Aviso de autoría exigido por la licencia AGPL-3.0 del editor base */}
+          <div className="flex items-center gap-2">
+            <span className="hidden md:inline">Gemini 2.5 Flash Image</span>
+            <span className="hidden md:inline" aria-hidden>
+              ·
+            </span>
+            <span>
+              Basado en Nano Banana Editor © 2025 Mark Fulton ·{" "}
               <a
-                href="https://www.reinventing.ai/"
+                href="https://www.gnu.org/licenses/agpl-3.0.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-yellow-400 hover:text-yellow-300 transition-colors ml-1"
+                className="underline underline-offset-2 hover:text-monkya-cream/70"
               >
-                Reinventing.AI Solutions
+                AGPL-3.0
               </a>
-            </span>
-            <span className="text-gray-600 hidden md:inline">•</span>
-            <span className="text-yellow-400 hidden md:inline">⚡</span>
-            <span className="hidden md:inline">
-              Impulsado por Gemini 2.5 Flash Image
             </span>
           </div>
         </div>

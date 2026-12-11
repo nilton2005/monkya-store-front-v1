@@ -1,7 +1,7 @@
-import React from 'react';
-import * as Dialog from '@radix-ui/react-dialog';
-import { X } from 'lucide-react';
-import { Button } from './ui/Button';
+import React from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
+import { Button } from "./ui/Button";
 
 interface ImagePreviewModalProps {
   open: boolean;
@@ -11,20 +11,20 @@ interface ImagePreviewModalProps {
   description?: string;
 }
 
-export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({ 
-  open, 
-  onOpenChange, 
-  imageUrl, 
-  title, 
-  description 
+export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
+  open,
+  onOpenChange,
+  imageUrl,
+  title,
+  description,
 }) => {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 z-50" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-gray-700 rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto z-50">
+        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-monkya-canvas border border-monkya-cream/12 rounded-lg p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto z-50">
           <div className="flex items-center justify-between mb-4">
-            <Dialog.Title className="text-lg font-semibold text-gray-100">
+            <Dialog.Title className="text-lg font-semibold text-monkya-cream">
               {title}
             </Dialog.Title>
             <Dialog.Close asChild>
@@ -33,17 +33,17 @@ export const ImagePreviewModal: React.FC<ImagePreviewModalProps> = ({
               </Button>
             </Dialog.Close>
           </div>
-          
+
           <div className="space-y-4">
             {description && (
-              <p className="text-sm text-gray-400">{description}</p>
+              <p className="text-sm text-monkya-cream/60">{description}</p>
             )}
-            
-            <div className="bg-gray-800 rounded-lg p-4">
+
+            <div className="bg-monkya-surface rounded-lg p-4">
               <img
                 src={imageUrl}
                 alt={title}
-                className="w-full h-auto rounded-lg border border-gray-700"
+                className="w-full h-auto rounded-lg border border-monkya-cream/12"
               />
             </div>
           </div>

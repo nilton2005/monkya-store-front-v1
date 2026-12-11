@@ -10,9 +10,9 @@ import {
 } from "storeIA/useAppStore";
 import { cn } from "../../utils/cn";
 
-const PRODUCT_TYPES: { value: ProductType; label: string; icon: string }[] = [
-  { value: "polo", label: "Polo", icon: "👕" },
-  { value: "polera", label: "Polera", icon: "🧥" },
+const PRODUCT_TYPES: { value: ProductType; label: string }[] = [
+  { value: "polo", label: "Polo" },
+  { value: "polera", label: "Polera" },
 ];
 
 const COLORS: {
@@ -25,7 +25,7 @@ const COLORS: {
     value: "blanco",
     label: "Blanco",
     hex: "#FFFFFF",
-    textColor: "text-gray-800",
+    textColor: "text-monkya-dark",
   },
   { value: "negro", label: "Negro", hex: "#1a1a1a", textColor: "text-white" },
   {
@@ -92,7 +92,7 @@ export const ProductConfigurator: React.FC = () => {
     <div className="space-y-4">
       {/* Tipo de Producto */}
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">
+        <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
           Tipo de Prenda
         </label>
         <div className="grid grid-cols-2 gap-2">
@@ -103,11 +103,10 @@ export const ProductConfigurator: React.FC = () => {
               className={cn(
                 "flex items-center justify-center gap-2 p-3 rounded-lg border transition-all duration-200",
                 productConfig.type === type.value
-                  ? "bg-yellow-400/10 border-yellow-400/50 text-yellow-400"
-                  : "bg-gray-900 border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-gray-300",
+                  ? "bg-monkya-yellow/10 border-monkya-yellow/50 text-monkya-yellow"
+                  : "bg-monkya-canvas border-monkya-cream/12 text-monkya-cream/60 hover:bg-monkya-surface hover:text-monkya-cream/80",
               )}
             >
-              <span className="text-xl">{type.icon}</span>
               <span className="text-sm font-medium">{type.label}</span>
             </button>
           ))}
@@ -117,7 +116,7 @@ export const ProductConfigurator: React.FC = () => {
       {/* Tipo de Manga - solo para Polo */}
       {isPolo && (
         <div>
-          <label className="text-sm font-medium text-gray-300 mb-2 block">
+          <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
             Tipo de Manga
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -128,21 +127,21 @@ export const ProductConfigurator: React.FC = () => {
                 className={cn(
                   "flex flex-col items-start p-3 rounded-lg border transition-all duration-200 text-left",
                   productConfig.sleeveType === sleeve.value
-                    ? "bg-yellow-400/10 border-yellow-400/50"
-                    : "bg-gray-900 border-gray-700 hover:bg-gray-800",
+                    ? "bg-monkya-yellow/10 border-monkya-yellow/50"
+                    : "bg-monkya-canvas border-monkya-cream/12 hover:bg-monkya-surface",
                 )}
               >
                 <span
                   className={cn(
                     "text-sm font-medium",
                     productConfig.sleeveType === sleeve.value
-                      ? "text-yellow-400"
-                      : "text-gray-300",
+                      ? "text-monkya-yellow"
+                      : "text-monkya-cream/80",
                   )}
                 >
                   {sleeve.label}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-monkya-cream/45">
                   {sleeve.description}
                 </span>
               </button>
@@ -154,7 +153,7 @@ export const ProductConfigurator: React.FC = () => {
       {/* Con/Sin Gorro - solo para Polera */}
       {isPolera && (
         <div>
-          <label className="text-sm font-medium text-gray-300 mb-2 block">
+          <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
             Capucha
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -165,21 +164,21 @@ export const ProductConfigurator: React.FC = () => {
                 className={cn(
                   "flex flex-col items-start p-3 rounded-lg border transition-all duration-200 text-left",
                   productConfig.hoodType === hood.value
-                    ? "bg-yellow-400/10 border-yellow-400/50"
-                    : "bg-gray-900 border-gray-700 hover:bg-gray-800",
+                    ? "bg-monkya-yellow/10 border-monkya-yellow/50"
+                    : "bg-monkya-canvas border-monkya-cream/12 hover:bg-monkya-surface",
                 )}
               >
                 <span
                   className={cn(
                     "text-sm font-medium",
                     productConfig.hoodType === hood.value
-                      ? "text-yellow-400"
-                      : "text-gray-300",
+                      ? "text-monkya-yellow"
+                      : "text-monkya-cream/80",
                   )}
                 >
                   {hood.label}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-monkya-cream/45">
                   {hood.description}
                 </span>
               </button>
@@ -190,7 +189,7 @@ export const ProductConfigurator: React.FC = () => {
 
       {/* Color */}
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">
+        <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
           Color
         </label>
         <div className="grid grid-cols-4 gap-2">
@@ -201,15 +200,17 @@ export const ProductConfigurator: React.FC = () => {
               className={cn(
                 "relative flex flex-col items-center p-2 rounded-lg border transition-all duration-200",
                 productConfig.color === color.value
-                  ? "border-yellow-400 ring-2 ring-yellow-400/30"
-                  : "border-gray-700 hover:border-gray-500",
+                  ? "border-monkya-yellow ring-2 ring-monkya-yellow/30"
+                  : "border-monkya-cream/12 hover:border-monkya-cream/30",
               )}
             >
               <div
-                className="w-8 h-8 rounded-full border-2 border-gray-600 mb-1"
+                className="w-8 h-8 rounded-full border-2 border-monkya-cream/20 mb-1"
                 style={{ backgroundColor: color.hex }}
               />
-              <span className="text-xs text-gray-400">{color.label}</span>
+              <span className="text-xs text-monkya-cream/60">
+                {color.label}
+              </span>
             </button>
           ))}
         </div>
@@ -217,7 +218,7 @@ export const ProductConfigurator: React.FC = () => {
 
       {/* Tipo de Cuello */}
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">
+        <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
           Tipo de Cuello
         </label>
         <div className="grid grid-cols-2 gap-2">
@@ -228,21 +229,23 @@ export const ProductConfigurator: React.FC = () => {
               className={cn(
                 "flex flex-col items-start p-3 rounded-lg border transition-all duration-200 text-left",
                 productConfig.neckType === neck.value
-                  ? "bg-yellow-400/10 border-yellow-400/50"
-                  : "bg-gray-900 border-gray-700 hover:bg-gray-800",
+                  ? "bg-monkya-yellow/10 border-monkya-yellow/50"
+                  : "bg-monkya-canvas border-monkya-cream/12 hover:bg-monkya-surface",
               )}
             >
               <span
                 className={cn(
                   "text-sm font-medium",
                   productConfig.neckType === neck.value
-                    ? "text-yellow-400"
-                    : "text-gray-300",
+                    ? "text-monkya-yellow"
+                    : "text-monkya-cream/80",
                 )}
               >
                 {neck.label}
               </span>
-              <span className="text-xs text-gray-500">{neck.description}</span>
+              <span className="text-xs text-monkya-cream/45">
+                {neck.description}
+              </span>
             </button>
           ))}
         </div>
@@ -250,22 +253,21 @@ export const ProductConfigurator: React.FC = () => {
 
       {/* Material - solo para Polo (pima solo disponible en polos) */}
       <div>
-        <label className="text-sm font-medium text-gray-300 mb-2 block">
+        <label className="text-sm font-medium text-monkya-cream/80 mb-2 block">
           Material
         </label>
         {isPolera ? (
           <>
-            <div className="p-3 rounded-lg border bg-gray-900 border-gray-700">
-              <span className="text-sm font-medium text-yellow-400">
+            <div className="p-3 rounded-lg border bg-monkya-canvas border-monkya-cream/12">
+              <span className="text-sm font-medium text-monkya-yellow">
                 Algodón 100%
               </span>
-              <span className="text-xs text-gray-500 block">
+              <span className="text-xs text-monkya-cream/45 block">
                 Suave y transpirable
               </span>
             </div>
-            <p className="text-xs text-amber-400/80 mt-1.5 flex items-start gap-1.5">
-              <span>ℹ️</span>
-              <span>El algodón Pima solo está disponible para polos.</span>
+            <p className="mt-1.5 text-xs text-monkya-cream/60">
+              El algodón Pima solo está disponible para polos.
             </p>
           </>
         ) : (
@@ -277,21 +279,21 @@ export const ProductConfigurator: React.FC = () => {
                 className={cn(
                   "flex flex-col items-start p-3 rounded-lg border transition-all duration-200 text-left",
                   productConfig.material === material.value
-                    ? "bg-yellow-400/10 border-yellow-400/50"
-                    : "bg-gray-900 border-gray-700 hover:bg-gray-800",
+                    ? "bg-monkya-yellow/10 border-monkya-yellow/50"
+                    : "bg-monkya-canvas border-monkya-cream/12 hover:bg-monkya-surface",
                 )}
               >
                 <span
                   className={cn(
                     "text-sm font-medium",
                     productConfig.material === material.value
-                      ? "text-yellow-400"
-                      : "text-gray-300",
+                      ? "text-monkya-yellow"
+                      : "text-monkya-cream/80",
                   )}
                 >
                   {material.label}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-monkya-cream/45">
                   {material.description}
                 </span>
               </button>
@@ -301,14 +303,18 @@ export const ProductConfigurator: React.FC = () => {
       </div>
 
       {/* Logo Monkya notice */}
-      <div className="p-3 rounded-lg border border-yellow-400/30 bg-yellow-400/5">
+      <div className="p-3 rounded-lg border border-monkya-yellow/30 bg-monkya-yellow/5">
         <div className="flex items-start gap-2">
-          <span className="text-lg">🐵</span>
+          <img
+            src="/brand/logo.png"
+            alt=""
+            className="h-6 w-6 shrink-0 object-contain"
+          />
           <div>
-            <p className="text-xs font-medium text-yellow-400">
+            <p className="text-xs font-medium text-monkya-yellow">
               Logo Monkya incluido
             </p>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-monkya-cream/60 mt-0.5">
               Todas las prendas incluyen el logo de Monkya en el diseño final.
             </p>
           </div>

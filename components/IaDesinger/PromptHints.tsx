@@ -41,11 +41,11 @@ const categoryLabels = {
 };
 
 const categoryColors = {
-  subject: "bg-blue-500/10 border-blue-500/30 text-blue-400",
-  scene: "bg-green-500/10 border-green-500/30 text-green-400",
-  action: "bg-purple-500/10 border-purple-500/30 text-purple-400",
-  style: "bg-orange-500/10 border-orange-500/30 text-orange-400",
-  camera: "bg-pink-500/10 border-pink-500/30 text-pink-400",
+  subject: "bg-monkya-surface border-monkya-cream/15 text-monkya-cream/80",
+  scene: "bg-monkya-surface border-monkya-cream/15 text-monkya-cream/80",
+  action: "bg-monkya-surface border-monkya-cream/15 text-monkya-cream/80",
+  style: "bg-monkya-surface border-monkya-cream/15 text-monkya-cream/80",
+  camera: "bg-monkya-surface border-monkya-cream/15 text-monkya-cream/80",
 };
 
 interface PromptHintsProps {
@@ -61,9 +61,9 @@ export const PromptHints: React.FC<PromptHintsProps> = ({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-gray-700 rounded-lg p-6 w-full max-w-md max-h-[80vh] overflow-y-auto z-50">
+        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-monkya-canvas border border-monkya-cream/12 rounded-lg p-6 w-full max-w-md max-h-[80vh] overflow-y-auto z-50">
           <div className="flex items-center justify-between mb-4">
-            <Dialog.Title className="text-lg font-semibold text-gray-100">
+            <Dialog.Title className="text-lg font-semibold text-monkya-cream">
               Consejos para Mejores Prompts
             </Dialog.Title>
             <Dialog.Close asChild>
@@ -81,14 +81,16 @@ export const PromptHints: React.FC<PromptHintsProps> = ({
                 >
                   {categoryLabels[hint.category]}
                 </div>
-                <p className="text-sm text-gray-300">{hint.text}</p>
-                <p className="text-sm text-gray-500 italic">{hint.example}</p>
+                <p className="text-sm text-monkya-cream/80">{hint.text}</p>
+                <p className="text-sm text-monkya-cream/45 italic">
+                  {hint.example}
+                </p>
               </div>
             ))}
 
-            <div className="p-4 bg-gray-800 rounded-lg border border-gray-700 mt-6">
-              <p className="text-sm text-gray-300">
-                <strong className="text-yellow-400">Buena práctica:</strong>{" "}
+            <div className="p-4 bg-monkya-surface rounded-lg border border-monkya-cream/12 mt-6">
+              <p className="text-sm text-monkya-cream/80">
+                <strong className="text-monkya-yellow">Buena práctica:</strong>{" "}
                 Escribe oraciones completas que describan la escena, no solo
                 palabras clave. Piensa en "pintar una imagen con palabras."
               </p>

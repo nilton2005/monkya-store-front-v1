@@ -159,6 +159,118 @@
         "generated",
         "unique"
       ]
+    },
+    {
+      "title": "Polo Árbol de Commits",
+      "description": "Polo negro con el mono de Monkya poniendo la estrella a un árbol hecho con tu gráfico de contribuciones. Edición Navidad 2026.",
+      "basePrice": 35,
+      "category": "camiseta",
+      "designCategory": "dev",
+      "designSubcategory": "comunity",
+      "colors": [
+        {
+          "name": "Negro",
+          "code": "#000000",
+          "images": {
+            "front": "/images-products/t-shirt/navidad/polo-arbol.webp"
+          }
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "tags": [
+        "navidad",
+        "tech",
+        "edicion-navidad-2026"
+      ]
+    },
+    {
+      "title": "Polo Sin Tokens en Nochebuena",
+      "description": "Polo negro con el cómic del mono que se queda sin tokens antes de la medianoche del 24. Edición Navidad 2026.",
+      "basePrice": 35,
+      "category": "camiseta",
+      "designCategory": "dev",
+      "designSubcategory": "ia",
+      "colors": [
+        {
+          "name": "Negro",
+          "code": "#000000",
+          "images": {
+            "front": "/images-products/t-shirt/navidad/polo-tokens.webp"
+          }
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "tags": [
+        "navidad",
+        "tech",
+        "edicion-navidad-2026"
+      ]
+    },
+    {
+      "title": "Polo Merry Merge",
+      "description": "Polo negro con un árbol de Navidad dibujado como un grafo de ramas de git. Edición Navidad 2026.",
+      "basePrice": 35,
+      "category": "camiseta",
+      "designCategory": "dev",
+      "designSubcategory": "back",
+      "colors": [
+        {
+          "name": "Negro",
+          "code": "#000000",
+          "images": {
+            "front": "/images-products/t-shirt/navidad/polo-merry-merge.webp"
+          }
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "tags": [
+        "navidad",
+        "tech",
+        "edicion-navidad-2026"
+      ]
+    },
+    {
+      "title": "Polo Commit Feliz Navidad",
+      "description": "Polo negro con una terminal que hace git commit -m \"Feliz Navidad\". Edición Navidad 2026.",
+      "basePrice": 35,
+      "category": "camiseta",
+      "designCategory": "dev",
+      "designSubcategory": "back",
+      "colors": [
+        {
+          "name": "Negro",
+          "code": "#000000",
+          "images": {
+            "front": "/images-products/t-shirt/navidad/polo-commit.webp"
+          }
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "tags": [
+        "navidad",
+        "tech",
+        "edicion-navidad-2026"
+      ]
     }
   ]
 }

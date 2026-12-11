@@ -5,14 +5,8 @@ import { useCart } from "components/cart/cart-context";
 import Price from "components/price";
 import { useReducedMotion } from "framer-motion";
 import type { Product, ProductVariant } from "lib/shopify/types";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Plus,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
+import { DesignTeeIcon } from "components/icons/design-tee";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -162,7 +156,8 @@ export function GarmentRail3D({
         const next = prev + (target - prev) * lerpFactor;
         const instantVel = (next - prev) * 60;
 
-        currentPosRef.current = Math.abs(target - next) < 0.0008 ? target : next;
+        currentPosRef.current =
+          Math.abs(target - next) < 0.0008 ? target : next;
         velocityRef.current += (instantVel - velocityRef.current) * 0.2;
 
         // Péndulo amortiguado colgado desde el gancho superior
@@ -215,7 +210,9 @@ export function GarmentRail3D({
         const tickEl = hangerTickRefs.current[i];
         if (tickEl) {
           tickEl.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, 0px)`;
-          tickEl.style.opacity = clamp(0.9 - absRel * 0.32, 0.1, 0.9).toFixed(2);
+          tickEl.style.opacity = clamp(0.9 - absRel * 0.32, 0.1, 0.9).toFixed(
+            2,
+          );
         }
       }
 
@@ -524,7 +521,7 @@ export function GarmentRail3D({
                               : "border-monkya-cream/20 bg-monkya-cream/[0.02]",
                           )}
                         >
-                          <Sparkles className="h-8 w-8 text-monkya-yellow transition-transform duration-300 group-hover:scale-110" />
+                          <DesignTeeIcon className="h-9 w-9 text-monkya-yellow transition-transform duration-300 group-hover:scale-110" />
                           <span className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-monkya-cream">
                             + TU DISEÑO IA
                           </span>
@@ -560,7 +557,9 @@ export function GarmentRail3D({
                 const { product } = entry;
                 const primaryImage = product.featuredImage?.url;
                 const secondaryImage =
-                  product.images.length > 1 ? product.images[1]?.url : undefined;
+                  product.images.length > 1
+                    ? product.images[1]?.url
+                    : undefined;
                 const displaySrc =
                   isFocused && alternateView && secondaryImage
                     ? secondaryImage
@@ -773,7 +772,9 @@ export function GarmentRail3D({
                     <p className="mt-1 text-xs text-monkya-cream/65">
                       Genera un arte único desde un prompt y estámpalo en
                       algodón Pima
-                      {aiStartingPrice ? ` · Desde S/ ${aiStartingPrice.amount}` : ""}
+                      {aiStartingPrice
+                        ? ` · Desde S/ ${aiStartingPrice.amount}`
+                        : ""}
                     </p>
                   </div>
 
@@ -781,7 +782,7 @@ export function GarmentRail3D({
                     href="/ai-designer"
                     className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-monkya-yellow px-5 text-xs font-bold uppercase tracking-[0.12em] text-monkya-dark transition hover:bg-[#f6d768] active:scale-[0.97] whitespace-nowrap"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <DesignTeeIcon className="h-4 w-4" />
                     Abrir diseñador IA
                   </Link>
                 </>
@@ -802,7 +803,7 @@ export function GarmentRail3D({
                       className="group flex flex-col items-center text-center"
                     >
                       <div className="flex aspect-square w-44 items-center justify-center rounded-full border border-dashed border-monkya-yellow/45 transition-transform duration-300 group-hover:scale-105 sm:w-52">
-                        <Sparkles className="h-7 w-7 text-monkya-yellow" />
+                        <DesignTeeIcon className="h-8 w-8 text-monkya-yellow" />
                       </div>
                       <span className="mt-4 font-mono text-xs font-bold tracking-[0.22em] text-monkya-yellow">
                         {entry.code}

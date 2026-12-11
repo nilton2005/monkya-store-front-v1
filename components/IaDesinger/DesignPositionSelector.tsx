@@ -26,9 +26,9 @@ const POSITIONS: PositionOption[] = [
 ];
 
 const ZONE_LABELS: Record<string, string> = {
-  frente: "👕 Frente",
-  espalda: "🔙 Espalda",
-  //hombros: "💪 Hombros",
+  frente: "Frente",
+  espalda: "Espalda",
+  //hombros: "Hombros",
 };
 
 export const DesignPositionSelector: React.FC = () => {
@@ -79,16 +79,16 @@ export const DesignPositionSelector: React.FC = () => {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-gray-300">
+        <label className="text-sm font-medium text-monkya-cream/80">
           Ubicación del Diseño
         </label>
-        <span className="text-xs text-gray-500">
+        <span className="text-xs text-monkya-cream/45">
           {positions.length}/3 seleccionadas
         </span>
       </div>
 
       {/* Info box */}
-      <div className="flex items-start gap-2 p-2 bg-blue-900/20 border border-blue-700/30 rounded-lg text-xs text-blue-300">
+      <div className="flex items-start gap-2 p-2 bg-monkya-surface border border-monkya-cream/12 rounded-lg text-xs text-monkya-cream/75">
         <Info className="h-4 w-4 mt-0.5 flex-shrink-0" />
         <span>
           Puedes seleccionar hasta 3 ubicaciones. Con múltiples ubicaciones
@@ -100,7 +100,7 @@ export const DesignPositionSelector: React.FC = () => {
       <div className="space-y-3">
         {zones.map((zone) => (
           <div key={zone}>
-            <span className="text-xs font-medium text-gray-400 mb-2 block">
+            <span className="text-xs font-medium text-monkya-cream/60 mb-2 block">
               {ZONE_LABELS[zone]}
             </span>
             <div
@@ -119,10 +119,10 @@ export const DesignPositionSelector: React.FC = () => {
                     className={cn(
                       "relative flex items-center justify-center p-2 rounded-lg border text-xs font-medium transition-all duration-200",
                       isSelected
-                        ? "bg-yellow-400/10 border-yellow-400/50 text-yellow-400"
+                        ? "bg-monkya-yellow/10 border-monkya-yellow/50 text-monkya-yellow"
                         : positions.length >= 3
-                          ? "bg-gray-900/50 border-gray-800 text-gray-600 cursor-not-allowed"
-                          : "bg-gray-900 border-gray-700 text-gray-400 hover:bg-gray-800 hover:text-gray-300",
+                          ? "bg-monkya-canvas/50 border-monkya-cream/10 text-monkya-cream/35 cursor-not-allowed"
+                          : "bg-monkya-canvas border-monkya-cream/12 text-monkya-cream/60 hover:bg-monkya-surface hover:text-monkya-cream/80",
                     )}
                   >
                     {isSelected && <Check className="h-3 w-3 mr-1" />}
@@ -137,7 +137,7 @@ export const DesignPositionSelector: React.FC = () => {
 
       {/* Opción: mismo diseño para todas */}
       {positions.length > 1 && (
-        <div className="pt-2 border-t border-gray-800">
+        <div className="pt-2 border-t border-monkya-cream/10">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
@@ -145,14 +145,14 @@ export const DesignPositionSelector: React.FC = () => {
               onChange={(e) =>
                 setDesignConfig({ sameDesignForAll: e.target.checked })
               }
-              className="w-4 h-4 rounded border-gray-700 bg-gray-900 text-yellow-400 focus:ring-yellow-400 focus:ring-offset-gray-900"
+              className="w-4 h-4 rounded border-monkya-cream/12 bg-monkya-canvas text-monkya-yellow focus:ring-monkya-yellow focus:ring-offset-monkya-canvas"
             />
-            <span className="text-sm text-gray-300">
+            <span className="text-sm text-monkya-cream/80">
               Usar el mismo diseño en todas las ubicaciones
             </span>
           </label>
           {!sameDesignForAll && (
-            <p className="text-xs text-gray-500 mt-1 ml-6">
+            <p className="text-xs text-monkya-cream/45 mt-1 ml-6">
               La IA generará diseños diferentes para cada ubicación
             </p>
           )}
@@ -162,19 +162,18 @@ export const DesignPositionSelector: React.FC = () => {
       {/* Preview visual de posiciones */}
       {positions.length > 0 && (
         <div className="pt-2">
-          <span className="text-xs text-gray-500">Seleccionadas: </span>
+          <span className="text-xs text-monkya-cream/45">Seleccionadas: </span>
           <div className="flex flex-wrap gap-1 mt-1">
             {positions.map((pos) => {
               const posInfo = POSITIONS.find((p) => p.id === pos);
               return (
                 <span
                   key={pos}
-                  className="inline-flex items-center px-2 py-1 bg-yellow-400/10 border border-yellow-400/30 rounded text-xs text-yellow-400"
+                  className="inline-flex items-center px-2 py-1 bg-monkya-yellow/10 border border-monkya-yellow/30 rounded text-xs text-monkya-yellow"
                 >
-                  {posInfo?.zone === "frente" && "👕"}
-                  {posInfo?.zone === "espalda" && "🔙"}
-                  {posInfo?.zone === "hombros" && "💪"}
-                  {posInfo?.label}
+                  {posInfo
+                    ? `${ZONE_LABELS[posInfo.zone] ?? "Hombro"} · ${posInfo.label}`
+                    : pos}
                 </span>
               );
             })}

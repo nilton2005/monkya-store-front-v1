@@ -3,6 +3,7 @@ import { CartProvider } from "components/cart/cart-context";
 import { StudioDawnIntro } from "components/experience/studio-dawn-intro";
 import { ConditionalFooter } from "components/layout/conditional-footer";
 import { Navbar } from "components/layout/navbar";
+import { SeasonBanner } from "components/navidad/season-banner";
 import { GeistSans } from "geist/font/sans";
 import { getCart } from "lib/local-shopify";
 import { baseUrl } from "lib/utils";
@@ -123,6 +124,7 @@ export default async function RootLayout({
         />
         <CartProvider cartPromise={cart}>
           <StudioDawnIntro />
+          <SeasonBanner />
           <Navbar />
           <main>{children}</main>
           <ConditionalFooter />

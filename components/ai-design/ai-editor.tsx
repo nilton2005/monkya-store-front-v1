@@ -56,7 +56,7 @@ function AIEditorContent() {
   }, [setShowPromptPanel, setShowHistory]);
 
   return (
-    <div className="h-full bg-gray-900 text-gray-100 flex flex-col font-sans relative">
+    <div className="h-full bg-monkya-canvas text-monkya-cream flex flex-col font-sans relative">
       <Header />
 
       <div className="flex-1 flex overflow-hidden relative">
@@ -116,8 +116,8 @@ function AIEditorContent() {
             className={cn(
               "pointer-events-auto flex items-center gap-2 rounded-full shadow-lg transition-all",
               showPromptPanel
-                ? "bg-[#f2cd4e] text-[#272512] px-4 py-3"
-                : "bg-[#f2cd4e] text-[#272512] px-4 py-3 animate-pulse",
+                ? "bg-monkya-yellow text-monkya-dark px-4 py-3"
+                : "bg-monkya-yellow text-monkya-dark px-4 py-3",
             )}
           >
             {showPromptPanel ? (
@@ -139,8 +139,8 @@ function AIEditorContent() {
             className={cn(
               "pointer-events-auto flex items-center gap-2 rounded-full shadow-lg transition-all px-4 py-3",
               showHistory
-                ? "bg-[#f2cd4e] text-[#272512]"
-                : "bg-green-600 text-white",
+                ? "bg-monkya-yellow text-monkya-dark"
+                : "bg-monkya-cream text-monkya-dark",
             )}
           >
             {showHistory ? (

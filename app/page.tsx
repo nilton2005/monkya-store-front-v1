@@ -8,9 +8,11 @@ import { StoryMaterial } from "components/home/story-material";
 import { StoryProblemTurn } from "components/home/story-problem-turn";
 import { StoryProcess } from "components/home/story-process";
 import { StoryTwoPaths } from "components/home/story-two-paths";
+import { Garland } from "components/navidad/garland";
 import { faqData } from "lib/faq-data";
 import { localProducts } from "lib/local-data/exports";
 import type { Money, Product } from "lib/shopify/types";
+import { getSeason } from "lib/season";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
 
@@ -56,11 +58,23 @@ function isThirdPartyProduct(product: Product): boolean {
   );
 }
 
+function isNavidadProduct(product: Product): boolean {
+  return product.tags.includes("navidad");
+}
+
 export default function HomePage() {
+  const navidad = getSeason() === "navidad";
   const aiTemplate = localProducts.find((p) => p.tags.includes("generated"));
   const catalog = localProducts
     .filter((p) => p !== aiTemplate)
-    .sort((a, b) => Number(isThirdPartyProduct(a)) - Number(isThirdPartyProduct(b)));
+    .sort(
+      (a, b) => Number(isThirdPartyProduct(a)) - Number(isThirdPartyProduct(b)),
+    )
+    // En temporada, la colección Navidad abre el riel; fuera de temporada no se muestra aquí
+    .filter((p) => navidad || !isNavidadProduct(p))
+    .sort((a, b) =>
+      navidad ? Number(isNavidadProduct(b)) - Number(isNavidadProduct(a)) : 0,
+    );
 
   const polos = catalog.filter((p) => p.tags.includes("camiseta"));
   const poleras = catalog.filter((p) => p.tags.includes("hoodie"));
@@ -72,11 +86,14 @@ export default function HomePage() {
         products={catalog}
         aiStartingPrice={aiTemplate?.priceRange.minVariantPrice}
       />
+      {navidad && <Garland className="opacity-80" />}
       <StoryProblemTurn />
       <StoryMaterial />
       <StoryProcess />
+      {navidad && <Garland className="opacity-80" />}
       <StoryEcosystem />
       <StoryDesignCapability />
+      {navidad && <Garland className="opacity-80" />}
       <StoryTwoPaths
         aiStartingPrice={aiTemplate?.priceRange.minVariantPrice}
         poloStartingPrice={getLowestPrice(polos)}

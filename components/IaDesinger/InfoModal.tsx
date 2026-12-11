@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { Download, ExternalLink, Lightbulb, X } from "lucide-react";
+import { X } from "lucide-react";
 import React from "react";
 import { Button } from "./ui/Button";
 
@@ -8,87 +8,98 @@ interface InfoModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const STEPS = [
+  {
+    title: "Elige la prenda",
+    description:
+      "Polo o polera, color, cuello y dónde va el diseño: pecho, espalda o manga.",
+  },
+  {
+    title: "Describe tu idea",
+    description:
+      "Escribe qué quieres ver y elige un estilo. Puedes subir una imagen de referencia.",
+  },
+  {
+    title: "Ajusta y compra",
+    description:
+      "Edita por zonas con el pincel, compara versiones en el historial y agrega la que te guste al carrito.",
+  },
+];
+
 export const InfoModal: React.FC<InfoModalProps> = ({ open, onOpenChange }) => {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/50 z-50" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gray-900 border border-gray-700 rounded-lg p-6 w-full max-w-4xl z-50">
-          <div className="flex items-center justify-between mb-4">
-            <Dialog.Title className="text-lg font-semibold text-gray-100">
-              Acerca del Editor de Imágenes con IA
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 rounded-lg border border-monkya-cream/12 bg-monkya-canvas p-6">
+          <div className="mb-6 flex items-center justify-between">
+            <Dialog.Title className="font-display text-lg font-bold text-monkya-cream">
+              Cómo funciona el diseñador
             </Dialog.Title>
             <Dialog.Close asChild>
-              <Button variant="ghost" size="icon" className="h-6 w-6">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                aria-label="Cerrar"
+              >
                 <X className="h-4 w-4" />
               </Button>
             </Dialog.Close>
           </div>
 
-          <div className="space-y-4">
-            <div className="space-y-3 text-sm text-gray-300">
-              <p>
-                Desarrollado por{" "}
-                <a
-                  href="https://markfulton.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-yellow-400 hover:text-yellow-300 transition-colors font-semibold"
-                >
-                  Mark Fulton
-                  <ExternalLink className="h-3 w-3 inline ml-1" />
-                </a>
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-4 bg-gradient-to-br from-purple-900/30 to-indigo-900/30 rounded-lg border border-purple-500/30">
-                  <div className="flex items-center mb-3">
-                    <Lightbulb className="h-5 w-5 text-purple-400 mr-2" />
-                    <h4 className="text-sm font-semibold text-purple-300">
-                      Aprende a Crear Apps con IA
-                    </h4>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">
-                    Aprende a crear aplicaciones como esta y domina la
-                    automatización con IA, construye agentes inteligentes y crea
-                    soluciones innovadoras que generan resultados reales.
+          <ol className="divide-y divide-monkya-cream/10 border-y border-monkya-cream/10">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="flex gap-4 py-4">
+                <span className="font-display text-2xl font-bold leading-none text-monkya-yellow">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-monkya-cream">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-monkya-cream/70">
+                    {step.description}
                   </p>
-                  <a
-                    href="https://www.reinventing.ai/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-lg transition-all duration-200 font-medium"
-                  >
-                    Únete al Programa de Aceleración IA
-                    <ExternalLink className="h-4 w-4 ml-1" />
-                  </a>
                 </div>
+              </li>
+            ))}
+          </ol>
 
-                <div className="p-4 bg-gradient-to-br from-yellow-900/30 to-orange-900/30 rounded-lg border border-yellow-500/30">
-                  <div className="flex items-center mb-3">
-                    <Download className="h-5 w-5 text-yellow-400 mr-2" />
-                    <h4 className="text-sm font-semibold text-yellow-300">
-                      Obtén una Copia de Esta App
-                    </h4>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">
-                    Obtén una copia de esta aplicación uniéndote a la comunidad
-                    Vibe Coding is Life. Sesiones en vivo, proyectos de apps,
-                    recursos y más en la mejor comunidad de desarrollo.
-                  </p>
-                  <a
-                    href="https://www.skool.com/vibe-coding-is-life/about?ref=456537abaf37491cbcc6976f3c26af41"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500 text-white rounded-lg transition-all duration-200 font-medium"
-                  >
-                    Únete a la Comunidad Vibe Coding
-                    <ExternalLink className="h-4 w-4 ml-1" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="mt-5 text-sm text-monkya-cream/70">
+            ¿Prefieres que lo diseñemos contigo?{" "}
+            <a
+              href="https://wa.me/51930913160?text=Hola%20Monkya%2C%20quiero%20ayuda%20con%20mi%20dise%C3%B1o"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-monkya-yellow underline-offset-4 hover:underline"
+            >
+              Escríbenos por WhatsApp
+            </a>
+          </p>
+
+          {/* Aviso de autoría exigido por la licencia AGPL-3.0 del editor base */}
+          <p className="mt-6 border-t border-monkya-cream/10 pt-4 text-xs leading-relaxed text-monkya-cream/45">
+            Basado en Nano Banana Editor, © 2025{" "}
+            <a
+              href="https://markfulton.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-monkya-cream/70"
+            >
+              Mark Fulton
+            </a>
+            , con licencia{" "}
+            <a
+              href="https://www.gnu.org/licenses/agpl-3.0.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-monkya-cream/70"
+            >
+              AGPL-3.0
+            </a>
+            .
+          </p>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

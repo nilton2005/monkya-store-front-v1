@@ -1,9 +1,9 @@
 import { Collection, Menu, Product, ProductVariant } from "../shopify/types";
 import {
-    CATEGORY_CONFIG,
-    PRODUCTOS,
-    STORE_CONFIG,
-    SimpleProduct,
+  CATEGORY_CONFIG,
+  PRODUCTOS,
+  STORE_CONFIG,
+  SimpleProduct,
 } from "./simple-products";
 
 // 🔄 GENERADORES AUTOMÁTICOS
@@ -188,11 +188,13 @@ function generateFullProduct(
   // Combinar tags automáticos (category/desigCategory/etc) con tags personalizados
   const categoryConfig = CATEGORY_CONFIG[category];
   const allTags = [
-    category, 
+    category,
     ...(simpleProduct.designCategory ? [simpleProduct.designCategory] : []),
-    ...(simpleProduct.designSubcategory ? [simpleProduct.designSubcategory] : []),
-    ...(categoryConfig?.defaultTags || []), 
-    ...tags
+    ...(simpleProduct.designSubcategory
+      ? [simpleProduct.designSubcategory]
+      : []),
+    ...(categoryConfig?.defaultTags || []),
+    ...tags,
   ];
 
   // Generar todas las variantes
@@ -225,7 +227,9 @@ function generateFullProduct(
         simpleProduct,
       );
       const variantCompareAtPrice =
-        compareAtDelta !== undefined ? variantPrice + compareAtDelta : undefined;
+        compareAtDelta !== undefined
+          ? variantPrice + compareAtDelta
+          : undefined;
       const variantId = generateVariantId(index, sizeIndex, colorIndex);
 
       minPrice = Math.min(minPrice, variantPrice);
@@ -379,7 +383,7 @@ function generateMenu(): Menu[] {
     const config = CATEGORY_CONFIG[category];
     if (config) {
       menu.push({
-        title: `${config.icon} ${config.displayName}`,
+        title: `${config.icon} ${config.displayName}`.trim(),
         path: `/search/${category}`,
       });
     }
