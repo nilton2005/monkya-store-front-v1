@@ -4,6 +4,11 @@ import { useCart } from "components/cart/cart-context";
 import Price from "components/price";
 import ProductImageFallback from "components/product-image-fallback";
 import { DEFAULT_OPTION } from "lib/constants";
+import {
+  designIdFromCloudinaryUrl,
+  designShareUrl,
+  productShareUrl,
+} from "lib/share-links";
 import { clearAllAIImages } from "lib/localStorage-utils";
 import {
   AlertCircle,
@@ -152,6 +157,7 @@ export default function CheckoutPage() {
   }
 
   const generateWhatsAppMessage = (imageUrls: Map<string, string>) => {
+    const origin = window.location.origin;
     let message = `*NUEVO PEDIDO MONKYA*\n\n`;
     message += `*Cliente:*\n`;
     message += `• Nombre: ${customerInfo.name}\n`;
@@ -166,9 +172,15 @@ export default function CheckoutPage() {
       message += `   Cantidad: ${item.quantity}\n`;
       message += `   Precio: S/ ${Number(item.cost.totalAmount.amount).toFixed(2)}\n`;
 
+      // Enlace con vista previa (prenda + logo Monkya). WhatsApp muestra la del primer enlace.
       const imageUrl = imageUrls.get(item.id || item.merchandise.id);
-      if (imageUrl) {
+      const designId = imageUrl ? designIdFromCloudinaryUrl(imageUrl) : null;
+      if (designId) {
+        message += `   Diseño IA: ${designShareUrl(origin, designId)}\n`;
+      } else if (imageUrl) {
         message += `   Diseño IA: ${imageUrl}\n`;
+      } else if (item.merchandise.product.handle) {
+        message += `   Ver prenda: ${productShareUrl(origin, item.merchandise.product.handle)}\n`;
       }
       message += `\n`;
     });
@@ -234,7 +246,9 @@ export default function CheckoutPage() {
       await clearLocalCart();
       clearAllAIImages();
 
-      toast.success("Pedido generado. Te llevamos a WhatsApp para coordinarlo.");
+      toast.success(
+        "Pedido generado. Te llevamos a WhatsApp para coordinarlo.",
+      );
       router.push("/");
     } catch {
       toast.error(
@@ -308,7 +322,8 @@ export default function CheckoutPage() {
                     htmlFor="name"
                     className="text-sm font-medium text-monkya-cream/85"
                   >
-                    Nombre completo <span className="text-monkya-yellow">*</span>
+                    Nombre completo{" "}
+                    <span className="text-monkya-yellow">*</span>
                   </label>
                   <input
                     type="text"

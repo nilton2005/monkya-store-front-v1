@@ -33,7 +33,9 @@ export function NavigationLinks({
   const pathname = usePathname();
 
   return (
-    <ul className={cn("flex items-center gap-7 text-sm font-medium", className)}>
+    <ul
+      className={cn("flex items-center gap-7 text-sm font-medium", className)}
+    >
       {navLinks.map((link) => {
         const isActive =
           link.path === "/"

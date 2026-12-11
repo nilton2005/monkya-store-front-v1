@@ -20,7 +20,6 @@ export async function generateMetadata(props: {
 
   if (!product) return notFound();
 
-  const { url, width, height, altText: alt } = product.featuredImage || {};
   const indexable = !product.tags.includes(HIDDEN_PRODUCT_TAG);
   const productUrl = `${baseUrl}/product/${params.handle}`;
 
@@ -38,32 +37,17 @@ export async function generateMetadata(props: {
         follow: indexable,
       },
     },
-    openGraph: url
-      ? {
-          type: "website",
-          url: productUrl,
-          title: product.seo.title || product.title,
-          description: product.seo.description || product.description,
-          images: [
-            {
-              url,
-              width,
-              height,
-              alt,
-            },
-          ],
-        }
-      : {
-          type: "website",
-          url: productUrl,
-          title: product.seo.title || product.title,
-          description: product.seo.description || product.description,
-        },
+    // La imagen la genera app/product/[handle]/opengraph-image.tsx (prenda + logo)
+    openGraph: {
+      type: "website",
+      url: productUrl,
+      title: product.seo.title || product.title,
+      description: product.seo.description || product.description,
+    },
     twitter: {
       card: "summary_large_image",
       title: product.seo.title || product.title,
       description: product.seo.description || product.description,
-      images: url ? [url] : undefined,
     },
   };
 }
@@ -166,7 +150,8 @@ async function RelatedProducts({ id }: { id: string }) {
                 label={{
                   title: product.title,
                   amount: product.priceRange.maxVariantPrice.amount,
-                  originalAmount: product.priceRange.compareAtMaxVariantPrice?.amount,
+                  originalAmount:
+                    product.priceRange.compareAtMaxVariantPrice?.amount,
                   currencyCode: product.priceRange.maxVariantPrice.currencyCode,
                 }}
                 src={product.featuredImage?.url}
