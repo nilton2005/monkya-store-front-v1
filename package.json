@@ -9,7 +9,10 @@
     "start": "next start",
     "prettier": "prettier --write --ignore-unknown .",
     "prettier:check": "prettier --check --ignore-unknown .",
-    "test": "pnpm prettier:check"
+    "test": "pnpm prettier:check",
+    "navidad:importar": "node scripts/navidad/import-images.mjs",
+    "colecciones:importar": "node scripts/navidad/import-colecciones.mjs",
+    "navidad:catalogo": "node scripts/navidad/build-catalog.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.34.0",

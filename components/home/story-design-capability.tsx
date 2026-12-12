@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useSafeReducedMotion } from "hooks/use-safe-reduced-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "utils/cn";
@@ -34,7 +35,7 @@ const DESIGN_EXAMPLES = [
 
 export function StoryDesignCapability() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
   const active = DESIGN_EXAMPLES[activeIndex] ?? DESIGN_EXAMPLES[0]!;
 
   return (

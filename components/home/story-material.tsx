@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useSafeReducedMotion } from "hooks/use-safe-reduced-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +9,7 @@ import { useRef } from "react";
 
 export function StoryMaterial() {
   const sectionRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -50,7 +46,7 @@ export function StoryMaterial() {
               className="relative h-full w-full"
             >
               <Image
-                src="/brand/etiqueta-origen.jpg"
+                src="/brand/etiqueta-origen-hd.jpg"
                 alt="Macro de la etiqueta de origen Monkya tejida en el cuello"
                 fill
                 sizes="(min-width: 1024px) 64vw, 100vw"
@@ -96,10 +92,10 @@ export function StoryMaterial() {
               lavado tras lavado.
             </p>
             <Link
-              href="/pima"
+              href="/telas"
               className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-monkya-yellow underline-offset-4 hover:underline"
             >
-              Ver ficha del algodón Pima
+              Ver todas las telas
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>

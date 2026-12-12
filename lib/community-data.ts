@@ -17,7 +17,7 @@ export const communityPhotos: CommunityPhoto[] = [
     product: "Polo - CodeHub",
   },
   {
-    src: "/images/comunidad/nil-code-log.jpeg",
+    src: "/images/comunidad/nil-code-log-2.jpeg",
     alt: "Cliente con polera Monkya",
     name: "Nilton",
     product: "Polo pima Code",

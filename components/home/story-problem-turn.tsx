@@ -1,11 +1,7 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useSafeReducedMotion } from "hooks/use-safe-reduced-motion";
 import Image from "next/image";
 import { useRef } from "react";
 
@@ -32,7 +28,7 @@ const PROBLEMS = [
 
 export function StoryProblemTurn() {
   const containerRef = useRef<HTMLElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,

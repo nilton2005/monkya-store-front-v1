@@ -8,8 +8,8 @@ const TIME_ZONE = "America/Lima";
 
 export const NAVIDAD = {
   /** Último día para pedir y recibir antes del 24 (fecha de Lima, AAAA-MM-DD). */
-  pedidosHasta: "2026-12-15",
-  pedidosHastaTexto: "martes 15 de diciembre",
+  pedidosHasta: "2026-12-16",
+  pedidosHastaTexto: "miércoles 16 de diciembre",
   precioPolo: 35,
   whatsapp:
     "https://wa.me/51930913160?text=Hola%20Monkya%2C%20quiero%20un%20polo%20de%20la%20colecci%C3%B3n%20Navidad",

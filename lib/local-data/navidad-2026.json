@@ -1,0 +1,940 @@
+{
+  "series": [
+    {
+      "slug": "cuota-y-tokens",
+      "name": "Cuota y tokens",
+      "description": "Para quien vive pendiente de la barra de uso."
+    },
+    {
+      "slug": "frases-ia",
+      "name": "Frases de IA",
+      "description": "Lo que todos pensamos al programar con IA."
+    },
+    {
+      "slug": "terminal-y-github",
+      "name": "Terminal y GitHub",
+      "description": "Commits, deploys y código de una línea."
+    },
+    {
+      "slug": "seguridad",
+      "name": "Seguridad",
+      "description": "Cifrado, contraseñas y zero trust."
+    },
+    {
+      "slug": "duos-y-familia",
+      "name": "Dúos y familia",
+      "description": "Para regalar en pareja, en equipo o a la familia."
+    },
+    {
+      "slug": "ano-nuevo-2027",
+      "name": "Año nuevo 2027",
+      "description": "Deseos de dev para el próximo año."
+    }
+  ],
+  "designs": [
+    {
+      "n": 1,
+      "title": "diciembre: 0 commits. 1 panetón.",
+      "series": "terminal-y-github",
+      "featured": true,
+      "handle": "polo-navidad-001-diciembre-0-commits-1-paneton",
+      "image": null
+    },
+    {
+      "n": 2,
+      "title": "ya no reviso bugs. reviso mi uso.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-002-ya-no-reviso-bugs-reviso-mi-uso",
+      "image": "/images-products/t-shirt/navidad/polo-negro-002.webp"
+    },
+    {
+      "n": 3,
+      "title": "mi mayor temor ya no es el deploy del viernes.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-003-mi-mayor-temor-ya-no-es-el-deploy-del-viernes",
+      "image": null
+    },
+    {
+      "n": 4,
+      "title": "nivel de alerta: uso al 95%.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-004-nivel-de-alerta-uso-al-95",
+      "image": null
+    },
+    {
+      "n": 5,
+      "title": "claudio, hazme un sistema operativo.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-005-claudio-hazme-un-sistema-operativo",
+      "image": null
+    },
+    {
+      "n": 6,
+      "title": "claudio descansa hasta las 9:10 pm.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-006-claudio-descansa-hasta-las-9-10-pm",
+      "image": "/images-products/t-shirt/navidad/polo-negro-006.webp"
+    },
+    {
+      "n": 7,
+      "title": "depuración: antes y ahora.",
+      "series": "terminal-y-github",
+      "featured": true,
+      "handle": "polo-navidad-007-depuracion-antes-y-ahora",
+      "image": null
+    },
+    {
+      "n": 8,
+      "title": "deploy 2027: sin bugs, dijo la ia.",
+      "series": "ano-nuevo-2027",
+      "featured": true,
+      "handle": "polo-navidad-008-deploy-2027-sin-bugs-dijo-la-ia",
+      "image": null
+    },
+    {
+      "n": 9,
+      "title": "tokens: límite de uso alcanzado.",
+      "series": "cuota-y-tokens",
+      "featured": true,
+      "handle": "polo-navidad-009-tokens-limite-de-uso-alcanzado",
+      "image": null
+    },
+    {
+      "n": 10,
+      "title": "antes y ahora con ia.",
+      "series": "terminal-y-github",
+      "featured": true,
+      "handle": "polo-navidad-010-antes-y-ahora-con-ia",
+      "image": null
+    },
+    {
+      "n": 11,
+      "title": "antes: git blame. ahora: uso semanal.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-011-antes-git-blame-ahora-uso-semanal",
+      "image": null
+    },
+    {
+      "n": 12,
+      "title": "uso semanal: 99%. es martes.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-012-uso-semanal-99-es-martes",
+      "image": null
+    },
+    {
+      "n": 13,
+      "title": "sesión al 100%. vuelvo en 5 horas.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-013-sesion-al-100-vuelvo-en-5-horas",
+      "image": null
+    },
+    {
+      "n": 14,
+      "title": "semana al 100%. se reinicia el viernes.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-014-semana-al-100-se-reinicia-el-viernes",
+      "image": null
+    },
+    {
+      "n": 15,
+      "title": "mi plan de fin de semana: esperar que se reinicie.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-015-mi-plan-de-fin-de-semana-esperar-que-se-reinicie",
+      "image": null
+    },
+    {
+      "n": 16,
+      "title": "querido papá noel: sube mi límite.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-016-querido-papa-noel-sube-mi-limite",
+      "image": null
+    },
+    {
+      "n": 17,
+      "title": "cuota navideña: 0%. feliz navidad.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-017-cuota-navidena-0-feliz-navidad",
+      "image": null
+    },
+    {
+      "n": 18,
+      "title": "claudio dijo que vuelve el viernes.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-018-claudio-dijo-que-vuelve-el-viernes",
+      "image": null
+    },
+    {
+      "n": 19,
+      "title": "hoy trabaja claudio. yo superviso.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-019-hoy-trabaja-claudio-yo-superviso",
+      "image": null
+    },
+    {
+      "n": 20,
+      "title": "claudio y yo, semana 57%.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-020-claudio-y-yo-semana-57",
+      "image": null
+    },
+    {
+      "n": 21,
+      "title": "sin claudio no hay deploy.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-021-sin-claudio-no-hay-deploy",
+      "image": null
+    },
+    {
+      "n": 22,
+      "title": "querido papá noel: otro claudio, pero con más cuota.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-022-querido-papa-noel-otro-claudio-pero-con-mas-cuota",
+      "image": null
+    },
+    {
+      "n": 23,
+      "title": "mi mejor compañero de equipo: claudio. disponible: 10%.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-023-mi-mejor-companero-de-equipo-claudio-disponible-10",
+      "image": null
+    },
+    {
+      "n": 24,
+      "title": "antes me daba miedo hacer push a main.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-024-antes-me-daba-miedo-hacer-push-a-main",
+      "image": null
+    },
+    {
+      "n": 25,
+      "title": "no me despierto por bugs.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-025-no-me-despierto-por-bugs",
+      "image": null
+    },
+    {
+      "n": 26,
+      "title": "lo único que me quita el sueño:",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-026-lo-unico-que-me-quita-el-sueno",
+      "image": null
+    },
+    {
+      "n": 27,
+      "title": "ver esto un martes a las 11 am:",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-027-ver-esto-un-martes-a-las-11-am",
+      "image": null
+    },
+    {
+      "n": 28,
+      "title": "mi miedo de nochebuena:",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-028-mi-miedo-de-nochebuena",
+      "image": null
+    },
+    {
+      "n": 29,
+      "title": "claudio, por favor, no justo hoy:",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-029-claudio-por-favor-no-justo-hoy",
+      "image": null
+    },
+    {
+      "n": 30,
+      "title": "se reinicia en 20 minutos. revivamos el proyecto de 2021.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-030-se-reinicia-en-20-minutos-revivamos-el-proyecto-de-2021",
+      "image": null
+    },
+    {
+      "n": 31,
+      "title": "no pagué esto para desperdiciarlo.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-031-no-pague-esto-para-desperdiciarlo",
+      "image": null
+    },
+    {
+      "n": 32,
+      "title": "viernes 8:40 pm. semana al 50%. a construir.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-032-viernes-8-40-pm-semana-al-50-a-construir",
+      "image": "/images-products/t-shirt/navidad/polo-negro-032.webp"
+    },
+    {
+      "n": 33,
+      "title": "hazme un compilador. rápido, que se reinicia.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-033-hazme-un-compilador-rapido-que-se-reinicia",
+      "image": "/images-products/t-shirt/navidad/polo-negro-033.webp"
+    },
+    {
+      "n": 34,
+      "title": "lo que no uso, se pierde.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-034-lo-que-no-uso-se-pierde",
+      "image": null
+    },
+    {
+      "n": 35,
+      "title": "cuota sin usar: dinero tirado.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-035-cuota-sin-usar-dinero-tirado",
+      "image": null
+    },
+    {
+      "n": 36,
+      "title": "lunes: uso al 10%.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-036-lunes-uso-al-10",
+      "image": null
+    },
+    {
+      "n": 37,
+      "title": "jueves: uso al 95%.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-037-jueves-uso-al-95",
+      "image": null
+    },
+    {
+      "n": 38,
+      "title": "terminé en un fin de semana el proyecto que llevaba 5 años.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-038-termine-en-un-fin-de-semana-el-proyecto-que-llevaba-5-anos",
+      "image": null
+    },
+    {
+      "n": 39,
+      "title": "claudio escribió los tests. yo les puse nombre.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-039-claudio-escribio-los-tests-yo-les-puse-nombre",
+      "image": null
+    },
+    {
+      "n": 40,
+      "title": "ya no pospongo la documentación.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-040-ya-no-pospongo-la-documentacion",
+      "image": null
+    },
+    {
+      "n": 41,
+      "title": "entendí mi código de hace 3 años gracias a claudio.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-041-entendi-mi-codigo-de-hace-3-anos-gracias-a-claudio",
+      "image": null
+    },
+    {
+      "n": 42,
+      "title": "proyectos terminados en 2026: 7. en 2025: 1.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-042-proyectos-terminados-en-2026-7-en-2025-1",
+      "image": null
+    },
+    {
+      "n": 43,
+      "title": "claudio hizo lo difícil. yo hice lo importante: dar enter.",
+      "series": "frases-ia",
+      "featured": true,
+      "handle": "polo-navidad-043-claudio-hizo-lo-dificil-yo-hice-lo-importante-dar-enter",
+      "image": "/images-products/t-shirt/navidad/polo-negro-043.webp"
+    },
+    {
+      "n": 44,
+      "title": "git log --2026: colgado desde enero.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-044-git-log-2026-colgado-desde-enero",
+      "image": "/images-products/t-shirt/navidad/polo-negro-044.webp"
+    },
+    {
+      "n": 45,
+      "title": "los cuadros vacíos eran de panetón.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-045-los-cuadros-vacios-eran-de-paneton",
+      "image": "/images-products/t-shirt/navidad/polo-negro-045.webp"
+    },
+    {
+      "n": 46,
+      "title": "monkya: feliz navidad.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-046-monkya-feliz-navidad",
+      "image": "/images-products/t-shirt/navidad/polo-negro-046.webp"
+    },
+    {
+      "n": 47,
+      "title": "commits por hora: el pico fue a las 11 pm del 24.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-047-commits-por-hora-el-pico-fue-a-las-11-pm-del-24",
+      "image": "/images-products/t-shirt/navidad/polo-negro-047.webp"
+    },
+    {
+      "n": 48,
+      "title": "uptime: 364 días. diciembre no cuenta.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-048-uptime-364-dias-diciembre-no-cuenta",
+      "image": "/images-products/t-shirt/navidad/polo-negro-048.webp"
+    },
+    {
+      "n": 49,
+      "title": "racha: 1 día. el panetón ganó.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-049-racha-1-dia-el-paneton-gano",
+      "image": "/images-products/t-shirt/navidad/polo-negro-049.webp"
+    },
+    {
+      "n": 50,
+      "title": "plan a: claudio / plan b: gemini / plan c: panetón",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-050-plan-a-claudio-plan-b-gemini-plan-c-paneton",
+      "image": "/images-products/t-shirt/navidad/polo-negro-050.webp"
+    },
+    {
+      "n": 51,
+      "title": "querido papá noel: recárgame los tokens antes de las 12",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-051-querido-papa-noel-recargame-los-tokens-antes-de-las-12",
+      "image": "/images-products/t-shirt/navidad/polo-negro-051.webp"
+    },
+    {
+      "n": 52,
+      "title": "fiel a mi ia hasta que se acaba la cuota.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-052-fiel-a-mi-ia-hasta-que-se-acaba-la-cuota",
+      "image": "/images-products/t-shirt/navidad/polo-negro-052.webp"
+    },
+    {
+      "n": 53,
+      "title": "¿deploy el 24 a las 11 pm? (s/n) s▌",
+      "series": "terminal-y-github",
+      "featured": true,
+      "handle": "polo-navidad-053-deploy-el-24-a-las-11-pm-s-n-s",
+      "image": "/images-products/t-shirt/navidad/polo-negro-053.webp"
+    },
+    {
+      "n": 54,
+      "title": "¿sin tests por navidad? (s/n) s▌",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-054-sin-tests-por-navidad-s-n-s",
+      "image": "/images-products/t-shirt/navidad/polo-negro-054.webp"
+    },
+    {
+      "n": 55,
+      "title": "¿refactorizar 40 archivos? (s/n) s▌",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-055-refactorizar-40-archivos-s-n-s",
+      "image": "/images-products/t-shirt/navidad/polo-negro-055.webp"
+    },
+    {
+      "n": 56,
+      "title": "aprobé 40 cambios sin leer para ir a cenar.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-056-aprobe-40-cambios-sin-leer-para-ir-a-cenar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-056.webp"
+    },
+    {
+      "n": 57,
+      "title": "mis duendes cobran en tokens",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-057-mis-duendes-cobran-en-tokens",
+      "image": "/images-products/t-shirt/navidad/polo-negro-057.webp"
+    },
+    {
+      "n": 58,
+      "title": "5 agentes, 3 skills, 1 panetón y yo dando enter",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-058-5-agentes-3-skills-1-paneton-y-yo-dando-enter",
+      "image": "/images-products/t-shirt/navidad/polo-negro-058.webp"
+    },
+    {
+      "n": 59,
+      "title": "skill desbloqueada: sobrevivir a diciembre",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-059-skill-desbloqueada-sobrevivir-a-diciembre",
+      "image": "/images-products/t-shirt/navidad/polo-negro-059.webp"
+    },
+    {
+      "n": 60,
+      "title": "¿guardar cambios antes de comer panetón?",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-060-guardar-cambios-antes-de-comer-paneton",
+      "image": "/images-products/t-shirt/navidad/polo-negro-060.webp"
+    },
+    {
+      "n": 61,
+      "title": "error 404: navidad no encontrada.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-061-error-404-navidad-no-encontrada",
+      "image": "/images-products/t-shirt/navidad/polo-negro-061.webp"
+    },
+    {
+      "n": 62,
+      "title": "el panetón se comió tus ganas de trabajar.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-062-el-paneton-se-comio-tus-ganas-de-trabajar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-062.webp"
+    },
+    {
+      "n": 63,
+      "title": "// feliz navidad (árbol de código)",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-063-feliz-navidad-arbol-de-codigo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-063.webp"
+    },
+    {
+      "n": 64,
+      "title": "frágil: contiene bugs.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-064-fragil-contiene-bugs",
+      "image": "/images-products/t-shirt/navidad/polo-negro-064.webp"
+    },
+    {
+      "n": 65,
+      "title": "recibo 2026: un año de chamba.",
+      "series": "terminal-y-github",
+      "featured": true,
+      "handle": "polo-navidad-065-recibo-2026-un-ano-de-chamba",
+      "image": "/images-products/t-shirt/navidad/polo-negro-065.webp"
+    },
+    {
+      "n": 66,
+      "title": "git commit -m \"feliz navidad\"",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-066-git-commit-m-feliz-navidad",
+      "image": "/images-products/t-shirt/navidad/polo-negro-066.webp"
+    },
+    {
+      "n": 67,
+      "title": "// TODO: descansar",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-067-todo-descansar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-067.webp"
+    },
+    {
+      "n": 68,
+      "title": "while (diciembre) { celebrar(); }",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-068-while-diciembre-celebrar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-068.webp"
+    },
+    {
+      "n": 69,
+      "title": "merry merge",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-069-merry-merge",
+      "image": "/images-products/t-shirt/navidad/polo-negro-069.webp"
+    },
+    {
+      "n": 70,
+      "title": "yo no escribí este bug. solo lo aprobé.",
+      "series": "terminal-y-github",
+      "featured": false,
+      "handle": "polo-navidad-070-yo-no-escribi-este-bug-solo-lo-aprobe",
+      "image": "/images-products/t-shirt/navidad/polo-negro-070.webp"
+    },
+    {
+      "n": 71,
+      "title": "tienes toda la razón.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-071-tienes-toda-la-razon",
+      "image": "/images-products/t-shirt/navidad/polo-negro-071.webp"
+    },
+    {
+      "n": 72,
+      "title": "código hecho a mano, como lo hacían los abuelos",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-072-codigo-hecho-a-mano-como-lo-hacian-los-abuelos",
+      "image": "/images-products/t-shirt/navidad/polo-negro-072.webp"
+    },
+    {
+      "n": 73,
+      "title": "funciona. no me preguntes por qué.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-073-funciona-no-me-preguntes-por-que",
+      "image": "/images-products/t-shirt/navidad/polo-negro-073.webp"
+    },
+    {
+      "n": 74,
+      "title": "git blame: la ia",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-074-git-blame-la-ia",
+      "image": "/images-products/t-shirt/navidad/polo-negro-074.webp"
+    },
+    {
+      "n": 75,
+      "title": "antes programaba. ahora reviso.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-075-antes-programaba-ahora-reviso",
+      "image": "/images-products/t-shirt/navidad/polo-negro-075.webp"
+    },
+    {
+      "n": 76,
+      "title": "plan b: gasfitero",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-076-plan-b-gasfitero",
+      "image": "/images-products/t-shirt/navidad/polo-negro-076.webp"
+    },
+    {
+      "n": 77,
+      "title": "se me acabaron los tokens. ahora toca pensar.",
+      "series": "frases-ia",
+      "featured": true,
+      "handle": "polo-navidad-077-se-me-acabaron-los-tokens-ahora-toca-pensar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-077.webp"
+    },
+    {
+      "n": 78,
+      "title": "límite de uso alcanzado. vuelvo en 5 horas.",
+      "series": "frases-ia",
+      "featured": false,
+      "handle": "polo-navidad-078-limite-de-uso-alcanzado-vuelvo-en-5-horas",
+      "image": "/images-products/t-shirt/navidad/polo-negro-078.webp"
+    },
+    {
+      "n": 79,
+      "title": "sin tokens, sin código.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-079-sin-tokens-sin-codigo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-079.webp"
+    },
+    {
+      "n": 80,
+      "title": "tokens: 0. ideas: 0.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-080-tokens-0-ideas-0",
+      "image": "/images-products/t-shirt/navidad/polo-negro-080.webp"
+    },
+    {
+      "n": 81,
+      "title": "error 429: demasiado entusiasmo. vuelve mañana.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-081-error-429-demasiado-entusiasmo-vuelve-manana",
+      "image": "/images-products/t-shirt/navidad/polo-negro-081.webp"
+    },
+    {
+      "n": 82,
+      "title": "no estoy descansando. es límite de uso.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-082-no-estoy-descansando-es-limite-de-uso",
+      "image": "/images-products/t-shirt/navidad/polo-negro-082.webp"
+    },
+    {
+      "n": 83,
+      "title": "sin tokens, solo me queda stack overflow.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-083-sin-tokens-solo-me-queda-stack-overflow",
+      "image": "/images-products/t-shirt/navidad/polo-negro-083.webp"
+    },
+    {
+      "n": 84,
+      "title": "mi mejor compañero de equipo se quedó sin tokens.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-084-mi-mejor-companero-de-equipo-se-quedo-sin-tokens",
+      "image": "/images-products/t-shirt/navidad/polo-negro-084.webp"
+    },
+    {
+      "n": 85,
+      "title": "programador sin tokens: modo abuelo activado.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-085-programador-sin-tokens-modo-abuelo-activado",
+      "image": "/images-products/t-shirt/navidad/polo-negro-085.webp"
+    },
+    {
+      "n": 86,
+      "title": "querido papá noel: solo quiero más tokens.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-086-querido-papa-noel-solo-quiero-mas-tokens",
+      "image": "/images-products/t-shirt/navidad/polo-negro-086.webp"
+    },
+    {
+      "n": 87,
+      "title": "mi regalo de navidad: tokens ilimitados.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-087-mi-regalo-de-navidad-tokens-ilimitados",
+      "image": "/images-products/t-shirt/navidad/polo-negro-087.webp"
+    },
+    {
+      "n": 88,
+      "title": "feliz navidad. ya se renovó mi cuota.",
+      "series": "cuota-y-tokens",
+      "featured": false,
+      "handle": "polo-navidad-088-feliz-navidad-ya-se-renovo-mi-cuota",
+      "image": "/images-products/t-shirt/navidad/polo-negro-088.webp"
+    },
+    {
+      "n": 89,
+      "title": "yo lo rompo",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-089-yo-lo-rompo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-089.webp"
+    },
+    {
+      "n": 90,
+      "title": "yo lo arreglo",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-090-yo-lo-arreglo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-090.webp"
+    },
+    {
+      "n": 91,
+      "title": "frontend",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-091-frontend",
+      "image": "/images-products/t-shirt/navidad/polo-negro-091.webp"
+    },
+    {
+      "n": 92,
+      "title": "backend",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-092-backend",
+      "image": "/images-products/t-shirt/navidad/polo-negro-092.webp"
+    },
+    {
+      "n": 93,
+      "title": "mi hijo trabaja con computadoras. no sé en qué.",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-093-mi-hijo-trabaja-con-computadoras-no-se-en-que",
+      "image": "/images-products/t-shirt/navidad/polo-negro-093.webp"
+    },
+    {
+      "n": 94,
+      "title": "mi hija trabaja con computadoras. no sé en qué.",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-094-mi-hija-trabaja-con-computadoras-no-se-en-que",
+      "image": "/images-products/t-shirt/navidad/polo-negro-094.webp"
+    },
+    {
+      "n": 95,
+      "title": "en este equipo...",
+      "series": "duos-y-familia",
+      "featured": true,
+      "handle": "polo-navidad-095-en-este-equipo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-095.webp"
+    },
+    {
+      "n": 96,
+      "title": "...nadie sabe...",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-096-nadie-sabe",
+      "image": "/images-products/t-shirt/navidad/polo-negro-096.webp"
+    },
+    {
+      "n": 97,
+      "title": "...por qué compila...",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-097-por-que-compila",
+      "image": "/images-products/t-shirt/navidad/polo-negro-097.webp"
+    },
+    {
+      "n": 98,
+      "title": "...pero funciona.",
+      "series": "duos-y-familia",
+      "featured": false,
+      "handle": "polo-navidad-098-pero-funciona",
+      "image": "/images-products/t-shirt/navidad/polo-negro-098.webp"
+    },
+    {
+      "n": 99,
+      "title": "cambia tu cifrado, no a tu pareja.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-099-cambia-tu-cifrado-no-a-tu-pareja",
+      "image": "/images-products/t-shirt/navidad/polo-negro-099.webp"
+    },
+    {
+      "n": 100,
+      "title": "zero trust. también en el amor.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-100-zero-trust-tambien-en-el-amor",
+      "image": "/images-products/t-shirt/navidad/polo-negro-100.webp"
+    },
+    {
+      "n": 101,
+      "title": "no todo el que pide acceso es de confianza.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-101-no-todo-el-que-pide-acceso-es-de-confianza",
+      "image": "/images-products/t-shirt/navidad/polo-negro-101.webp"
+    },
+    {
+      "n": 102,
+      "title": "mis sentimientos van cifrados de extremo a extremo.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-102-mis-sentimientos-van-cifrados-de-extremo-a-extremo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-102.webp"
+    },
+    {
+      "n": 103,
+      "title": "rsa: rezando sin actualizar.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-103-rsa-rezando-sin-actualizar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-103.webp"
+    },
+    {
+      "n": 104,
+      "title": "deploy 2027 sin bugs",
+      "series": "ano-nuevo-2027",
+      "featured": false,
+      "handle": "polo-navidad-104-deploy-2027-sin-bugs",
+      "image": "/images-products/t-shirt/navidad/polo-negro-104.webp"
+    },
+    {
+      "n": 105,
+      "title": "2027: más tokens, menos reuniones",
+      "series": "ano-nuevo-2027",
+      "featured": false,
+      "handle": "polo-navidad-105-2027-mas-tokens-menos-reuniones",
+      "image": "/images-products/t-shirt/navidad/polo-negro-105.webp"
+    },
+    {
+      "n": 106,
+      "title": "que en 2027 mis agentes no toquen producción",
+      "series": "ano-nuevo-2027",
+      "featured": true,
+      "handle": "polo-navidad-106-que-en-2027-mis-agentes-no-toquen-produccion",
+      "image": "/images-products/t-shirt/navidad/polo-negro-106.webp"
+    },
+    {
+      "n": 107,
+      "title": "fin del cifrado: mi contraseña es 123456.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-107-fin-del-cifrado-mi-contrasena-es-123456",
+      "image": "/images-products/t-shirt/navidad/polo-negro-107.webp"
+    },
+    {
+      "n": 108,
+      "title": "mi contraseña es 123456. la ia ni se va a esforzar.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-108-mi-contrasena-es-123456-la-ia-ni-se-va-a-esforzar",
+      "image": "/images-products/t-shirt/navidad/polo-negro-108.webp"
+    },
+    {
+      "n": 109,
+      "title": "cambia tu cifrado, no a tu pareja. (versión chaqueta)",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-109-cambia-tu-cifrado-no-a-tu-pareja-version-chaqueta",
+      "image": "/images-products/t-shirt/navidad/polo-negro-109.webp"
+    },
+    {
+      "n": 110,
+      "title": "cambia tu cifrado, no a tu pareja. (versión celular)",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-110-cambia-tu-cifrado-no-a-tu-pareja-version-celular",
+      "image": "/images-products/t-shirt/navidad/polo-negro-110.webp"
+    },
+    {
+      "n": 111,
+      "title": "contraseña: 123456 / fortaleza: excelente, según la ia",
+      "series": "seguridad",
+      "featured": true,
+      "handle": "polo-navidad-111-contrasena-123456-fortaleza-excelente-segun-la-ia",
+      "image": "/images-products/t-shirt/navidad/polo-negro-111.webp"
+    },
+    {
+      "n": 112,
+      "title": "mis sentimientos: cifrados de extremo a extremo",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-112-mis-sentimientos-cifrados-de-extremo-a-extremo",
+      "image": "/images-products/t-shirt/navidad/polo-negro-112.webp"
+    },
+    {
+      "n": 113,
+      "title": "acceso denegado: zero trust. también en el amor.",
+      "series": "seguridad",
+      "featured": false,
+      "handle": "polo-navidad-113-acceso-denegado-zero-trust-tambien-en-el-amor",
+      "image": "/images-products/t-shirt/navidad/polo-negro-113.webp"
+    }
+  ]
+}

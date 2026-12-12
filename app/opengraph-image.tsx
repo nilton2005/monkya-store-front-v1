@@ -11,7 +11,7 @@ export const alt = "Monkya · Merch en algodón Pima peruano";
 
 export default async function Image() {
   return renderShareCard(
-    `${await requestOrigin()}/brand/etiqueta-origen.jpg`,
+    `${await requestOrigin()}/brand/etiqueta-origen-hd.jpg`,
     "cover",
   );
 }

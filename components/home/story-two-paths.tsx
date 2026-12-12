@@ -74,7 +74,7 @@ export function StoryTwoPaths({
 
               <p className="mt-3 text-sm leading-relaxed text-monkya-cream/75">
                 Genera un arte propio con inteligencia artificial o recorre el
-                showroom 3D para llevarte una pieza lista para usar.
+                showroom para llevarte una pieza lista para usar.
               </p>
 
               <dl className="mt-8 divide-y divide-monkya-cream/10 border-y border-monkya-cream/10 text-sm">
@@ -141,7 +141,7 @@ export function StoryTwoPaths({
                 href="/store"
                 className="group inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-monkya-cream/20 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-yellow hover:text-monkya-yellow active:scale-[0.98] whitespace-nowrap"
               >
-                Abrir showroom 3D
+                Abrir showroom
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -188,6 +188,13 @@ export function StoryTwoPaths({
                   </li>
                 ))}
               </ul>
+              <Link
+                href="/empresas"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
+              >
+                Ver ideas de polos para tu empresa
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

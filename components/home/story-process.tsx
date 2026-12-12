@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSafeReducedMotion } from "hooks/use-safe-reduced-motion";
 import { getSeason } from "lib/season";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -32,7 +33,7 @@ const STEPS = [
 ];
 
 export function StoryProcess() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
 
   return (
     <section className="bg-monkya-surface py-24 md:py-32">

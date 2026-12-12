@@ -52,7 +52,21 @@ const FONDO =
 const FOTO =
   "Photorealistic e-commerce product photo, ghost mannequin front view of a black crew-neck cotton t-shirt, centered, soft even studio light, plain light warm gray background #E9E7E1, no person, no props, no watermark. The print is sharp, flat, screen-printed look, placed on the chest, sized like a real t-shirt print.";
 
+// Foto del hero de la historia: la etiqueta tejida del cuello, en alta resolución.
+const ETIQUETA_FOTO = (polo) =>
+  `Photorealistic macro product photograph, vertical 4:5. Close-up of the inside back neck of a ${polo} heavyweight Peruvian pima cotton crew-neck t-shirt, lying flat and slightly folded, seen from above at a gentle angle. Sewn just below the neck seam is a small rectangular woven label, black, with a golden-yellow #F2CD4E box containing the word "MONKYA" in black bold geometric capitals, and next to it the round Monkya monkey head emblem (X-shaped eyes, tongue out) woven in golden yellow outline. Copy the label design exactly from the first reference photo and the emblem from the logo reference; the only text in the whole image is "MONKYA". The label is woven damask: visible fine thread texture, crisp stitched edges with small corner stitches. The cotton shows a soft, fine jersey knit and a clean double-needle rib collar. Soft natural window light from the upper left, shallow depth of field with the label in razor-sharp focus, plain light warm gray background #E8E6E0 at the top. No hands, no props, no watermark, no extra text. Ultra sharp, high detail, premium apparel brand look.`;
+
 const JOBS = {
+  "etiqueta-negro": {
+    aspect: "4:5",
+    refs: [ETIQUETA, LOGO],
+    prompt: ETIQUETA_FOTO("black (#111111)"),
+  },
+  "etiqueta-beige": {
+    aspect: "4:5",
+    refs: [ETIQUETA, LOGO],
+    prompt: ETIQUETA_FOTO("warm sand beige (#D9C3A5)"),
+  },
   "mono-arbol": {
     aspect: "4:5",
     refs: [ARBOL, LOGO],
@@ -107,7 +121,7 @@ async function generar(id) {
     contents: [{ parts: [{ text: job.prompt }, ...job.refs.map(ref)] }],
     generationConfig: {
       responseModalities: ["IMAGE"],
-      imageConfig: { aspectRatio: job.aspect },
+      imageConfig: { aspectRatio: job.aspect, ...(process.env.IMAGE_SIZE && { imageSize: process.env.IMAGE_SIZE }) },
     },
   };
   const res = await fetch(

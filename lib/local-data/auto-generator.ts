@@ -182,7 +182,7 @@ function generateFullProduct(
     available = true,
   } = simpleProduct;
 
-  const handle = generateHandle(title, category);
+  const handle = simpleProduct.handle ?? generateHandle(title, category);
   const id = generateId(index);
 
   // Combinar tags automáticos (category/desigCategory/etc) con tags personalizados

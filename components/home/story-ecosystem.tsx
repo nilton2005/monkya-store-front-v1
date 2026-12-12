@@ -5,19 +5,19 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "framer-motion";
+import { useSafeReducedMotion } from "hooks/use-safe-reduced-motion";
 import { communityPhotos } from "lib/community-data";
 import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-function DevFestCounter({ target = 60 }: { target?: number }) {
+function DevFestCounter({ target = 80 }: { target?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSafeReducedMotion();
   // Empieza en 0 en servidor y cliente para que la hidratación coincida
   const count = useMotionValue(0);
   const rounded = useTransform(count, (v) => Math.round(v));
@@ -59,7 +59,7 @@ export function StoryEcosystem() {
           </p>
         </div>
 
-        {/* Hito GDG Arequipa: 3 ediciones consecutivas */}
+        {/* Hito GDG Arequipa: 3 eventos en 2026 */}
         <div className="mt-14">
           <div className="flex flex-col justify-between gap-4 border-y border-monkya-cream/12 py-5 lg:flex-row lg:items-center">
             <p className="text-base font-semibold text-monkya-cream sm:text-lg">
@@ -69,83 +69,98 @@ export function StoryEcosystem() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-semibold">
               <span className="inline-flex items-center gap-1.5 text-monkya-cream">
                 <Check className="h-3.5 w-3.5 text-monkya-yellow" />
-                Google I/O
+                Google I/O Extended
               </span>
               <span className="inline-flex items-center gap-1.5 text-monkya-cream">
                 <Check className="h-3.5 w-3.5 text-monkya-yellow" />
                 Build with AI
               </span>
-              <span className="inline-flex items-center gap-1.5 text-monkya-yellow">
-                DevFest 2026: 60 polos en curso
+              <span className="inline-flex items-center gap-1.5 text-monkya-cream">
+                <Check className="h-3.5 w-3.5 text-monkya-yellow" />
+                DevFest 2026
               </span>
             </div>
           </div>
 
-          {/* Galería editorial de eventos + contador DevFest */}
+          {/* Galería editorial de eventos + contador de polos del año */}
           <div className="mt-8 grid gap-x-6 gap-y-10 lg:grid-cols-12">
-            {/* Foto principal Google I/O (ya incluye marca de agua en esquina superior derecha) */}
+            {/* Foto principal: asistentes de Build with AI con sus polos Monkya */}
             <figure className="lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg">
                 <Image
-                  src="/brand/google-io.jpg"
-                  alt="Google I/O Extended Arequipa junto a GDG Arequipa en Tecsup"
+                  src="/brand/build-with-ai-grupo.jpg"
+                  alt="Asistentes y organizadores de Build with AI Arequipa, varios con el polo negro del evento hecho por Monkya"
                   fill
                   sizes="(min-width: 1024px) 55vw, 100vw"
-                  className="object-cover object-[50%_40%]"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs text-monkya-cream/60">
-                Google I/O Extended Arequipa · GDG Arequipa en Tecsup
-              </figcaption>
-            </figure>
-
-            {/* Tarjeta contador DevFest 2026 */}
-            <div className="flex flex-col justify-between rounded-lg bg-monkya-dark p-6 md:p-8 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-monkya-yellow">
-                En producción ahora · DevFest 2026
-              </p>
-              <div className="my-6">
-                <div className="font-display text-8xl font-bold leading-none tracking-tight text-monkya-yellow sm:text-9xl">
-                  <DevFestCounter target={60} />
-                </div>
-                <p className="mt-2 text-lg font-semibold text-monkya-cream">
-                  polos de algodón Pima en curso
-                </p>
-              </div>
-              <p className="text-xs leading-relaxed text-monkya-cream/70">
-                Tercera edición consecutiva vistiendo a organizadores y speakers
-                de la comunidad tech en Arequipa.
-              </p>
-            </div>
-
-            {/* Dos momentos adicionales */}
-            <figure className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
-                <Image
-                  src="/brand/evento-1.jpg"
-                  alt="Equipo de Build with AI Arequipa mostrando su polo Monkya"
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover object-[50%_22%]"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs text-monkya-cream/60">
-                Build with AI · Arequipa 2026
-              </figcaption>
-            </figure>
-
-            <figure className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
-                <Image
-                  src="/brand/evento-2.jpg"
-                  alt="Charla Vibe Coding XR en Tecsup junto a desarrolladores"
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
                   className="object-cover"
                 />
               </div>
               <figcaption className="mt-3 text-xs text-monkya-cream/60">
-                Vibe Coding XR · Tecsup
+                Build with AI · GDG Arequipa 2026
+              </figcaption>
+            </figure>
+
+            {/* Contador: polos entregados en todos los eventos de GDG Arequipa en 2026 */}
+            <div className="flex flex-col justify-between rounded-lg bg-monkya-dark p-6 md:p-8 lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-monkya-yellow">
+                GDG Arequipa · 2026
+              </p>
+              <div className="my-6">
+                <div className="font-display text-8xl font-bold leading-none tracking-tight text-monkya-yellow sm:text-9xl">
+                  +<DevFestCounter target={80} />
+                </div>
+                <p className="mt-2 text-lg font-semibold text-monkya-cream">
+                  polos de algodón entregados
+                </p>
+              </div>
+              <p className="text-xs leading-relaxed text-monkya-cream/70">
+                Sumando Google I/O Extended, Build with AI y DevFest: tres
+                eventos del año vistiendo a organizadores, speakers y asistentes
+                de la comunidad tech en Arequipa.
+              </p>
+            </div>
+
+            {/* Los tres eventos */}
+            <figure className="lg:col-span-4">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/brand/google-io-hd.jpg"
+                  alt="Organizadores de Google I/O Extended Arequipa con el polo del evento, junto al banner de GDG Arequipa en Tecsup"
+                  fill
+                  sizes="(min-width: 1024px) 32vw, 100vw"
+                  className="object-cover object-[50%_45%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-monkya-cream/60">
+                Google I/O Extended · Tecsup
+              </figcaption>
+            </figure>
+            <figure className="lg:col-span-4">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/brand/build-with-ai-equipo.jpg"
+                  alt="Equipo organizador de Build with AI Arequipa mostrando el polo del evento"
+                  fill
+                  sizes="(min-width: 1024px) 32vw, 100vw"
+                  className="object-cover object-[50%_30%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-monkya-cream/60">
+                Build with AI · equipo organizador
+              </figcaption>
+            </figure>
+            <figure className="lg:col-span-4">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
+                <Image
+                  src="/brand/devfest-2026-grupo.jpg"
+                  alt="Foto grupal de DevFest Arequipa 2026 frente al local del evento"
+                  fill
+                  sizes="(min-width: 1024px) 32vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs text-monkya-cream/60">
+                DevFest Arequipa 2026
               </figcaption>
             </figure>
           </div>

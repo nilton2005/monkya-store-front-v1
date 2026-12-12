@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getSeason } from "lib/season";
 import { cn } from "utils/cn";
 
 export interface NavLink {
@@ -12,11 +13,29 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { title: "Historia", path: "/", ariaLabel: "Ir a la historia de Monkya" },
-  { title: "Tienda", path: "/store", ariaLabel: "Ir a la tienda" },
+  // En temporada (1 de diciembre al 6 de enero, ver lib/season) la colección de Navidad
+  // toma el lugar de la tienda en el menú. /store sigue funcionando y /navidad la enlaza.
+  getSeason() === "navidad"
+    ? {
+        title: "Navidad",
+        path: "/navidad",
+        ariaLabel: "Ver la colección Navidad 2026",
+      }
+    : { title: "Tienda", path: "/store", ariaLabel: "Ir a la tienda" },
   {
-    title: "Algodón Pima",
-    path: "/pima",
-    ariaLabel: "Conocer sobre nuestro algodón Pima peruano",
+    title: "Colecciones",
+    path: "/colecciones",
+    ariaLabel: "Polos para vibecoders, startups, hackathons y rumores de la semana",
+  },
+  {
+    title: "Empresas",
+    path: "/empresas",
+    ariaLabel: "Polos para tu equipo o empresa, con tu logo",
+  },
+  {
+    title: "Telas",
+    path: "/telas",
+    ariaLabel: "Conocer nuestras telas: hilo 20/1, 24/1, 50/1 y algodón pima",
   },
   { title: "Comunidad", path: "/comunidad", ariaLabel: "Ver comunidad Monkya" },
 ];

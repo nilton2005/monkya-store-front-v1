@@ -1,18 +1,15 @@
-import { GarmentRail3D } from "components/store/garment-rail-3d";
-import type { Money, Product } from "lib/shopify/types";
+import { GarmentRail } from "components/store/garment-rail";
+import { getRailStories } from "lib/rail-stories";
+import type { Product } from "lib/shopify/types";
 import { getSeason, NAVIDAD } from "lib/season";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 interface StoryGarmentShowroomProps {
   products: Product[];
-  aiStartingPrice?: Money;
 }
 
-export function StoryGarmentShowroom({
-  products,
-  aiStartingPrice,
-}: StoryGarmentShowroomProps) {
+export function StoryGarmentShowroom({ products }: StoryGarmentShowroomProps) {
   if (!products.length) return null;
 
   return (
@@ -31,8 +28,8 @@ export function StoryGarmentShowroom({
             Explora el riel en vivo
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-monkya-cream/65 sm:text-base">
-            Polos y poleras de la colección en 3D. Elige tu talla sin salir de
-            la historia.
+            Polos y poleras de la colección. Arrastra el riel y toca un polo
+            para leer su historia y elegir tu talla.
           </p>
         </div>
 
@@ -45,11 +42,11 @@ export function StoryGarmentShowroom({
         </Link>
       </div>
 
-      <GarmentRail3D
+      <GarmentRail
         products={products}
         includeAISlot={true}
-        aiStartingPrice={aiStartingPrice}
-        compact={true}
+        stories={getRailStories(products)}
+        moreHref={getSeason() === "navidad" ? "/navidad" : "/store"}
       />
     </section>
   );

@@ -12,12 +12,13 @@ import { Garland } from "components/navidad/garland";
 import { faqData } from "lib/faq-data";
 import { localProducts } from "lib/local-data/exports";
 import type { Money, Product } from "lib/shopify/types";
+import { showInRail } from "lib/navidad";
 import { getSeason } from "lib/season";
 import { baseUrl } from "lib/utils";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Merch premium para startups y showroom 3D con IA",
+  title: "Merch premium para startups, con diseño asistido por IA",
   description:
     "Diseño asistido por IA y producción con algodón pima peruano: merch que se ve tan cuidado como tu producto. Para tu equipo, tu evento o para ti.",
   alternates: {
@@ -28,13 +29,13 @@ export const metadata: Metadata = {
     url: baseUrl,
     title: "Monkya | Merch premium para startups que ya dejaron de improvisar",
     description:
-      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom 3D de polos, poleras y packs para startups.",
+      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom de polos, poleras y packs para startups.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Monkya | Merch premium para startups que ya dejaron de improvisar",
     description:
-      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom 3D de polos, poleras y packs para startups.",
+      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom de polos, poleras y packs para startups.",
   },
 };
 
@@ -67,6 +68,8 @@ export default function HomePage() {
   const aiTemplate = localProducts.find((p) => p.tags.includes("generated"));
   const catalog = localProducts
     .filter((p) => p !== aiTemplate)
+    // De las 113 de Navidad, el riel solo lleva los destacados; el resto vive en /navidad
+    .filter(showInRail)
     .sort(
       (a, b) => Number(isThirdPartyProduct(a)) - Number(isThirdPartyProduct(b)),
     )
@@ -82,10 +85,7 @@ export default function HomePage() {
   return (
     <>
       <StoryHero />
-      <StoryGarmentShowroom
-        products={catalog}
-        aiStartingPrice={aiTemplate?.priceRange.minVariantPrice}
-      />
+      <StoryGarmentShowroom products={catalog} />
       {navidad && <Garland className="opacity-80" />}
       <StoryProblemTurn />
       <StoryMaterial />

@@ -191,7 +191,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 | Etiqueta | Etiqueta de origen tejida en cada prenda | PDF p.4, foto `etiqueta-origen.jpg` |
 | Ecosistema | Merch oficial en eventos de GDG Arequipa | PDF p.5 |
 | Ediciones | 3 ediciones consecutivas: Google I/O, Build with AI, DevFest 2026 | Brief del video LinkedIn |
-| DevFest 2026 | 60 polos en curso | Brief del video LinkedIn |
+| Polos en eventos de GDG Arequipa 2026 | Más de 80 polos de algodón entregados en total, sumando Google I/O Extended, Build with AI y DevFest (ya terminó). No es un dato solo de DevFest. No eran pima: no usar "pima" en este dato | Nilton, 12-dic-2026 |
 | Alcance | Comunidad tech y startups en Perú y Chile | PDF p.5 |
 | Proceso | Diseño con IA → materiales → producción → entrega | PDF p.6 |
 | Packs | Onboarding, Eventos, Inversionistas (cotización) | PDF p.8 |
@@ -200,6 +200,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 | Oferta de cierre | Llamada de 15 minutos o muestra gratis | PDF p.10 |
 | Precios tienda (PEN) | Diseño IA S/ 35 · polos desde S/ 25 · poleras desde S/ 48 | `lib/local-data/simple-products.ts` |
 | Producción tienda | 3 a 5 días hábiles | `lib/faq-data.ts`, hero actual |
+| Telas | 100 % algodón, teñido reactivo y acabado antipilling. Hilo 20/1: S/ 35 por polo, la única disponible hoy y el estándar para polos elegantes, de negocios y casuales. Hilo 24/1: S/ 27, la más económica, no disponible. Pima 50/1: S/ 49, la más fina, no disponible. El pima es el 50/1 | Nilton, 12-dic-2026 |
 
 ---
 
@@ -207,7 +208,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 
 1. **Sublimado vs. algodón pima.** El hero, "Cómo funciona" y el FAQ dicen "sublimado"; el PDF dice "algodón peruano pima". El sublimado solo funciona bien en telas con mucho poliéster, no en algodón 100 %. No pongas las dos cosas juntas. Hay que confirmar qué técnica se usa en los polos pima (DTF, serigrafía, bordado…) y corregir el copy y el FAQ.
 2. **"Trabajamos exclusivamente con startups y equipos tech"** (PDF p.7). Contradice la tienda para personas. No se usa mientras exista la salida "Para ti".
-3. **"DevFest 2026: 60 polos en curso".** Tiene fecha. Cuando termine el evento, cambiarlo a "entregados" (con el número real).
+3. **DevFest 2026 (resuelto el 12-dic-2026).** El evento terminó. La web dice "más de 80 polos de algodón entregados" como total del año en los tres eventos de GDG Arequipa, no solo en DevFest. Esos polos no eran pima, así que en esa sección no se menciona pima. Fotos de eventos en `Branding/Clients/`; el mockup morado de DevFest no se publica sin permiso de GDG.
 4. **Foto de Google I/O:** es `Branding/GDG Arequipa Tech Meetup Moment.png`, guardada como `google-io.jpg`. En la imagen se ven "Google Extended Arequipa", el banner de GDG Arequipa y Tecsup. Trae el logo de Monkya impreso arriba a la derecha, así que no hay que ponerle otro encima.
 5. **`taller-costura.jpg` y `stock-polos.jpg` son imágenes generadas con IA (Gemini)**, no fotos del taller. Úsalas como ilustración o reemplázalas por fotos reales; no las presentes como "nuestro taller".
 6. **MUX / Studion.com / Datarch Studio.** El PDF los presenta como "ejemplos de merch diseñado". No los llames clientes ni pongas sus logos en una franja de "confían en nosotros" sin permiso.
@@ -216,7 +217,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 9. **Email `contacto@monkya.pe` vs. web `www.monkya.com`.** Confirmar el dominio correcto.
 10. **Redes y videos rotos.** El footer apunta a Facebook /MonkyaStore, instagram.com/monkya y youtube @monkya; hay que verificar que sean las cuentas reales. `lib/hero-data.ts` tiene enlaces genéricos (facebook.com…) y videos (`/video-1.mp4`, `/video-2.mp4`, `/video-3.mp4`) que **no existen** en `public/`.
 11. **Packs B2B.** No hay plazos, precios por volumen ni descuentos. Siempre "Cotiza con nosotros"; no inventes cifras.
-12. **¿Todo el catálogo es pima?** Los productos dicen "algodón premium" y solo uno de la comunidad dice "pima". Si no todo es pima, el claim va solo en las líneas que lo son.
+12. **Respondido el 12-dic-2026: los polos de hoy NO son pima.** La única tela disponible es el hilo 20/1 (algodón 100 %); el pima es el 50/1 y no está disponible. Los textos que dicen «producción con algodón pima peruano» (footer, home, hero) hay que revisarlos: el claim de pima va solo donde se hable de la tela 50/1, y con «no disponible por ahora».
 13. **"Perú y Chile".** Confirmar que sigue vigente.
 14. **Los videos cortos no dicen "Monkya".** En `Branding/Video short/`, la polera dice **"Monkay"** en letra script (de 1 s a 3 s y de 10 s a 12 s), y los subtítulos de la versión Facebook dicen **"Monkey"**. El emblema amarillo del pecho tampoco es el mono de Monkya. El modelo y los efectos parecen generados con IA. Usa solo el tramo de 3 s a 10 s o espera a que se regenere el video con el nombre correcto. En el copy, el nombre siempre es **Monkya**.
 15. **`monkya-linkedin.mp4` ya incluye la foto de Google I/O** (exportado el 31-oct-2026). Cuando cambie el dato de DevFest (punto 3), hay que volver a exportarlo con `npm run export` en `Branding/monkya-video/`.
