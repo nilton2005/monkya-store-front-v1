@@ -169,8 +169,8 @@ export function StoryTwoPaths({
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-monkya-dark/80">
-                Curaduría, diseño y producción por lote con algodón pima peruano
-                y etiqueta de origen.
+                Curaduría, diseño y producción por lote con algodón 20/1 y
+                etiqueta de origen.
               </p>
 
               <ul className="mt-6 divide-y divide-monkya-dark/15 border-y border-monkya-dark/15">

@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Merch premium para startups, con diseño asistido por IA",
   description:
-    "Diseño asistido por IA y producción con algodón pima peruano: merch que se ve tan cuidado como tu producto. Para tu equipo, tu evento o para ti.",
+    "Diseño asistido por IA y producción en algodón 100 % hilo 20/1: merch que se ve tan cuidado como tu producto. Para tu equipo, tu evento o para ti.",
   alternates: {
     canonical: "/",
   },
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
     url: baseUrl,
     title: "Monkya | Merch premium para startups que ya dejaron de improvisar",
     description:
-      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom de polos, poleras y packs para startups.",
+      "Diseño asistido por IA y algodón 100 % en hilo 20/1. Explora nuestro showroom de polos, poleras y packs para startups.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Monkya | Merch premium para startups que ya dejaron de improvisar",
     description:
-      "Diseño asistido por IA y algodón pima peruano. Explora nuestro showroom de polos, poleras y packs para startups.",
+      "Diseño asistido por IA y algodón 100 % en hilo 20/1. Explora nuestro showroom de polos, poleras y packs para startups.",
   },
 };
 

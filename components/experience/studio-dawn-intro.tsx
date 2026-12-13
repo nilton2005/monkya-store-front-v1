@@ -171,7 +171,7 @@ export function StudioDawnIntro() {
             isHorizonOrOpen ? "opacity-100" : "opacity-0"
           }`}
         >
-          Showroom · Algodón Pima &amp; Diseño IA
+          Showroom · Algodón 20/1 &amp; Diseño IA
         </p>
       </div>
     </div>

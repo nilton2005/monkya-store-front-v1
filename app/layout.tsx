@@ -22,9 +22,9 @@ const josefinSans = Josefin_Sans({
 
 const { SITE_NAME } = process.env;
 const siteName = SITE_NAME || "Monkya";
-const defaultTitle = `${siteName} | Merch premium en algodón Pima y diseño con IA`;
+const defaultTitle = `${siteName} | Merch en algodón 20/1 y diseño con IA`;
 const defaultDescription =
-  "Diseño asistido por IA y producción con algodón pima peruano: polos, poleras y merch para startups, equipos tech y creadores.";
+  "Diseño asistido por IA y producción en algodón 100 % hilo 20/1: polos, poleras y merch para startups, equipos tech y creadores.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     "merch para startups",
-    "polos algodón pima",
+    "polos algodón 20/1",
     "polos personalizados",
     "diseño con IA",
     "merch equipos tech Perú",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${siteName} · Merch en algodón Pima peruano`,
+        alt: `${siteName} · Merch en algodón 20/1`,
       },
     ],
   },

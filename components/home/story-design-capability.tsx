@@ -12,7 +12,7 @@ const DESIGN_EXAMPLES = [
     name: "MUX",
     context: "Concepto para Pack Onboarding",
     detail:
-      "Polo minimalista en algodón pima oscuro y gorra estructurada para kits de bienvenida.",
+      "Polo minimalista en algodón 20/1 oscuro y gorra estructurada para kits de bienvenida.",
     src: "/brand/modelo-mux.jpg",
   },
   {

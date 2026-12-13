@@ -81,7 +81,7 @@ export function StoryHero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-base leading-relaxed text-monkya-cream/75 sm:text-lg">
-            Diseño asistido por IA y algodón pima peruano. Para tu equipo, tu
+            Diseño asistido por IA y algodón 100 % en hilo 20/1. Para tu equipo, tu
             evento o para ti.
           </p>
 
@@ -108,7 +108,7 @@ export function StoryHero() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg">
             <Image
               src="/brand/etiqueta-origen-hd.jpg"
-              alt="Etiqueta tejida de origen Monkya cosida en el cuello de un polo de algodón Pima"
+              alt="Etiqueta tejida de origen Monkya cosida en el cuello de un polo de algodón"
               fill
               priority
               sizes="(min-width: 1024px) 38vw, 92vw"

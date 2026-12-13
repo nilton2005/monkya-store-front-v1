@@ -69,7 +69,7 @@ export function StoryMaterial() {
           </div>
         </article>
 
-        {/* Prueba 2: algodón pima, orden invertido */}
+        {/* Prueba 2: la tela 20/1, orden invertido */}
         <article className="mt-20 grid items-center gap-8 md:mt-28 lg:grid-cols-12 lg:gap-12">
           <div className="lg:order-2 lg:col-span-6 lg:col-start-7">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
@@ -84,12 +84,12 @@ export function StoryMaterial() {
           </div>
           <div className="lg:order-1 lg:col-span-5">
             <h3 className="text-2xl font-bold text-monkya-cream">
-              Algodón peruano pima
+              Algodón 100 % en hilo 20/1
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-monkya-cream/75 sm:text-base">
-              Materia prima de calidad de exportación, reconocida mundialmente.
-              Fibra extra larga que conserva suavidad y caída estructurada
-              lavado tras lavado.
+              La tela estándar de nuestros polos: con cuerpo, firme y con la
+              forma que no se pierde lavado tras lavado. Teñido reactivo y
+              acabado antipilling: el color resiste y no salen motas.
             </p>
             <Link
               href="/telas"

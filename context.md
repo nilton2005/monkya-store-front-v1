@@ -27,7 +27,7 @@ Hoy la home es la típica tienda: entras, ves productos y el carrito. La nueva h
 |---|---|---|
 | Público | Personas, devs | Startups y equipos tech |
 | Promesa | "Ropa única, diseñada por ti con IA" | "Merch premium para startups que ya dejaron de improvisar" |
-| Material / técnica | "Sublimado" | "Algodón peruano pima" |
+| Material / técnica | "Sublimado" | "Algodón 100 %, hilo 20/1" |
 | Compra | Carrito con precios en S/ | "Cotiza con nosotros", muestra gratis |
 
 **Decisión que toma este documento (confirmar antes de publicar):** una sola historia, dirigida a la comunidad tech, con **dos salidas al final**:
@@ -73,12 +73,12 @@ Si se decide que la web es solo B2B o solo para personas, la historia se mantien
 ## 4. Mensaje central
 
 - **Tagline (PDF p.1):** Merch premium para startups que ya dejaron de improvisar.
-- **Promesa en una frase:** Diseño asistido por IA y producción con algodón pima peruano: merch que se ve tan cuidado como tu producto.
+- **Promesa en una frase:** Diseño asistido por IA y producción en algodón 100 % hilo 20/1: merch que se ve tan cuidado como tu producto.
 - **Enemigo (PDF p.2):** el merch genérico. "La marca que tanto cuidaste se ve genérica justo cuando más importa."
 - **Línea de identidad (de los subtítulos del video corto, con el nombre corregido):** "Cada prenda representa orgullo profesional, innovación y pertenencia. Monkya no es solo ropa, es identidad."
 - **Pilares (cada uno con su prueba):**
   1. **Diseño con IA.** Prueba: el diseñador en `/ai-designer` y los ejemplos de MUX, Studion.com y Datarch Studio.
-  2. **Materia prima.** Prueba: algodón peruano pima, calidad de exportación.
+  2. **Materia prima.** Prueba: algodón 100 % en hilo 20/1, teñido reactivo y antipilling.
   3. **Detalle y trazabilidad.** Prueba: la etiqueta de origen tejida en cada prenda y el mismo estándar lote tras lote.
   4. **Somos parte del ecosistema.** Prueba: merch oficial en eventos de GDG Arequipa y la comunidad tech de Perú y Chile.
 
@@ -94,7 +94,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 ### Capítulo 0 — Entrada (hero)
 - **Eyebrow:** "MONKYA"
 - **H1:** "Merch premium para startups que ya dejaron de improvisar."
-- **Bajada:** "Diseño asistido por IA y algodón pima peruano. Para tu equipo, tu evento o para ti."
+- **Bajada:** "Diseño asistido por IA y algodón 100 % en hilo 20/1. Para tu equipo, tu evento o para ti."
 - **Indicador:** "Desliza para ver cómo lo hacemos"
 - **Assets:** `logo.png` y el logo como marca de agua.
 - **Idea de scroll / 3D:** el mono en 3D (o 2.5D) reacciona al cursor o al giro del celular. Al empezar el scroll se encoge y termina cosido como etiqueta en el cuello de un polo, que da paso al capítulo 1.
@@ -117,7 +117,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 ### Capítulo 3 — La materia: calidad que se siente (PDF p.4)
 - **H2:** "Calidad que se siente"
 - Tres datos:
-  1. **Algodón peruano pima.** "Materia prima de calidad de exportación, reconocida mundialmente."
+  1. **Algodón 100 % en hilo 20/1.** "La tela estándar de nuestros polos: con cuerpo, firme y con la forma que no se pierde lavado tras lavado."
   2. **Trazabilidad y consistencia.** "El mismo estándar de calidad, lote tras lote."
   3. **Acabados de detalle.** "Del hangtag a la costura: nada se siente genérico."
 - **Frase de la etiqueta:** "Cada prenda lleva nuestra etiqueta de origen. Así como cuidamos cada detalle de nuestra propia marca, cuidamos cada prenda que producimos para la tuya y tu equipo fundador." (El PDF tiene la errata "equípo"; aquí ya está corregida.)
@@ -142,7 +142,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 - **Fotos de eventos:** `google-io.jpg` (Google I/O Extended Arequipa en Tecsup, con el banner de GDG Arequipa), `evento-1.jpg` (Build with AI, Arequipa 2026) y `evento-2.jpg` (charla Vibe Coding XR en Tecsup). DevFest 2026 todavía no tiene foto, así que va como tarjeta con el contador "60 polos en curso", igual que en el video de LinkedIn.
 - **Comunidad:** título actual "Personas reales, diseños Monkya". Se usan las 4 fotos de `lib/community-data.ts`:
   - Deyson: Polo CodeHub
-  - Nilton: Polo pima Code
+  - Nilton: Polo de algodón Code
   - Grupo Wakandev: Polera Wakandev
   - Jeefry: Polo Kotlin
 - **Cierre del capítulo:** "Monkya no es solo ropa, es identidad."
@@ -187,7 +187,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 | Dato | Valor | Fuente |
 |---|---|---|
 | Tagline | Merch premium para startups que ya dejaron de improvisar | PDF p.1 |
-| Materia prima | Algodón peruano pima, calidad de exportación | PDF p.4 |
+| Materia prima | Algodón 100 % en hilo 20/1 (el PDF p.4 decía «algodón peruano pima»; el pima 50/1 no está disponible) | Nilton, 12-dic-2026 |
 | Etiqueta | Etiqueta de origen tejida en cada prenda | PDF p.4, foto `etiqueta-origen.jpg` |
 | Ecosistema | Merch oficial en eventos de GDG Arequipa | PDF p.5 |
 | Ediciones | 3 ediciones consecutivas: Google I/O, Build with AI, DevFest 2026 | Brief del video LinkedIn |
@@ -217,7 +217,7 @@ La "idea de scroll" es una sugerencia; la ejecución la decides tú.
 9. **Email `contacto@monkya.pe` vs. web `www.monkya.com`.** Confirmar el dominio correcto.
 10. **Redes y videos rotos.** El footer apunta a Facebook /MonkyaStore, instagram.com/monkya y youtube @monkya; hay que verificar que sean las cuentas reales. `lib/hero-data.ts` tiene enlaces genéricos (facebook.com…) y videos (`/video-1.mp4`, `/video-2.mp4`, `/video-3.mp4`) que **no existen** en `public/`.
 11. **Packs B2B.** No hay plazos, precios por volumen ni descuentos. Siempre "Cotiza con nosotros"; no inventes cifras.
-12. **Respondido el 12-dic-2026: los polos de hoy NO son pima.** La única tela disponible es el hilo 20/1 (algodón 100 %); el pima es el 50/1 y no está disponible. Los textos que dicen «producción con algodón pima peruano» (footer, home, hero) hay que revisarlos: el claim de pima va solo donde se hable de la tela 50/1, y con «no disponible por ahora».
+12. **Resuelto el 12-dic-2026: los polos de hoy son de algodón 100 % en hilo 20/1, no pima.** El copy de la web ya habla del 20/1. El pima (50/1) solo se menciona en /telas, como no disponible. No afirmar «peruano», «fibra extra larga» ni «calidad de exportación» para el 20/1: no tenemos ese dato.
 13. **"Perú y Chile".** Confirmar que sigue vigente.
 14. **Los videos cortos no dicen "Monkya".** En `Branding/Video short/`, la polera dice **"Monkay"** en letra script (de 1 s a 3 s y de 10 s a 12 s), y los subtítulos de la versión Facebook dicen **"Monkey"**. El emblema amarillo del pecho tampoco es el mono de Monkya. El modelo y los efectos parecen generados con IA. Usa solo el tramo de 3 s a 10 s o espera a que se regenere el video con el nombre correcto. En el copy, el nombre siempre es **Monkya**.
 15. **`monkya-linkedin.mp4` ya incluye la foto de Google I/O** (exportado el 31-oct-2026). Cuando cambie el dato de DevFest (punto 3), hay que volver a exportarlo con `npm run export` en `Branding/monkya-video/`.

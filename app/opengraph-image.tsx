@@ -7,7 +7,7 @@ import {
 // Vista previa general del sitio: la etiqueta tejida al centro y el logo en la esquina.
 export const size = SHARE_CARD_SIZE;
 export const contentType = "image/png";
-export const alt = "Monkya · Merch en algodón Pima peruano";
+export const alt = "Monkya · Merch en algodón 20/1";
 
 export default async function Image() {
   return renderShareCard(

@@ -35,7 +35,7 @@ export const navLinks: NavLink[] = [
   {
     title: "Telas",
     path: "/telas",
-    ariaLabel: "Conocer nuestras telas: hilo 20/1, 24/1, 50/1 y algodón pima",
+    ariaLabel: "Conocer nuestras telas: hilo 20/1, 24/1 y pima 50/1",
   },
   { title: "Comunidad", path: "/comunidad", ariaLabel: "Ver comunidad Monkya" },
 ];

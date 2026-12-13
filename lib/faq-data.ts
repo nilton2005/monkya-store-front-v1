@@ -14,7 +14,7 @@ export const faqData: FAQData = {
     {
       question: "¿Qué material usan en sus prendas?",
       answer:
-        "Trabajamos con algodón peruano pima de fibra extra larga en nuestra línea de polos, seleccionado por su suavidad al tacto, caída estructurada y resistencia al uso continuo. Cada prenda lleva nuestra etiqueta de origen tejida en el cuello.",
+        "Los polos de la tienda son de algodón 100 % en hilo 20/1: una tela con cuerpo, firme, que mantiene la forma lavado tras lavado, con teñido reactivo y acabado antipilling. Es la tela estándar de nuestros polos elegantes, de negocios y casuales. Cada prenda lleva nuestra etiqueta de origen tejida en el cuello.",
     },
     {
       question: "¿Qué técnicas de personalización aplican sobre el algodón?",

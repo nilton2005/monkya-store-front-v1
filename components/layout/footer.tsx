@@ -37,7 +37,7 @@ export default function Footer() {
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-monkya-cream/65">
               Merch premium para startups que ya dejaron de improvisar. Diseño
-              asistido por IA y producción con algodón pima peruano.
+              asistido por IA y producción en algodón 100 % hilo 20/1.
             </p>
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-monkya-cream/45">
               Etiqueta de origen tejida en cada prenda
@@ -121,7 +121,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-monkya-cream/10 pt-8 text-xs text-monkya-cream/45 sm:flex-row sm:items-center">
           <p>&copy; {currentYear} Monkya. Todos los derechos reservados.</p>
-          <p>Algodón Pima Peruano · Producción bajo control por lote</p>
+          <p>Algodón 100 % hilo 20/1 · Producción bajo control por lote</p>
         </div>
       </div>
     </footer>

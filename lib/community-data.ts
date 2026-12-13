@@ -20,7 +20,7 @@ export const communityPhotos: CommunityPhoto[] = [
     src: "/images/comunidad/nil-code-log-2.jpeg",
     alt: "Cliente con polera Monkya",
     name: "Nilton",
-    product: "Polo pima Code",
+    product: "Polo de algodón Code",
   },
   {
     src: "/images/comunidad/ton-wakandev.jpeg",
