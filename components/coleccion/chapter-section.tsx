@@ -48,18 +48,27 @@ export function ChapterSection({
   chapter: c,
   index,
   restLabel = "También en esta escena",
+  className,
 }: {
   chapter: ResolvedChapter;
   index: number;
   restLabel?: string;
+  className?: string;
 }) {
   const flip = index % 2 === 1;
   const hero = c.heroItem;
   return (
     <section
       id={c.slug}
+      tabIndex={-1}
       aria-labelledby={`${c.slug}-title`}
-      className="mt-24 scroll-mt-24 sm:mt-36"
+      className={cn(
+        "scroll-mt-24 outline-none",
+        index === 0
+          ? "mt-8 sm:mt-10"
+          : "mt-20 border-t border-monkya-cream/10 pt-14 sm:mt-28",
+        className,
+      )}
     >
       <p className="font-mono text-sm text-monkya-yellow">
         {String(index + 1).padStart(2, "0")} · {c.time}

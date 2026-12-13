@@ -134,7 +134,7 @@ export default function CheckoutPage() {
             Tu carrito está vacío
           </h1>
           <p className="mt-2 text-sm text-monkya-cream/65">
-            Agrega un polo, polera o diseño con IA antes de continuar al pedido.
+            Agrega un polo o una polera antes de continuar al pedido.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -143,12 +143,6 @@ export default function CheckoutPage() {
             >
               <ArrowLeft className="h-4 w-4" />
               Ir a la tienda
-            </Link>
-            <Link
-              href="/ai-designer"
-              className="inline-flex items-center justify-center rounded-xl border border-monkya-cream/15 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-cream/40 active:scale-[0.98]"
-            >
-              Diseñar con IA
             </Link>
           </div>
         </div>

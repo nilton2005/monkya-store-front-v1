@@ -1,10 +1,9 @@
 "use client";
 
-import { DesignTeeIcon } from "components/icons/design-tee";
 import { RailProductDialog } from "components/store/rail-product-dialog";
 import type { RailStory } from "lib/rail-stories";
 import type { Product } from "lib/shopify/types";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -342,12 +341,12 @@ export function GarmentRail({
                       draggable={false}
                       className="mt-1 flex aspect-[4/5] w-full flex-col items-center justify-center rounded-xl border border-dashed border-monkya-cream/25 text-center transition-colors hover:border-monkya-yellow/70"
                     >
-                      <DesignTeeIcon className="h-9 w-9 text-monkya-yellow" />
+                      <Lock className="h-9 w-9 text-monkya-yellow" aria-hidden />
                       <span className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-monkya-cream">
                         Tu diseño
                       </span>
                       <span className="mt-1 text-xs text-monkya-cream/55">
-                        Diseñar con IA
+                        Diseñar con IA: bloqueado
                       </span>
                     </Link>
                   )}

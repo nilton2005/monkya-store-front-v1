@@ -1,5 +1,4 @@
-import { DesignTeeIcon } from "components/icons/design-tee";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,9 +57,10 @@ export default async function DesignSharePage({ params }: Props) {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/ai-designer"
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-monkya-yellow px-6 py-3.5 text-sm font-semibold text-monkya-dark transition hover:bg-[#f6d768] active:scale-[0.98]"
+            aria-label="Diseñar el mío (bloqueado)"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-monkya-cream/20 px-6 py-3.5 text-sm font-semibold text-monkya-cream transition hover:border-monkya-yellow hover:text-monkya-yellow active:scale-[0.98]"
           >
-            <DesignTeeIcon className="h-4 w-4 shrink-0" />
+            <Lock className="h-4 w-4 shrink-0" aria-hidden />
             Diseñar el mío
           </Link>
           <Link

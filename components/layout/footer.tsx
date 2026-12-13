@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Lock, MapPin, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { navLinks } from "./navbar/navigation-links";
@@ -63,8 +63,10 @@ export default function Footer() {
               <li>
                 <Link
                   href="/ai-designer"
-                  className="transition-colors hover:text-monkya-yellow"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-monkya-yellow"
+                  aria-label="Diseñador IA (bloqueado)"
                 >
+                  <Lock className="h-3.5 w-3.5" aria-hidden />
                   Diseñador IA
                 </Link>
               </li>

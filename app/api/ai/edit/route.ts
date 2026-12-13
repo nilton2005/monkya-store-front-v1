@@ -1,6 +1,9 @@
+import { AI_DESIGNER_LOCKED } from "lib/ai-designer";
 import { geminiRoute } from "lib/gemini/route-handler";
 import { editImage } from "lib/gemini/server";
 
 export const maxDuration = 60;
 
-export const POST = geminiRoute(editImage);
+import { lockedRoute } from "../locked";
+
+export const POST = AI_DESIGNER_LOCKED ? lockedRoute : geminiRoute(editImage);

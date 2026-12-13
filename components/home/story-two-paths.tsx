@@ -1,7 +1,6 @@
 import Price from "components/price";
 import type { Money } from "lib/shopify/types";
-import { DesignTeeIcon } from "components/icons/design-tee";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Lock, MessageCircle } from "lucide-react";
 import { getSeason } from "lib/season";
 import Image from "next/image";
 import Link from "next/link";
@@ -132,9 +131,10 @@ export function StoryTwoPaths({
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/ai-designer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-monkya-yellow px-5 py-3 text-sm font-semibold text-monkya-dark transition hover:bg-[#f6d768] active:scale-[0.98] whitespace-nowrap"
+                aria-label="Diseñar con IA (bloqueado)"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-monkya-cream/20 px-5 py-3 text-sm font-semibold text-monkya-cream transition hover:border-monkya-yellow hover:text-monkya-yellow active:scale-[0.98] whitespace-nowrap"
               >
-                <DesignTeeIcon className="h-4 w-4 shrink-0" />
+                <Lock className="h-4 w-4 shrink-0" aria-hidden />
                 Diseñar con IA
               </Link>
               <Link
