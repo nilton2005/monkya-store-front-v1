@@ -3,10 +3,10 @@
 import { addItem } from "components/cart/actions";
 import { useCart } from "components/cart/cart-context";
 import Price from "components/price";
+import { ZoomImage } from "components/store/zoom-image";
 import type { RailStory } from "lib/rail-stories";
 import type { Product, ProductVariant } from "lib/shopify/types";
 import { ArrowUpRight, Plus, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   startTransition,
@@ -126,10 +126,9 @@ export function RailProductDialog({
       {product && (
         <div className="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
           <div className="relative aspect-[4/5] max-h-[40dvh] w-full bg-[#E9E7E1] md:max-h-none">
-            <Image
+            <ZoomImage
               src={product.featuredImage.url}
               alt={product.featuredImage.altText || product.title}
-              fill
               sizes="(min-width: 768px) 460px, 100vw"
               className="object-contain"
             />

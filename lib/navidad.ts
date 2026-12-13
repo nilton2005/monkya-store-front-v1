@@ -19,5 +19,15 @@ export const isNavidadFeatured = (p: Product) =>
  * Qué entra en los rieles 3D de la home y de /store: todo lo que no es de una serie
  * de Navidad, más los destacados. La colección completa vive en /navidad.
  */
+/**
+ * Polos navideños antiguos de catalog.json (sin serie) que ya no van en el riel: sus diseños
+ * viven numerados en /navidad. Siguen existiendo por si hay enlaces compartidos.
+ */
+const FUERA_DEL_RIEL = new Set([
+  "polo-rbol-de-commits-camiseta",
+  "polo-sin-tokens-en-nochebuena-camiseta",
+]);
+
 export const showInRail = (p: Product) =>
-  navidadSeriesOf(p) === null || p.tags.includes("destacado-navidad");
+  !FUERA_DEL_RIEL.has(p.handle) &&
+  (navidadSeriesOf(p) === null || p.tags.includes("destacado-navidad"));

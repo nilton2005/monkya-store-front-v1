@@ -1,10 +1,10 @@
 "use client";
 
 import { RailProductDialog } from "components/store/rail-product-dialog";
+import { ZoomImage } from "components/store/zoom-image";
 import type { RailStory } from "lib/rail-stories";
 import type { Product } from "lib/shopify/types";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "utils/cn";
@@ -326,13 +326,11 @@ export function GarmentRail({
                       aria-label={`${entry.code}: ${entry.product.title}. Ver historia y tallas`}
                       className="relative mt-1 block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-xl bg-[#E9E7E1] outline-offset-4 transition-shadow hover:shadow-[0_0_0_2px_rgb(242_205_78/0.7)]"
                     >
-                      <Image
+                      <ZoomImage
                         src={entry.product.featuredImage.url}
                         alt={entry.product.title}
-                        fill
-                        draggable={false}
                         sizes="(min-width: 1024px) 300px, (min-width: 640px) 270px, 220px"
-                        className="pointer-events-none select-none object-contain"
+                        className="object-contain"
                       />
                     </button>
                   ) : (
@@ -341,7 +339,10 @@ export function GarmentRail({
                       draggable={false}
                       className="mt-1 flex aspect-[4/5] w-full flex-col items-center justify-center rounded-xl border border-dashed border-monkya-cream/25 text-center transition-colors hover:border-monkya-yellow/70"
                     >
-                      <Lock className="h-9 w-9 text-monkya-yellow" aria-hidden />
+                      <Lock
+                        className="h-9 w-9 text-monkya-yellow"
+                        aria-hidden
+                      />
                       <span className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-monkya-cream">
                         Tu diseño
                       </span>
